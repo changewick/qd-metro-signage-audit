@@ -1,0 +1,12 @@
+{
+  "name": "qd-metro-signage-workbench",
+  "version": "3.0.0",
+  "description": "青岛地铁贴附式标识图册 · 智能审核、规程准则库与甲乙协同工作台",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
