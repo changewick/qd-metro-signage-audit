@@ -82,7 +82,10 @@ let hasLiveBackend = false;
 let localBackupDirHandle = null;
 
 // UI 状态
-let actor = { role: '甲方', name: '' };
+let actor = { role: '审核员', name: '' };
+let adminMode = false;
+let logoClickCount = 0;
+let logoClickTimer = null;
 let currentView = 'overview';
 let inspectDataset = 'core'; // 'core' | 'ledger' | 'byPage'
 let cardVisualStyle = 'real'; // 'real' | 'svg'
@@ -95,6 +98,43 @@ let drawerVisualTab = 'real'; // 'real' | 'svg'
 let rulesSubTab = 'engine';
 let cmpState = { baseRows: null, baseName: '工作台当前基准', revRows: null, revName: '', results: [], filter: 'ALL' };
 let lastValResult = null;
+
+function initAdminMode() {
+  const params = new URLSearchParams(window.location.search);
+  adminMode = params.get('admin') === '1';
+  applyAdminModeUI();
+}
+
+function applyAdminModeUI() {
+  document.querySelectorAll('.admin-only').forEach(el => {
+    el.classList.toggle('hidden', !adminMode);
+  });
+}
+
+function toggleAdminMode(forceVal) {
+  adminMode = typeof forceVal === 'boolean' ? forceVal : !adminMode;
+  applyAdminModeUI();
+  if (!adminMode && currentView === 'export') {
+    switchView('overview');
+  }
+  showToast(adminMode ? '已开启内部管理模式（导出备份已显示）' : '已切换为客户浏览模式（导出备份已隐藏）', 'info');
+}
+
+function handleLogoClick() {
+  logoClickCount++;
+  clearTimeout(logoClickTimer);
+  if (logoClickCount >= 3) {
+    logoClickCount = 0;
+    toggleAdminMode();
+    return;
+  }
+  logoClickTimer = setTimeout(() => {
+    if (logoClickCount > 0) {
+      logoClickCount = 0;
+      switchView('overview');
+    }
+  }, 380);
+}
 
 function esc(s) {
   return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -114,6 +154,7 @@ function showToast(msg, type = 'info') {
 // 1. 初始化加载、实时后端 SSE 同步、URL 压缩协同包与本机文件夹自动落盘备份
 // =========================================================================
 async function initApp() {
+  initAdminMode();
   loadActorPrefs();
 
   // Load baseline pages fingerprint for rule re-evaluation
@@ -389,57 +430,39 @@ async function loadServerBackupList() {
 function loadActorPrefs() {
   try {
     const saved = JSON.parse(localStorage.getItem(ROLE_STORAGE_KEY) || '{}');
-    if (saved.role) actor.role = saved.role;
     if (saved.name) actor.name = saved.name;
   } catch (_) {}
-  document.getElementById('actor-name-input').value = actor.name || '';
-  updateRoleUI();
-}
-
-function setRole(r) {
-  actor.role = r;
-  localStorage.setItem(ROLE_STORAGE_KEY, JSON.stringify(actor));
-  updateRoleUI();
-  showToast(`已切换为「${r}视角」${actor.name ? '（' + actor.name + '）' : ''}`);
-}
-
-function saveActorName() {
-  actor.name = document.getElementById('actor-name-input').value.trim();
-  localStorage.setItem(ROLE_STORAGE_KEY, JSON.stringify(actor));
+  const inp = document.getElementById('dr-chat-author');
+  if (inp && actor.name) inp.value = actor.name;
   updateRoleUI();
 }
 
 function getActorDisplay() {
-  return `${actor.role}${actor.name ? '·' + actor.name : ''}`;
+  const inp = document.getElementById('dr-chat-author');
+  const nm = (inp && inp.value.trim()) || actor.name || '';
+  if (nm) {
+    actor.name = nm;
+    try { localStorage.setItem(ROLE_STORAGE_KEY, JSON.stringify(actor)); } catch (_) {}
+    return nm;
+  }
+  return '审核记录';
 }
 
 function updateRoleUI() {
-  const btnA = document.getElementById('role-btn-a');
-  const btnB = document.getElementById('role-btn-b');
-  if (actor.role === '甲方') {
-    btnA.className = 'px-2.5 py-1 rounded-lg font-bold bg-amber-500 text-white shadow-sm transition';
-    btnB.className = 'px-2.5 py-1 rounded-lg font-medium text-slate-600 hover:text-slate-900 transition';
-  } else {
-    btnB.className = 'px-2.5 py-1 rounded-lg font-bold bg-[#1677FF] text-white shadow-sm transition';
-    btnA.className = 'px-2.5 py-1 rounded-lg font-medium text-slate-600 hover:text-slate-900 transition';
-  }
-  const hint = document.getElementById('dr-chat-role-hint');
-  if (hint) hint.textContent = `当前发言身份：${getActorDisplay()}`;
-  const fba = document.getElementById('fb-author');
-  if (fba && !fba.value && actor.name) fba.value = actor.name;
-  const mfba = document.getElementById('m-fb-author');
-  if (mfba && !mfba.value && actor.name) mfba.value = actor.name;
+  const inp = document.getElementById('dr-chat-author');
+  if (inp && !inp.value && actor.name) inp.value = actor.name;
 }
 
 function updateSyncBadgeUI() {
   const dot = document.getElementById('sync-status-dot');
   const lbl = document.getElementById('sync-status-label');
+  if (!dot || !lbl) return;
   if (hasLiveBackend) {
     dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
-    lbl.textContent = '实时云同步 & 分享链接';
+    lbl.textContent = '实时同步 & 分享链接';
   } else {
     dot.className = 'w-2 h-2 rounded-full bg-blue-500';
-    lbl.textContent = '生成客户协同链接';
+    lbl.textContent = '分享同步链接';
   }
 }
 
@@ -593,6 +616,8 @@ function importCollabPacket(e) {
 // 3. 视图切换与全局状态刷新
 // =========================================================================
 function switchView(view) {
+  const sec = document.getElementById(`view-${view}`);
+  if (!sec) view = 'overview';
   currentView = view;
   document.querySelectorAll('.view-section').forEach(s => s.classList.add('hidden'));
   document.getElementById(`view-${view}`).classList.remove('hidden');
@@ -608,7 +633,6 @@ function refreshAllViews() {
   renderInspect();
   if (currentView === 'rules') renderRulesView();
   if (currentView === 'recheck') renderRecheckHistory();
-  if (currentView === 'collab') renderCollabView();
   if (currentView === 'validator') runValidator();
   if (currentView === 'export') renderExportSummary();
 }
@@ -620,20 +644,11 @@ function refreshCurrentView() {
   else if (currentView === 'inspect') renderInspect();
   else if (currentView === 'rules') renderRulesView();
   else if (currentView === 'recheck') renderRecheckHistory();
-  else if (currentView === 'collab') renderCollabView();
   else if (currentView === 'validator') runValidator();
   else if (currentView === 'export') renderExportSummary();
 }
 
 function updateTopCounters() {
-  const openFb = (state.partyAFeedbacks || []).filter(f => f.partyBStatus !== '已闭环').length;
-  const fbBadge = document.getElementById('top-fb-count');
-  if (fbBadge) fbBadge.textContent = state.partyAFeedbacks.length;
-  const navBadge = document.getElementById('nav-collab-badge');
-  if (navBadge) {
-    navBadge.textContent = openFb;
-    navBadge.classList.toggle('hidden', openFb === 0);
-  }
   const cCore = document.getElementById('cnt-ds-core');
   if (cCore) cCore.textContent = state.coreItems.length;
   const cLed = document.getElementById('cnt-ds-ledger');
@@ -677,19 +692,17 @@ function renderOverview() {
   const coreTotal = state.coreItems.length;
   const coreResolved = state.coreItems.filter(i => i.status === '已解决').length;
   const coreOpen = state.coreItems.filter(i => !isItemResolvedOrExempt(i)).length;
+  const p0Open = state.coreItems.filter(i => i.severity === 'P0' && !isItemResolvedOrExempt(i)).length;
   const ledgerTotal = state.ledgerItems.length;
   const ledgerResolved = state.ledgerItems.filter(i => i.status === '已解决').length;
   const conflictsOpen = state.coreItems.filter(i => i.severity === '冲突' && !isItemResolvedOrExempt(i)).length;
-  const chatCnt = state.coreItems.reduce((s, i) => s + (i.comments?.length || 0), 0) +
-                  state.ledgerItems.reduce((s, i) => s + (i.comments?.length || 0), 0) +
-                  state.partyAFeedbacks.length;
 
   const kpis = [
     { label: '核心精审总问题', val: coreTotal, sub: `当前待解决 ${coreOpen} 项`, c: 'text-slate-900', act: "setInspectDataset('core');switchView('inspect')" },
+    { label: 'P0 必改硬伤', val: p0Open, sub: '优先整改项，点击直达筛选', c: 'text-rose-600', act: "jumpToInspect({sev:'P0',status:'UNRESOLVED'})" },
     { label: '全量逐页校对台账', val: ledgerTotal, sub: `覆盖112款标志 (已解决 ${ledgerResolved})`, c: 'text-[#1677FF]', act: "setInspectDataset('ledger');switchView('inspect')" },
     { label: '✅ 复检已解决核销', val: coreResolved + ledgerResolved, sub: `核心已消 ${coreResolved} / 台账已消 ${ledgerResolved}`, c: 'text-emerald-600', act: "jumpToInspect({status:'已解决'})" },
-    { label: '标准冲突待拍板', val: conflictsOpen, sub: '点击进入甲方一键拍板', c: 'text-purple-600', act: "switchView('collab')" },
-    { label: '甲乙协同意见&留言', val: chatCnt, sub: `甲方意见单 ${state.partyAFeedbacks.length} 条`, c: 'text-amber-600', act: "switchView('collab')" },
+    { label: '标准内部冲突', val: conflictsOpen, sub: '点击筛选查看冲突明细', c: 'text-purple-600', act: "jumpToInspect({sev:'冲突'})" },
     { label: '规程准则库收录', val: state.rulesKb.clauses?.length || 156, sub: '点击直接查阅或在线更改准则', c: 'text-indigo-600', act: "switchView('rules')" }
   ];
 
@@ -766,13 +779,13 @@ function renderOverview() {
     `;
   }).join('');
 
-  // Recent Collab & Inspection Feed
+  // Recent Inspection & Rules Revision Feed
   const feedItems = [];
-  (state.partyAFeedbacks || []).slice().reverse().slice(0, 4).forEach(fb => {
-    feedItems.push(`<div class="p-2.5 rounded-xl bg-amber-50/60 border border-amber-200/70"><strong>[甲方意见 · ${esc(fb.author)}]</strong> ${esc(fb.content.slice(0, 56))} <span class="text-[#1677FF]">(${esc(fb.partyBStatus)})</span></div>`);
+  (state.inspectionRuns || []).slice().reverse().slice(0, 4).forEach(run => {
+    feedItems.push(`<div class="p-2.5 rounded-xl bg-indigo-50/60 border border-indigo-200/70"><strong>[图册复检 · ${esc(run.versionName)}]</strong> 核销解决 ${run.summary?.newlyResolved || 0} 项，剩余核心待改 ${run.summary?.coreOpen ?? '-'} 项</div>`);
   });
-  (state.inspectionRuns || []).slice().reverse().slice(0, 3).forEach(run => {
-    feedItems.push(`<div class="p-2.5 rounded-xl bg-indigo-50/60 border border-indigo-200/70"><strong>[图册检查 · ${esc(run.versionName)}]</strong> 核销解决 ${run.summary?.newlyResolved || 0} 项，剩余核心待改 ${run.summary?.coreOpen ?? '-'} 项</div>`);
+  (state.rulesKb?.revisionHistory || []).slice().reverse().slice(0, 3).forEach(h => {
+    feedItems.push(`<div class="p-2.5 rounded-xl bg-blue-50/60 border border-blue-200/70"><strong>[准则修订 · ${esc(h.time)}]</strong> ${esc(h.summary)}</div>`);
   });
   document.getElementById('ov-recent-feed').innerHTML = feedItems.join('') || `<div class="text-slate-400 py-4 text-center">暂无动态</div>`;
 }
@@ -2431,8 +2444,13 @@ function downloadBlob(content, filename, mime) {
   URL.revokeObjectURL(a.href);
 }
 
-// 抽屉快捷键支持
+// 快捷键支持（Ctrl+Shift+B 切换隐藏的导出备份管理模式）
 window.addEventListener('keydown', (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'b') {
+    e.preventDefault();
+    toggleAdminMode();
+    return;
+  }
   if (e.key === 'Escape') {
     if (!document.getElementById('img-lightbox').classList.contains('hidden')) { closeLightbox(); return; }
     if (currentDrawerRef) closeDrawer();
