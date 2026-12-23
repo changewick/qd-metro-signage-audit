@@ -1,0 +1,4750 @@
+[
+  {
+    "id": "S-01",
+    "severity": "冲突",
+    "tags": [
+      "conflict",
+      "color"
+    ],
+    "albumPage": 16,
+    "albumPageLabel": "图册 P16(2.4) / P100-120",
+    "signName": "位置标志主色 PANTONE 288 CP",
+    "category": "标准内部冲突",
+    "stdPage": 9,
+    "stdPageLabel": "规程 P9(印P6) 5.2.4.2 vs 表A.7",
+    "stdClause": "5.2.4.2 / 表A.7",
+    "albumActual": "图册P16写 #002D72 (C100 M80 Y6 K32)，图册P100-120写 #143B77",
+    "stdRule": "规程5.2.4.2写 #1E3B73 (C99 M88 Y34 K2)；规程P49表A.7写 #143B77，P50-54漏位写 #14377",
+    "whyModify": "同一 PANTONE 288 CP 在两书出现 4 种色值（含漏位 #14377），直接发印刷厂会导致车站位置标识严重色差。",
+    "fixAction": "提请标准化室拍板 288 CP 唯一 CMYK/HEX，修正表A.7漏位后统一图册第2章与第4章。",
+    "visual": {
+      "visualType": "color",
+      "w": 260,
+      "h": 150,
+      "actualHex": "#002D72",
+      "stdHex": "#1E3B73",
+      "actualHex2": "#143B77",
+      "stdHex2": "#E6E6E6",
+      "badText": "图册P16 #002D72 / P100 #143B77",
+      "goodText": "规程5.2.4.2 #1E3B73"
+    },
+    "status": "待标准归口确认",
+    "includeInClientReport": true,
+    "clientNote": "",
+    "source": "core64",
+    "ledgerGrade": "A",
+    "relatedPages": [
+      16,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110
+    ],
+    "iconUrl": "assets/icons/p16.webp",
+    "albumImgUrl": "assets/album/p16.webp",
+    "stdImgUrl": "assets/std/p9.webp",
+    "fullBboxes": [
+      {
+        "x": 93.37,
+        "y": 17.11,
+        "w": 6.0,
+        "h": 4.76,
+        "label": "错处定位：主色",
+        "zone": "spec"
+      }
+    ],
+    "iconBboxes": [
+      {
+        "x": 6.0,
+        "y": 12.0,
+        "w": 88.0,
+        "h": 74.0,
+        "label": "规范章问题位置"
+      }
+    ],
+    "comments": [],
+    "partyADecision": "",
+    "partyBProgress": "待整改",
+    "resolvedInVersion": null
+  },
+  {
+    "id": "S-02",
+    "severity": "冲突",
+    "tags": [
+      "conflict",
+      "color"
+    ],
+    "albumPage": 19,
+    "albumPageLabel": "图册 P19(2.7) vs P166",
+    "signName": "安检标志主色 PANTONE 288 CP",
+    "category": "标准内部冲突",
+    "stdPage": 10,
+    "stdPageLabel": "规程 P10(印P7) 5.2.7.2 / P73表A.10",
+    "stdClause": "5.2.7.2 / 8.6",
+    "albumActual": "图册P19写 #002d72 (小写，C100 M80 Y6 K32)，P166写 #1E3B73",
+    "stdRule": "规程5.2.7.2、8.6及表A.10统一写 #1E3B73 (C99 M88 Y34 K2)",
+    "whyModify": "图册自身第2章与第4章色值矛盾，且小写HEX不规范，影响安检区与位置标志的视觉连贯性。",
+    "fixAction": "按 S-01 核定的 288 CP 基准色值统一图册 P19 与 P166，HEX 全部大写。",
+    "visual": {
+      "visualType": "color",
+      "w": 300,
+      "h": 300,
+      "actualHex": "#002D72",
+      "stdHex": "#1E3B73",
+      "actualHex2": "#F2D935",
+      "stdHex2": "#F2D935",
+      "badText": "图册P19 #002d72",
+      "goodText": "规程5.2.7.2 #1E3B73"
+    },
+    "status": "待标准归口确认",
+    "includeInClientReport": true,
+    "clientNote": "",
+    "source": "core64",
+    "ledgerGrade": "A",
+    "relatedPages": [
+      19,
+      166
+    ],
+    "iconUrl": "assets/icons/p19.webp",
+    "albumImgUrl": "assets/album/p19.webp",
+    "stdImgUrl": "assets/std/p10.webp",
+    "fullBboxes": [
+      {
+        "x": 93.37,
+        "y": 17.11,
+        "w": 6.0,
+        "h": 4.76,
+        "label": "错处定位：主色",
+        "zone": "spec"
+      }
+    ],
+    "iconBboxes": [
+      {
+        "x": 6.0,
+        "y": 12.0,
+        "w": 88.0,
+        "h": 74.0,
+        "label": "规范章问题位置"
+      }
+    ],
+    "comments": [],
+    "partyADecision": "",
+    "partyBProgress": "待整改",
+    "resolvedInVersion": null
+  },
+  {
+    "id": "S-03",
+    "severity": "冲突",
+    "tags": [
+      "conflict",
+      "color"
+    ],
+    "albumPage": 18,
+    "albumPageLabel": "图册 P18(2.6) vs P146-165",
+    "signName": "无障碍标志主色 PANTONE 2046",
+    "category": "标准内部冲突",
+    "stdPage": 10,
+    "stdPageLabel": "规程 P10(印P7) 5.2.6.2 vs 表A.9",
+    "stdClause": "5.2.6.2 / 表A.9",
+    "albumActual": "图册P18写 #CF578A（且误写“黄色仅用于重点提示”）；P146-165全写 2046 CP / #D6618B",
+    "stdRule": "规程5.2.6.2与8.5写 #CF578A；规程P69-73表A.9写 2046 CP / #D6618B",
+    "whyModify": "两书正文与图集无障碍粉色色值不统一，且 5.2.6.3 误抄了安检标志“黄色仅用于重点提示”条文。",
+    "fixAction": "统一 2046/2046 CP 唯一标准色值，并删除图册P18与规程5.2.6.3中错抄的黄色提示句。",
+    "visual": {
+      "visualType": "color",
+      "w": 450,
+      "h": 300,
+      "actualHex": "#D6618B",
+      "stdHex": "#CF578A",
+      "actualHex2": "#FFFFFF",
+      "stdHex2": "#FFFFFF",
+      "badText": "表A.9/图集 #D6618B",
+      "goodText": "规程5.2.6.2 #CF578A"
+    },
+    "status": "待标准归口确认",
+    "includeInClientReport": true,
+    "clientNote": "",
+    "source": "core64",
+    "ledgerGrade": "A",
+    "relatedPages": [
+      18,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      153,
+      154,
+      155,
+      156
+    ],
+    "iconUrl": "assets/icons/p18.webp",
+    "albumImgUrl": "assets/album/p18.webp",
+    "stdImgUrl": "assets/std/p10.webp",
+    "fullBboxes": [
+      {
+        "x": 93.37,
+        "y": 17.11,
+        "w": 6.0,
+        "h": 4.76,
+        "label": "错处定位：主色",
+        "zone": "spec"
+      }
+    ],
+    "iconBboxes": [
+      {
+        "x": 6.0,
+        "y": 12.0,
+        "w": 88.0,
+        "h": 74.0,
+        "label": "规范章问题位置"
+      }
+    ],
+    "comments": [],
+    "partyADecision": "",
+    "partyBProgress": "待整改",
+    "resolvedInVersion": null
+  },
+  {
+    "id": "S-04",
+    "severity": "冲突",
+    "tags": [
+      "conflict",
+      "color"
+    ],
+    "albumPage": 17,
+    "albumPageLabel": "图册 P17(2.5) / 4.4全章",
+    "signName": "综合信息标志主副色层级",
+    "category": "标准内部冲突",
+    "stdPage": 9,
+    "stdPageLabel": "规程 P9(印P6) 5.2.5.2 vs 表A.8",
+    "stdClause": "5.2.5.2 / 5.3.3",
+    "albumActual": "图册P17右图及4.4全章将 15度灰(#E6E6E6)标为主色、343 C(#225240)标为副色",
+    "stdRule": "规程5.2.5.2规定主色为 PANTONE 343 C(#225240)，15度灰/白为底色（但规程8.4漏写#25240且表A.8亦倒挂）",
+    "whyModify": "违反规程 5.3.3“主色主导、副色辅助，不得副色抢主色”的核心视觉层级规则。",
+    "fixAction": "明确以 PANTONE 343 C (#225240) 为主色、15度灰/纯白为底色，两书同步修正。",
+    "visual": {
+      "visualType": "color",
+      "w": 450,
+      "h": 300,
+      "actualHex": "#E6E6E6",
+      "stdHex": "#225240",
+      "actualHex2": "#225240",
+      "stdHex2": "#E6E6E6",
+      "badText": "主色:15度灰(倒挂)",
+      "goodText": "主色:343 C #225240"
+    },
+    "status": "待标准归口确认",
+    "includeInClientReport": true,
+    "clientNote": "",
+    "source": "core64",
+    "ledgerGrade": "A",
+    "relatedPages": [
+      17
+    ],
+    "iconUrl": "assets/icons/p17.webp",
+    "albumImgUrl": "assets/album/p17.webp",
+    "stdImgUrl": "assets/std/p9.webp",
+    "fullBboxes": [
+      {
+        "x": 93.37,
+        "y": 17.11,
+        "w": 6.0,
+        "h": 4.76,
+        "label": "错处定位：主色",
+        "zone": "spec"
+      }
+    ],
+    "iconBboxes": [
+      {
+        "x": 6.0,
+        "y": 12.0,
+        "w": 88.0,
+        "h": 74.0,
+        "label": "规范章问题位置"
+      }
+    ],
+    "comments": [],
+    "partyADecision": "",
+    "partyBProgress": "待整改",
+    "resolvedInVersion": null
+  },
+  {
+    "id": "S-05",
+    "severity": "冲突",
+    "tags": [
+      "conflict",
+      "color"
+    ],
+    "albumPage": 20,
+    "albumPageLabel": "图册 P20(2.8) vs P167-169",
+    "signName": "设备与管理区标志主色 Black 2 CP",
+    "category": "标准内部冲突",
+    "stdPage": 10,
+    "stdPageLabel": "规程 P10(印P7) 5.2.8.2 vs 表A.11",
+    "stdClause": "5.2.8.2 / 表A.11",
+    "albumActual": "图册P20写 #3A3528；图册P167-169写 #3B3526",
+    "stdRule": "规程5.2.8.2/8.7写 #3A3528；表A.11写 #3B3526（02号更误打为 #383526）",
+    "whyModify": "同一潘通色号存在 3 个不同十六进制码，导致设备房门牌电子制图色值不统一。",
+    "fixAction": "确认采用 #3A3528 或 #3B3526 之一，两书同步统一并修正表A.11 02号笔误。",
+    "visual": {
+      "visualType": "color",
+      "w": 265,
+      "h": 160,
+      "actualHex": "#3B3526",
+      "stdHex": "#3A3528",
+      "actualHex2": "#E6E6E6",
+      "stdHex2": "#98989A",
+      "badText": "表A.11/图集 #3B3526",
+      "goodText": "规程5.2.8.2 #3A3528"
+    },
+    "status": "待标准归口确认",
+    "includeInClientReport": true,
+    "clientNote": "",
+    "source": "core64",
+    "ledgerGrade": "A",
+    "relatedPages": [
+      20,
+      167,
+      168,
+      169
+    ],
+    "iconUrl": "assets/icons/p20.webp",
+    "albumImgUrl": "assets/album/p20.webp",
+    "stdImgUrl": "assets/std/p10.webp",
+    "fullBboxes": [
+      {
+        "x": 19.96,
+        "y": 14.04,
+        "w": 19.27,
+        "h": 3.89,
+        "label": "错处定位：主色",
+        "zone": "spec"
+      }
+    ],
+    "iconBboxes": [
+      {
+        "x": 6.0,
+        "y": 12.0,
+        "w": 88.0,
+        "h": 74.0,
+        "label": "规范章问题位置"
+      }
+    ],
+    "comments": [],
+    "partyADecision": "",
+    "partyBProgress": "待整改",
+    "resolvedInVersion": null
+  },
+  {
+    "id": "S-06",
+    "severity": "冲突",
+    "tags": [
+      "conflict",
+      "color"
+    ],
+    "albumPage": 11,
+    "albumPageLabel": "图册 P11-12(2.2.2/2.2.3)",
+    "signName": "潘通色号后缀 C / CP 混用",
+    "category": "标准内部冲突",
+    "stdPage": 8,
+    "stdPageLabel": "规程 P8-9 5.2.2 vs 表A.1/A.3",
+    "stdClause": "5.2.2.1 / 5.2.2.3",
+    "albumActual": "图册写 PANTONE 108 CP / 2144 CP",
+    "stdRule": "规程正文5.2.2写 PANTONE 108 C / 2144 C，附录表A.1/A.3写 CP",
+    "whyModify": "C（实色涂布专色）与 CP（四色模拟印刷）对应不同打样标准，混用易引发验收色差争议。",
+    "fixAction": "由标准归口明确全系贴附式标识统一采用 C 还是 CP，两书全量统一后缀。",
+    "visual": {
+      "visualType": "color",
+      "w": 300,
+      "h": 450,
+      "actualHex": "#F2D935",
+      "stdHex": "#F2D935",
+      "actualHex2": "#326BAC",
+      "stdHex2": "#326BAC",
+      "badText": "108 CP / 2144 CP",
+      "goodText": "统一 C 或 CP 后缀"
+    },
+    "status": "待标准归口确认",
+    "includeInClientReport": true,
+    "clientNote": "",
+    "source": "core64",
+    "ledgerGrade": "A",
+    "relatedPages": [
+      11,
+      12,
+      2
+    ],
+    "iconUrl": "assets/icons/p11.webp",
+    "albumImgUrl": "assets/album/p11.webp",
+    "stdImgUrl": "assets/std/p8.webp",
+    "fullBboxes": [
+      {
+        "x": 10.2,
+        "y": 47.62,
+        "w": 19.02,
+        "h": 6.19,
+        "label": "错处定位：主色",
+        "zone": "spec"
+      }
+    ],
+    "iconBboxes": [
+      {
+        "x": 6.0,
+        "y": 12.0,
+        "w": 88.0,
+        "h": 74.0,
+        "label": "规范章问题位置"
+      }
+    ],
+    "comments": [],
+    "partyADecision": "",
+    "partyBProgress": "待整改",
+    "resolvedInVersion": null
+  },
+  {
+    "id": "S-07",
+    "severity": "冲突",
+    "tags": [
+      "conflict",
+      "color",
+      "content"
+    ],
+    "albumPage": 96,
+    "albumPageLabel": "图册 P96-97(4.2.1/4.2.2)",
+    "signName": "绿色通道大类归属与主色",
+    "category": "标准内部冲突",
+    "stdPage": 15,
+    "stdPageLabel": "规程 P15(8.2) vs P67-68表A.8",
+    "stdClause": "5.2.3 / 8.2 / 表A.8",
+    "albumActual": "图册归入4.2导向标志，却使用综合信息色 343 C(#225240) 且主副色倒挂",
+    "stdRule": "规程8.2归导向标志(用343 C)，但规程表A.8 #30/#31归综合信息标志；导向主色应为 5463 C(#0F2D34)",
+    "whyModify": "违反规程 5.3.2“一类一色、主色不应跨分类混用”，且两处章节归属直接打架。",
+    "fixAction": "明确“绿色通道”归属综合信息标志（保留343 C）或导向标志（改用5463 C），两书统一。",
+    "visual": {
+      "visualType": "color",
+      "w": 300,
+      "h": 450,
+      "actualHex": "#225240",
+      "stdHex": "#0F2D34",
+      "actualHex2": "#E6E6E6",
+      "stdHex2": "#E6E6E6",
+      "badText": "导向章用综合绿 #225240",
+      "goodText": "导向主色 #0F2D34"
+    },
+    "status": "待标准归口确认",
+    "includeInClientReport": true,
+    "clientNote": "",
+    "source": "core64",
+    "ledgerGrade": "A",
+    "relatedPages": [
+      96,
+      97,
+      4
+    ],
+    "iconUrl": "assets/icons/p96.webp",
+    "albumImgUrl": "assets/album/p96.webp",
+    "stdImgUrl": "assets/std/p15.webp",
+    "fullBboxes": [
+      {
+        "x": 7.5,
+        "y": 86.72,
+        "w": 18.7,
+        "h": 3.67,
+        "label": "错处定位：主色",
+        "zone": "spec"
+      },
+      {
+        "x": 12.0,
+        "y": 20.0,
+        "w": 29.0,
+        "h": 46.0,
+        "label": "标志主/副色块区域",
+        "zone": "icon"
+      }
+    ],
+    "iconBboxes": [
+      {
+        "x": 16.0,
+        "y": 10.0,
+        "w": 68.0,
+        "h": 76.0,
+        "label": "标志色值偏差"
+      }
+    ],
+    "comments": [],
+    "partyADecision": "",
+    "partyBProgress": "待整改",
+    "resolvedInVersion": null
+  },
+  {
+    "id": "S-08",
+    "severity": "冲突",
+    "tags": [
+      "conflict",
+      "radius"
+    ],
+    "albumPage": 23,
+    "albumPageLabel": "图册 P23-24(3.1/3.2)",
+    "signName": "150mm 临界短边归档重叠",
+    "category": "标准内部冲突",
+    "stdPage": 11,
+    "stdPageLabel": "规程 P11(印P8) 表1/表2",
+    "stdClause": "6.1.2 表1 / 6.2.2 表2",
+    "albumActual": "图册P23-24写微型贴 ≤150mm、中型贴 150~600mm，导致P116/145/151归微型而P156归中型",
+    "stdRule": "规程表1/表2：微型贴 <150mm，中型贴 150~600mm（150mm属中型贴）",
+    "whyModify": "边界重叠导致同为短边 150mm 的标志圆角和白边执行两套标准。",
+    "fixAction": "将图册P23-24微型贴改为 <150mm，并统一 P116/P145/P151/P156 的归档。",
+    "visual": {
+      "visualType": "radius",
+      "w": 150,
+      "h": 400,
+      "actualR": 10,
+      "stdR": 20,
+      "badText": "≤150mm 重叠(R=10)",
+      "goodText": "150mm属中型贴(R=20)"
+    },
+    "status": "待标准归口确认",
+    "includeInClientReport": true,
+    "clientNote": "",
+    "source": "core64",
+    "ledgerGrade": "A",
+    "relatedPages": [
+      23,
+      24,
+      3
+    ],
+    "iconUrl": "assets/icons/p23.webp",
+    "albumImgUrl": "assets/album/p23.webp",
+    "stdImgUrl": "assets/std/p11.webp",
+    "fullBboxes": [
+      {
+        "x": 6.0,
+        "y": 16.0,
+        "w": 88.0,
+        "h": 68.0,
+        "label": "规范条文/色卡核验处",
+        "zone": "page"
+      }
+    ],
+    "iconBboxes": [
+      {
+        "x": 6.0,
+        "y": 12.0,
+        "w": 88.0,
+        "h": 74.0,
+        "label": "规范章问题位置"
+      }
+    ],
+    "comments": [],
+    "partyADecision": "",
+    "partyBProgress": "待整改",
+    "resolvedInVersion": null
+  },
+  {
+    "id": "S-09",
+    "severity": "冲突",
+    "tags": [
+      "conflict",
+      "font"
+    ],
+    "albumPage": 25,
+    "albumPageLabel": "图册 P25(3.3.1/3.3.2)",
+    "signName": "中英文字体使用禁忌串行",
+    "category": "标准内部冲突",
+    "stdPage": 12,
+    "stdPageLabel": "规程 P12(印P9) 6.3.1.2/6.3.2.2",
+    "stdClause": "6.3.1.2 / 6.3.2.2",
+    "albumActual": "3.3.1中文字体栏写“英文、数字不得变形”；3.3.2英文字体栏写“禁止使用宋体、楷体”",
+    "stdRule": "规程6.3.1.2与6.3.2.2存在同样串行笔误",
+    "whyModify": "中文字体条文约束英文、英文字体条文禁止宋体楷体，属明显编校串行错误。",
+    "fixAction": "两书同步对调 6.3.1.2 与 6.3.2.2（及图册 3.3.1 与 3.3.2）的使用要求语句。",
+    "visual": {
+      "visualType": "font",
+      "actualFont": "中文字体栏写英文禁忌",
+      "stdFont": "中/英禁忌各归其位",
+      "actualCnH": 10,
+      "actualEnH": 8,
+      "minCnH": 5,
+      "minEnH": 4,
+      "badText": "3.3.1/3.3.2 串行",
+      "goodText": "对调修正"
+    },
+    "status": "待标准归口确认",
+    "includeInClientReport": true,
+    "clientNote": "",
+    "source": "core64",
+    "ledgerGrade": "A",
+    "relatedPages": [
+      25,
+      3
+    ],
+    "iconUrl": "assets/icons/p25.webp",
+    "albumImgUrl": "assets/album/p25.webp",
+    "stdImgUrl": "assets/std/p12.webp",
+    "fullBboxes": [
+      {
+        "x": 14.9,
+        "y": 20.03,
+        "w": 20.68,
+        "h": 3.6,
+        "label": "错处定位：方正兰亭",
+        "zone": "spec"
+      }
+    ],
+    "iconBboxes": [
+      {
+        "x": 6.0,
+        "y": 12.0,
+        "w": 88.0,
+        "h": 74.0,
+        "label": "规范章问题位置"
+      }
+    ],
+    "comments": [],
+    "partyADecision": "",
+    "partyBProgress": "待整改",
+    "resolvedInVersion": null
+  },
+  {
+    "id": "C-01",
+    "severity": "P0",
+    "tags": [
+      "color"
+    ],
+    "albumPage": 10,
+    "albumPageLabel": "图册 P10 (2.2.1)",
+    "signName": "禁止标志专用色使用要求",
+    "category": "通则与色彩规范",
+    "stdPage": 8,
+    "stdPageLabel": "规程 P8(印P5) 5.2.2.2.4",
+    "stdClause": "5.2.2.2.4 / GB 2894",
+    "albumActual": "使用要求写：“红色为唯一主色，搭配白色边框/底色，图形与文字为白色”",
+    "stdRule": "规程5.2.2.2.4及国标GB 2894强制规定：“图形为黑色，禁止添加其他色彩”",
+    "whyModify": "国标强制禁止标志符号必须为黑色（仅红底衬框内文字为白色），写“图形为白色”直接违背国家强制标准且与自身图样矛盾。",
+    "fixAction": "改为：“红色为唯一主色，搭配白色边框/底色，图形为黑色（红底文字为白色），禁止添加其他色彩”。",
+    "visual": {
+      "visualType": "color",
+      "w": 300,
+      "h": 450,
+      "actualHex": "#FFFFFF",
+      "stdHex": "#0B0B0B",
+      "actualHex2": "#C83B2B",
+      "stdHex2": "#C83B2B",
+      "badText": "误写：图形为白色",
+      "goodText": "国标：图形为黑色 #0B0B0B"
+    },
+    "status": "待复审",
+    "includeInClientReport": true,
+    "clientNote": "",
+    "source": "core64",
+    "ledgerGrade": "A",
+    "relatedPages": [
+      10
+    ],
+    "iconUrl": "assets/icons/p10.webp",
+    "albumImgUrl": "assets/album/p10.webp",
+    "stdImgUrl": "assets/std/p8.webp",
+    "fullBboxes": [
+      {
+        "x": 15.55,
+        "y": 69.28,
+        "w": 19.02,
+        "h": 6.19,
+        "label": "错处定位：主色",
+        "zone": "spec"
+      }
+    ],
+    "iconBboxes": [
+      {
+        "x": 6.0,
+        "y": 12.0,
+        "w": 88.0,
+        "h": 74.0,
+        "label": "规范章问题位置"
+      }
+    ],
+    "comments": [],
+    "partyADecision": "",
+    "partyBProgress": "待整改",
+    "resolvedInVersion": null
+  },
+  {
+    "id": "C-02",
+    "severity": "P0",
+    "tags": [
+      "color"
+    ],
+    "albumPage": 17,
+    "albumPageLabel": "图册 P17 (2.5)",
+    "signName": "综合信息标志色卡主副色倒挂",
+    "category": "通则与色彩规范",
+    "stdPage": 9,
+    "stdPageLabel": "规程 P9(印P6) 5.2.5.2",
+    "stdClause": "5.2.5.2 / 5.3.3",
+    "albumActual": "左侧文字写主色 PANTONE 343 C，右侧色块图却把 15度灰(#E6E6E6)标为主色、343 C标为副色一",
+    "stdRule": "规程5.2.5.2：主色 PANTONE 343 C (#225240)；底色/边框 15度灰(#E6E6E6)/纯白色",
+    "whyModify": "同页文字与色卡自相矛盾，且导致整章 4.4 沿用错误的主副色层级。",
+    "fixAction": "将 P17 右侧色卡对调：PANTONE 343 C (#225240) 标为主色，15度灰 (#E6E6E6) 标为副色一。",
+    "visual": {
+      "visualType": "color",
+      "w": 450,
+      "h": 300,
+      "actualHex": "#E6E6E6",
+      "stdHex": "#225240",
+      "actualHex2": "#225240",
+      "stdHex2": "#E6E6E6",
+      "badText": "右图主色标为 #E6E6E6",
+      "goodText": "主色应为 #225240"
+    },
+    "status": "待复审",
+    "includeInClientReport": true,
+    "clientNote": "",
+    "source": "core64",
+    "ledgerGrade": "A",
+    "relatedPages": [
+      17
+    ],
+    "iconUrl": "assets/icons/p17.webp",
+    "albumImgUrl": "assets/album/p17.webp",
+    "stdImgUrl": "assets/std/p9.webp",
+    "fullBboxes": [
+      {
+        "x": 93.37,
+        "y": 17.11,
+        "w": 6.0,
+        "h": 4.76,
+        "label": "错处定位：主色",
+        "zone": "spec"
+      }
+    ],
+    "iconBboxes": [
+      {
+        "x": 6.0,
+        "y": 12.0,
+        "w": 88.0,
+        "h": 74.0,
+        "label": "规范章问题位置"
+      }
+    ],
+    "comments": [],
+    "partyADecision": "",
+    "partyBProgress": "待整改",
+    "resolvedInVersion": null
+  },
+  {
+    "id": "C-03",
+    "severity": "P0",
+    "tags": [
+      "color"
+    ],
+    "albumPage": 39,
+    "albumPageLabel": "图册 P39 (4.1.1)",
+    "signName": "当心夹手&禁止倚靠",
+    "category": "4.1 安全标志",
+    "stdPage": 8,
+    "stdPageLabel": "规程 P8 5.2.2.1 / P23表A.1#12",
+    "stdClause": "5.2.2.1 / 5.2.2.2",
+    "albumActual": "色彩规范仅标禁止红 PANTONE 485 C(#C83B2B)，漏标上半部警告黄与黑",
+    "stdRule": "组合安全标志须同时完整标定警告黄 PANTONE 108 C(#F2D935)、黑(#0B0B0B)与禁止红 485 C(#C83B2B)",
+    "whyModify": "上半部为黄色三角形警告标志，漏标警告专色会导致制作打样无色值依据。",
+    "fixAction": "在 P39 色彩规范中补全警告黄 PANTONE 108 C / CMYK(C10 M16 Y97 K0) / #F2D935 及黑色 #0B0B0B。",
+    "visual": {
+      "visualType": "color",
+      "w": 85,
+      "h": 220,
+      "actualHex": "#C83B2B",
+      "stdHex": "#F2D935",
+      "actualHex2": "#FFFFFF",
+      "stdHex2": "#C83B2B",
+      "badText": "漏标警告黄 #F2D935",
+      "goodText": "补全黄+红双安全色"
+    },
+    "status": "待复审",
+    "includeInClientReport": true,
+    "clientNote": "",
+    "source": "core64",
+    "ledgerGrade": "A",
+    "relatedPages": [
+      39
+    ],
+    "iconUrl": "assets/icons/p39.webp",
+    "albumImgUrl": "assets/album/p39.webp",
+    "stdImgUrl": "assets/std/p8.webp",
+    "fullBboxes": [
+      {
+        "x": 7.5,
+        "y": 86.55,
+        "w": 18.7,
+        "h": 3.67,
+        "label": "错处定位：主色",
+        "zone": "spec"
+      },
+      {
+        "x": 12.0,
+        "y": 20.0,
+        "w": 29.0,
+        "h": 46.0,
+        "label": "标志主/副色块区域",
+        "zone": "icon"
+      }
+    ],
+    "iconBboxes": [
+      {
+        "x": 16.0,
+        "y": 10.0,
+        "w": 68.0,
+        "h": 76.0,
+        "label": "标志色值偏差"
+      }
+    ],
+    "comments": [],
+    "partyADecision": "",
+    "partyBProgress": "待整改",
+    "resolvedInVersion": null
+  },
+  {
+    "id": "C-04",
+    "severity": "P0",
+    "tags": [
+      "color"
+    ],
+    "albumPage": 48,
+    "albumPageLabel": "图册 P48 (4.1.2)",
+    "signName": "排队候车 文明出行",
+    "category": "4.1 安全标志",
+    "stdPage": 8,
+    "stdPageLabel": "规程 P8 5.2.2.2 / P22表A.1#10",
+    "stdClause": "5.2.2.2 / 5.3.6",
+    "albumActual": "右侧含两张红色禁止标志（禁止倚靠/请勿扶门），色彩规范却漏标禁止红 PANTONE 485 C",
+    "stdRule": "规程5.2.2.2要求禁止标志专用红 PANTONE 485 C(#C83B2B) 必须明确标定",
+    "whyModify": "图样实际含大面积红色禁止环与红底框，规格卡漏标红色专色违反安全色完整标定要求。",
+    "fixAction": "在 P48 色彩规范中补全禁止红 PANTONE 485 C / CMYK(C18 M95 Y97 K0) / #C83B2B。",
+    "visual": {
+      "visualType": "color",
+      "w": 360,
+      "h": 140,
+      "actualHex": "#F2D935",
+      "stdHex": "#F2D935",
+      "actualHex2": "#E6E6E6",
+      "stdHex2": "#C83B2B",
+      "badText": "漏标禁止红 #C83B2B",
+      "goodText": "补全警告黄+禁止红"
+    },
+    "status": "待复审",
+    "includeInClientReport": true,
+    "clientNote": "",
+    "source": "core64",
+    "ledgerGrade": "A",
+    "relatedPages": [
+      48
+    ],
+    "iconUrl": "assets/icons/p48.webp",
+    "albumImgUrl": "assets/album/p48.webp",
+    "stdImgUrl": "assets/std/p8.webp",
+    "fullBboxes": [
+      {
+        "x": 7.4,
+        "y": 83.43,
+        "w": 18.7,
+        "h": 3.67,
+        "label": "错处定位：主色",
+        "zone": "spec"
+      },
+      {
+        "x": 12.0,
+        "y": 20.0,
+        "w": 29.0,
+        "h": 46.0,
+        "label": "标志主/副色块区域",
+        "zone": "icon"
+      }
+    ],
+    "iconBboxes": [
+      {
+        "x": 16.0,
+        "y": 10.0,
+        "w": 68.0,
+        "h": 76.0,
+        "label": "标志色值偏差"
+      }
+    ],
+    "comments": [],
+    "partyADecision": "",
+    "partyBProgress": "待整改",
+    "resolvedInVersion": null
+  },
+  {
+    "id": "C-05",
+    "severity": "P0",
+    "tags": [
+      "color"
+    ],
+    "albumPage": 96,
+    "albumPageLabel": "图册 P96-97 (4.2.1/4.2.2)",
+    "signName": "绿色通道 / 如需通行请按铃",
+    "category": "4.2 导向标志",
+    "stdPage": 9,
+    "stdPageLabel": "规程 P9 5.2.3 / P10 5.3.2",
+    "stdClause": "5.2.3.2 / 5.3.2 / 5.3.3",
+    "albumActual": "归入导向标志却标“主色：15度灰 #E6E6E6；副色：343 C #225240”",
+    "stdRule": "导向标志主色为 PANTONE 5463 C (#0F2D34)，且 5.3.3 严禁底色15度灰抢主色",
+    "whyModify": "同时违反“一类一色”主色规定与“主色主导、副色辅助”层级规范。",
+    "fixAction": "按 S-07 裁决结果：若留导向章则主色改 5463 C(#0F2D34)；若移综合信息章则主色改 343 C(#225240)，15度灰一律降为底色。",
+    "visual": {
+      "visualType": "color",
+      "w": 300,
+      "h": 450,
+      "actualHex": "#E6E6E6",
+      "stdHex": "#0F2D34",
+      "actualHex2": "#225240",
+      "stdHex2": "#E6E6E6",
+      "badText": "主色错标15度灰 #E6E6E6",
+      "goodText": "导向主色 #0F2D34"
+    },
+    "status": "待复审",
+    "includeInClientReport": true,
+    "clientNote": "",
+    "source": "core64",
+    "ledgerGrade": "A",
+    "relatedPages": [
+      96,
+      97,
+      4
+    ],
+    "iconUrl": "assets/icons/p96.webp",
+    "albumImgUrl": "assets/album/p96.webp",
+    "stdImgUrl": "assets/std/p9.webp",
+    "fullBboxes": [
+      {
+        "x": 7.5,
+        "y": 86.72,
+        "w": 18.7,
+        "h": 3.67,
+        "label": "错处定位：主色",
+        "zone": "spec"
+      },
+      {
+        "x": 12.0,
+        "y": 20.0,
+        "w": 29.0,
+        "h": 46.0,
+        "label": "标志主/副色块区域",
+        "zone": "icon"
+      }
+    ],
+    "iconBboxes": [
+      {
+        "x": 16.0,
+        "y": 10.0,
+        "w": 68.0,
+        "h": 76.0,
+        "label": "标志色值偏差"
+      }
+    ],
+    "comments": [],
+    "partyADecision": "",
+    "partyBProgress": "待整改",
+    "resolvedInVersion": null
+  },
+  {
+    "id": "C-06",
+    "severity": "P0",
+    "tags": [
+      "color"
+    ],
+    "albumPage": 98,
+    "albumPageLabel": "图册 P98 (4.2.3)",
+    "signName": "此处拥挤，候车请往前走",
+    "category": "4.2 导向标志",
+    "stdPage": 9,
+    "stdPageLabel": "规程 P9 5.2.3.2 / P10 5.3.3",
+    "stdClause": "5.2.3.2 / 5.3.3",
+    "albumActual": "写“主色：15度灰 #E6E6E6；副色：PANTONE 5463 C #0F2D34”",
+    "stdRule": "规程5.2.3.2规定 5463 C(#0F2D34) 为导向主色，15度灰为底色/副色",
+    "whyModify": "主副色层级完全倒挂，违背 5.3.3“不得副色抢主色”原则。",
+    "fixAction": "对调为：主色 PANTONE 5463 C (#0F2D34)；副色/底色 15度灰 (#E6E6E6)。",
+    "visual": {
+      "visualType": "color",
+      "w": 1250,
+      "h": 200,
+      "actualHex": "#E6E6E6",
+      "stdHex": "#0F2D34",
+      "actualHex2": "#0F2D34",
+      "stdHex2": "#E6E6E6",
+      "badText": "主色:15度灰(倒挂)",
+      "goodText": "主色:5463 C #0F2D34"
+    },
+    "status": "待复审",
+    "includeInClientReport": true,
+    "clientNote": "",
+    "source": "core64",
+    "ledgerGrade": "A",
+    "relatedPages": [
+      98
+    ],
+    "iconUrl": "assets/icons/p98.webp",
+    "albumImgUrl": "assets/album/p98.webp",
+    "stdImgUrl": "assets/std/p9.webp",
+    "fullBboxes": [
+      {
+        "x": 7.5,
+        "y": 86.72,
+        "w": 18.7,
+        "h": 3.67,
+        "label": "错处定位：主色",
+        "zone": "spec"
+      },
+      {
+        "x": 12.0,
+        "y": 20.0,
+        "w": 29.0,
+        "h": 46.0,
+        "label": "标志主/副色块区域",
+        "zone": "icon"
+      }
+    ],
+    "iconBboxes": [
+      {
+        "x": 16.0,
+        "y": 10.0,
+        "w": 68.0,
+        "h": 76.0,
+        "label": "标志色值偏差"
+      }
+    ],
+    "comments": [],
+    "partyADecision": "",
+    "partyBProgress": "待整改",
+    "resolvedInVersion": null
+  },
+  {
+    "id": "C-07",
+    "severity": "P0",
+    "tags": [
+      "color"
+    ],
+    "albumPage": 100,
+    "albumPageLabel": "图册 P100-101 (4.3.1/4.3.2)",
+    "signName": "强弱冷车厢指示 / 此门不开",
+    "category": "4.3 位置标志",
+    "stdPage": 10,
+    "stdPageLabel": "规程 P10-11 5.3.2 / 5.3.6",
+    "stdClause": "5.3.2 / 5.3.6",
+    "albumActual": "将安全指令专用蓝 PANTONE 2144 CP (#326BAC) 作为主色，将位置主色 288 CP 降为副色",
+    "stdRule": "规程5.3.6严禁将安全标志专用色随意用于非安全类服务标志，不得混淆安全警示与常规服务信息",
+    "whyModify": "2144 CP 为国标指令安全色，跨类用于位置服务标志会弱化车站安全指令的法定警示权威（规程8.3/表A.7同存，需联改）。",
+    "fixAction": "将主色改回位置标志专属主色 PANTONE 288 CP (#1E3B73)，弱冷区分色改用非安全色系或经归口特例批复。",
+    "visual": {
+      "visualType": "color",
+      "w": 600,
+      "h": 310,
+      "actualHex": "#326BAC",
+      "stdHex": "#1E3B73",
+      "actualHex2": "#143B77",
+      "stdHex2": "#E6E6E6",
+      "badText": "混用安全指令蓝 #326BAC",
+      "goodText": "位置主色 #1E3B73"
+    },
+    "status": "待复审",
+    "includeInClientReport": true,
+    "clientNote": "",
+    "source": "core64",
+    "ledgerGrade": "A",
+    "relatedPages": [
+      100,
+      101,
+      4
+    ],
+    "iconUrl": "assets/icons/p100.webp",
+    "albumImgUrl": "assets/album/p100.webp",
+    "stdImgUrl": "assets/std/p10.webp",
+    "fullBboxes": [
+      {
+        "x": 7.5,
+        "y": 80.58,
+        "w": 18.7,
+        "h": 3.67,
+        "label": "错处定位：主色",
+        "zone": "spec"
+      },
+      {
+        "x": 12.0,
+        "y": 20.0,
+        "w": 29.0,
+        "h": 46.0,
+        "label": "标志主/副色块区域",
+        "zone": "icon"
+      }
+    ],
+    "iconBboxes": [
+      {
+        "x": 16.0,
+        "y": 10.0,
+        "w": 68.0,
+        "h": 76.0,
+        "label": "标志色值偏差"
+      }
+    ],
+    "comments": [],
+    "partyADecision": "",
+    "partyBProgress": "待整改",
+    "resolvedInVersion": null
+  },
+  {
+    "id": "C-08",
+    "severity": "P0",
+    "tags": [
+      "color"
+    ],
+    "albumPage": 113,
+    "albumPageLabel": "图册 P113 (4.3.9)",
+    "signName": "请在黄线外使用车票或扫码",
+    "category": "4.3 位置标志",
+    "stdPage": 10,
+    "stdPageLabel": "规程 P10(印P7) 5.3.1 / 5.2.4.2",
+    "stdClause": "5.3.1 / 5.2.4.2",
+    "albumActual": "主色使用规程第5章未收录的编外色 PANTONE 3514 CP (#F0B700)",
+    "stdRule": "规程5.3.1规定：不应擅自新增、替换未纳入本规范的非规范颜色",
+    "whyModify": "3514 CP 不在青岛地铁贴附式标识色彩体系内，擅自新增编外色破坏全线色彩统一性。",
+    "fixAction": "如需地面黄线警示，应改用规范内警示黄 PANTONE 108 C (#F2D935) 作辅助提示，主色维持位置标志 288 CP。",
+    "visual": {
+      "visualType": "color",
+      "w": 450,
+      "h": 100,
+      "actualHex": "#F0B700",
+      "stdHex": "#1E3B73",
+      "actualHex2": "#143B77",
+      "stdHex2": "#F2D935",
+      "badText": "编外色 3514 CP #F0B700",
+      "goodText": "位置主色288CP+警示黄"
+    },
+    "status": "待复审",
+    "includeInClientReport": true,
+    "clientNote": "",
+    "source": "core64",
+    "ledgerGrade": "A",
+    "relatedPages": [
+      113
+    ],
+    "iconUrl": "assets/icons/p113.webp",
+    "albumImgUrl": "assets/album/p113.webp",
+    "stdImgUrl": "assets/std/p10.webp",
+    "fullBboxes": [
+      {
+        "x": 7.5,
+        "y": 84.72,
+        "w": 18.7,
+        "h": 3.67,
+        "label": "错处定位：主色",
+        "zone": "spec"
+      },
+      {
+        "x": 12.0,
+        "y": 20.0,
+        "w": 29.0,
+        "h": 46.0,
+        "label": "标志主/副色块区域",
+        "zone": "icon"
+      }
+    ],
+    "iconBboxes": [
+      {
+        "x": 16.0,
+        "y": 10.0,
+        "w": 68.0,
+        "h": 76.0,
+        "label": "标志色值偏差"
+      }
+    ],
+    "comments": [],
+    "partyADecision": "",
+    "partyBProgress": "待整改",
+    "resolvedInVersion": null
+  },
+  {
+    "id": "C-09",
+    "severity": "P0",
+    "tags": [
+      "color"
+    ],
+    "albumPage": 145,
+    "albumPageLabel": "图册 P145 (4.4.21)",
+    "signName": "乘梯须知 (470×150mm)",
+    "category": "4.4 综合信息标志",
+    "stdPage": 9,
+    "stdPageLabel": "规程 P9 5.2.5.2 / P10 5.3.2",
+    "stdClause": "5.2.5.2 / 5.3.2",
+    "albumActual": "色彩规范仅写“主色：15度灰 #E6E6E6；副色：纯白色 #FFFFFF”",
+    "stdRule": "综合信息标志须标定主色 PANTONE 343 C (#225240)，且图内含红/蓝/绿安全组合色",
+    "whyModify": "完全漏标综合信息主色 343 C 以及内嵌安全图标专色，规格卡与实际彩色画面严重脱节。",
+    "fixAction": "补全主色 PANTONE 343 C (#225240)、底色 15度灰/纯白，并注明内嵌安全图标按国标安全色执行。",
+    "visual": {
+      "visualType": "color",
+      "w": 470,
+      "h": 150,
+      "actualHex": "#E6E6E6",
+      "stdHex": "#225240",
+      "actualHex2": "#FFFFFF",
+      "stdHex2": "#E6E6E6",
+      "badText": "漏标343 C及安全色",
+      "goodText": "补全 #225240 + 安全色"
+    },
+    "status": "待复审",
+    "includeInClientReport": true,
+    "clientNote": "",
+    "source": "core64",
+    "ledgerGrade": "A",
+    "relatedPages": [
+      145
+    ],
+    "iconUrl": "assets/icons/p145.webp",
+    "albumImgUrl": "assets/album/p145.webp",
+    "stdImgUrl": "assets/std/p9.webp",
+    "fullBboxes": [
+      {
+        "x": 8.76,
+        "y": 85.91,
+        "w": 18.7,
+        "h": 3.67,
+        "label": "错处定位：主色",
+        "zone": "spec"
+      },
+      {
+        "x": 12.0,
+        "y": 20.0,
+        "w": 29.0,
+        "h": 46.0,
+        "label": "标志主/副色块区域",
+        "zone": "icon"
+      }
+    ],
+    "iconBboxes": [
+      {
+        "x": 16.0,
+        "y": 10.0,
+        "w": 68.0,
+        "h": 76.0,
+        "label": "标志色值偏差"
+      }
+    ],
+    "comments": [],
+    "partyADecision": "",
+    "partyBProgress": "待整改",
+    "resolvedInVersion": null
+  },
+  {
+    "id": "R-01",
+    "severity": "P0",
+    "tags": [
+      "radius"
+    ],
+    "albumPage": 51,
+    "albumPageLabel": "图册 P51 (4.1.2)",
+    "signName": "请勿阻止车门关闭",
+    "category": "4.1 安全标志",
+    "stdPage": 11,
+    "stdPageLabel": "规程 P11(印P8) 6.1.1.4 / 表1",
+    "stdClause": "6.1.1.4 表1",
+    "albumActual": "尺寸 322×105mm（短边105mm），圆角写 R=80mm（微型贴档位）",
+    "stdRule": "规程6.1.1.4强制限值：10mm≤R≤30mm；表1微型贴固定 R=10mm",
+    "whyModify": "R=80mm 远超 30mm 强制限值上限，且标注“微型贴档位”与 10mm 标准自相矛盾。",
+    "fixAction": "若因客室门顶玻璃弧度确需 R=80mm，须删除“微型贴档位”并注明“车门弧形异形特例（豁免6.1.1.4）”。",
+    "visual": {
+      "visualType": "radius",
+      "w": 322,
+      "h": 105,
+      "actualR": 80,
+      "stdR": 10,
+      "badText": "当前 R=80mm (超30mm限值)",
+      "goodText": "微型贴标准 R=10mm"
+    },
+    "status": "待复审",
+    "includeInClientReport": true,
+    "clientNote": "",
+    "source": "core64",
+    "ledgerGrade": "A",
+    "relatedPages": [
+      51
+    ],
+    "iconUrl": "assets/icons/p51.webp",
+    "albumImgUrl": "assets/album/p51.webp",
+    "stdImgUrl": "assets/std/p11.webp",
+    "fullBboxes": [
+      {
+        "x": 2.76,
+        "y": 82.11,
+        "w": 43.96,
+        "h": 3.6,
+        "label": "规格卡：圆角参数异常",
+        "zone": "spec"
+      },
+      {
+        "x": 11.5,
+        "y": 19.0,
+        "w": 11.0,
+        "h": 14.0,
+        "label": "标志圆角 R 核验处",
+        "zone": "icon"
+      }
+    ],
+    "iconBboxes": [
+      {
+        "x": 14.0,
+        "y": 8.0,
+        "w": 22.0,
+        "h": 24.0,
+        "label": "圆角 R 错处"
+      }
+    ],
+    "comments": [],
+    "partyADecision": "",
+    "partyBProgress": "待整改",
+    "resolvedInVersion": null
+  },
+  {
+    "id": "R-02",
+    "severity": "P0",
+    "tags": [
+      "radius"
+    ],
+    "albumPage": 70,
+    "albumPageLabel": "图册 P70 (4.1.4)",
+    "signName": "急停 (箭头异形)",
+    "category": "4.1 安全标志",
+    "stdPage": 11,
+    "stdPageLabel": "规程 P11(印P8) 6.1.1.4 / 表1",
+    "stdClause": "6.1.1.4 表1",
+    "albumActual": "尺寸 68×80mm（短边68mm），圆角写 R=5mm（长条异形贴）",
+    "stdRule": "规程6.1.1.4强制限值 10mm≤R≤30mm，长条异形贴亦按短边执行同档 R(10mm)",
+    "whyModify": "R=5mm 低于 10mm 最小安全防割手圆角下限，且 68×80mm 并非长条贴。",
+    "fixAction": "改为 R=10mm（微型贴档位）；若箭头尖角确需 R=5mm，须登记异形特例放行。",
+    "visual": {
+      "visualType": "radius",
+      "w": 68,
+      "h": 80,
+      "actualR": 5,
+      "stdR": 10,
+      "badText": "当前 R=5mm (过尖<10mm)",
+      "goodText": "最小安全圆角 R=10mm"
+    },
+    "status": "待复审",
+    "includeInClientReport": true,
+    "clientNote": "",
+    "source": "core64",
+    "ledgerGrade": "A",
+    "relatedPages": [
+      70
+    ],
+    "iconUrl": "assets/icons/p70.webp",
+    "albumImgUrl": "assets/album/p70.webp",
+    "stdImgUrl": "assets/std/p11.webp",
+    "fullBboxes": [
+      {
+        "x": 2.76,
+        "y": 81.66,
+        "w": 43.96,
+        "h": 3.6,
+        "label": "规格卡：圆角参数异常",
+        "zone": "spec"
+      },
+      {
+        "x": 11.5,
+        "y": 19.0,
+        "w": 11.0,
+        "h": 14.0,
+        "label": "标志圆角 R 核验处",
+        "zone": "icon"
+      }
+    ],
+    "iconBboxes": [
+      {
+        "x": 14.0,
+        "y": 8.0,
+        "w": 22.0,
+        "h": 24.0,
+        "label": "圆角 R 错处"
+      }
+    ],
+    "comments": [],
+    "partyADecision": "",
+    "partyBProgress": "待整改",
+    "resolvedInVersion": null
+  },
+  {
+    "id": "R-03",
+    "severity": "P0",
+    "tags": [
+      "radius",
+      "border"
+    ],
+    "albumPage": 78,
+    "albumPageLabel": "图册 P78 (4.1.5)",
+    "signName": "灭火器 灭火器在端部",
+    "category": "4.1 安全标志",
+    "stdPage": 11,
+    "stdPageLabel": "规程 P11 表1 / P14 8.1.2",
+    "stdClause": "6.1.2 表1 / 8.1.2",
+    "albumActual": "尺寸 180×160mm（短边160mm），写 R=10mm（微型贴档位）、B=0mm",
+    "stdRule": "规程表1：短边 150~600mm 属中型贴，应为 R=20mm、B=10mm（规程8.1.2同错）",
+    "whyModify": "短边 160mm 已超过 150mm 阈值，错划微型贴导致圆角偏小且无白边。",
+    "fixAction": "按规程表1改为中型贴 R=20mm、B=10mm（或经归口确认为无白边特例并同步改规程8.1.2）。",
+    "visual": {
+      "visualType": "radius",
+      "w": 180,
+      "h": 160,
+      "actualR": 10,
+      "stdR": 20,
+      "badText": "短边160错标微型 R=10",
+      "goodText": "中型贴标准 R=20mm"
+    },
+    "status": "待复审",
+    "includeInClientReport": true,
+    "clientNote": "",
+    "source": "core64",
+    "ledgerGrade": "A",
+    "relatedPages": [
+      78
+    ],
+    "iconUrl": "assets/icons/p78.webp",
+    "albumImgUrl": "assets/album/p78.webp",
+    "stdImgUrl": "assets/std/p11.webp",
+    "fullBboxes": [
+      {
+        "x": 2.76,
+        "y": 82.11,
+        "w": 43.96,
+        "h": 3.6,
+        "label": "规格卡：圆角参数异常",
+        "zone": "spec"
+      },
+      {
+        "x": 11.5,
+        "y": 19.0,
+        "w": 11.0,
+        "h": 14.0,
+        "label": "标志圆角 R 核验处",
+        "zone": "icon"
+      }
+    ],
+    "iconBboxes": [
+      {
+        "x": 14.0,
+        "y": 8.0,
+        "w": 22.0,
+        "h": 24.0,
+        "label": "圆角 R 错处"
+      }
+    ],
+    "comments": [],
+    "partyADecision": "",
+    "partyBProgress": "待整改",
+    "resolvedInVersion": null
+  },
+  {
+    "id": "R-04",
+    "severity": "P0",
+    "tags": [
+      "radius"
+    ],
+    "albumPage": 83,
+    "albumPageLabel": "图册 P83 (4.1.5)",
+    "signName": "灭火器设置于座椅下方",
+    "category": "4.1 安全标志",
+    "stdPage": 11,
+    "stdPageLabel": "规程 P11(印P8) 6.1.2 表1",
+    "stdClause": "6.1.2 表1",
+    "albumActual": "尺寸 160×60mm（短边60mm），写 R=20mm（微型贴档位）",
+    "stdRule": "规程表1：微型贴(<150mm) 固定圆角 R=10mm",
+    "whyModify": "档位文字正确写为“微型贴”，但圆角数值错写成中型贴的 20mm，60mm高配20mm圆角过度圆润。",
+    "fixAction": "将 R=20mm 更正为 R=10mm（微型贴档位）。",
+    "visual": {
+      "visualType": "radius",
+      "w": 160,
+      "h": 60,
+      "actualR": 20,
+      "stdR": 10,
+      "badText": "微型贴误写 R=20mm",
+      "goodText": "微型贴标准 R=10mm"
+    },
+    "status": "待复审",
+    "includeInClientReport": true,
+    "clientNote": "",
+    "source": "core64",
+    "ledgerGrade": "A",
+    "relatedPages": [
+      83
+    ],
+    "iconUrl": "assets/icons/p83.webp",
+    "albumImgUrl": "assets/album/p83.webp",
+    "stdImgUrl": "assets/std/p11.webp",
+    "fullBboxes": [
+      {
+        "x": 2.76,
+        "y": 84.39,
+        "w": 43.96,
+        "h": 3.6,
+        "label": "规格卡：圆角参数异常",
+        "zone": "spec"
+      },
+      {
+        "x": 11.5,
+        "y": 19.0,
+        "w": 11.0,
+        "h": 14.0,
+        "label": "标志圆角 R 核验处",
+        "zone": "icon"
+      }
+    ],
+    "iconBboxes": [
+      {
+        "x": 14.0,
+        "y": 8.0,
+        "w": 22.0,
+        "h": 24.0,
+        "label": "圆角 R 错处"
+      }
+    ],
+    "comments": [],
+    "partyADecision": "",
+    "partyBProgress": "待整改",
+    "resolvedInVersion": null
+  },
+  {
+    "id": "R-05",
+    "severity": "P0",
+    "tags": [
+      "radius"
+    ],
+    "albumPage": 120,
+    "albumPageLabel": "图册 P120 (4.3.16)",
+    "signName": "地贴 (异形)",
+    "category": "4.3 位置标志",
+    "stdPage": 11,
+    "stdPageLabel": "规程 P11(印P8) 6.1.1.4",
+    "stdClause": "6.1.1.4",
+    "albumActual": "尺寸 179.4×147.4mm，圆角参数写 R=0mm",
+    "stdRule": "规程6.1.1.4强制限值 10mm≤R≤30mm，地贴直角易起翘卷边",
+    "whyModify": "地面贴纸采用 0mm 直角极易在客流踩踏下起翘破损，且违反 10mm 下限。",
+    "fixAction": "改为 R=10mm（微型贴档位）；如确为拼接异形直角地贴须注明特例。",
+    "visual": {
+      "visualType": "radius",
+      "w": 179,
+      "h": 147,
+      "actualR": 0,
+      "stdR": 10,
+      "badText": "当前 R=0mm (直角易起翘)",
+      "goodText": "标准圆角 R=10mm"
+    },
+    "status": "待复审",
+    "includeInClientReport": true,
+    "clientNote": "",
+    "source": "core64",
+    "ledgerGrade": "A",
+    "relatedPages": [
+      120
+    ],
+    "iconUrl": "assets/icons/p120.webp",
+    "albumImgUrl": "assets/album/p120.webp",
+    "stdImgUrl": "assets/std/p11.webp",
+    "fullBboxes": [
+      {
+        "x": 2.76,
+        "y": 84.38,
+        "w": 43.96,
+        "h": 3.6,
+        "label": "规格卡：圆角参数异常",
+        "zone": "spec"
+      },
+      {
+        "x": 11.5,
+        "y": 19.0,
+        "w": 11.0,
+        "h": 14.0,
+        "label": "标志圆角 R 核验处",
+        "zone": "icon"
+      }
+    ],
+    "iconBboxes": [
+      {
+        "x": 14.0,
+        "y": 8.0,
+        "w": 22.0,
+        "h": 24.0,
+        "label": "圆角 R 错处"
+      }
+    ],
+    "comments": [],
+    "partyADecision": "",
+    "partyBProgress": "待整改",
+    "resolvedInVersion": null
+  },
+  {
+    "id": "R-06",
+    "severity": "P0",
+    "tags": [
+      "radius",
+      "border"
+    ],
+    "albumPage": 123,
+    "albumPageLabel": "图册 P123 (4.4.2)",
+    "signName": "青岛市轨道交通线网图",
+    "category": "4.4 综合信息标志",
+    "stdPage": 11,
+    "stdPageLabel": "规程 P11(印P8) 表1/表2",
+    "stdClause": "6.1.2 表1 / 6.2.2 表2",
+    "albumActual": "尺寸 630×790mm（短边630mm），错标 R=20mm（中型贴）、B=10mm",
+    "stdRule": "规程表1/表2：短边 600~1000mm 属大型贴，固定 R=30mm、B=40mm",
+    "whyModify": "短边 630mm 已跨入大型贴区间，按中型贴制作会导致白边与圆角比例失调。",
+    "fixAction": "改为大型贴档位 R=30mm、B=40mm（或微调版面短边至 ≤600mm）。",
+    "visual": {
+      "visualType": "radius",
+      "w": 630,
+      "h": 790,
+      "actualR": 20,
+      "stdR": 30,
+      "badText": "短边630错标中型 R=20/B=10",
+      "goodText": "大型贴 R=30mm/B=40mm"
+    },
+    "status": "待复审",
+    "includeInClientReport": true,
+    "clientNote": "",
+    "source": "core64",
+    "ledgerGrade": "A",
+    "relatedPages": [
+      123
+    ],
+    "iconUrl": "assets/icons/p123.webp",
+    "albumImgUrl": "assets/album/p123.webp",
+    "stdImgUrl": "assets/std/p11.webp",
+    "fullBboxes": [
+      {
+        "x": 2.76,
+        "y": 80.1,
+        "w": 43.96,
+        "h": 3.6,
+        "label": "规格卡：圆角参数异常",
+        "zone": "spec"
+      },
+      {
+        "x": 11.5,
+        "y": 19.0,
+        "w": 11.0,
+        "h": 14.0,
+        "label": "标志圆角 R 核验处",
+        "zone": "icon"
+      }
+    ],
+    "iconBboxes": [
+      {
+        "x": 14.0,
+        "y": 8.0,
+        "w": 22.0,
+        "h": 24.0,
+        "label": "圆角 R 错处"
+      }
+    ],
+    "comments": [],
+    "partyADecision": "",
+    "partyBProgress": "待整改",
+    "resolvedInVersion": null
+  },
+  {
+    "id": "R-07",
+    "severity": "P0",
+    "tags": [
+      "radius",
+      "border"
+    ],
+    "albumPage": 125,
+    "albumPageLabel": "图册 P125 (4.4.4)",
+    "signName": "乘梯须知 (620×670mm)",
+    "category": "4.4 综合信息标志",
+    "stdPage": 11,
+    "stdPageLabel": "规程 P11(印P8) 表1/表2",
+    "stdClause": "6.1.2 表1 / 6.2.2 表2",
+    "albumActual": "尺寸 620×670mm（短边620mm），错标 R=20mm（中型贴）、B=10mm",
+    "stdRule": "规程表1/表2：短边 600~1000mm 属大型贴，固定 R=30mm、B=40mm",
+    "whyModify": "短边 620mm 大于 600mm，未执行大型贴圆角与白边标准。",
+    "fixAction": "改为大型贴档位 R=30mm、B=40mm（或核实是否统一调整为短边 600mm）。",
+    "visual": {
+      "visualType": "radius",
+      "w": 620,
+      "h": 670,
+      "actualR": 20,
+      "stdR": 30,
+      "badText": "短边620错标中型 R=20/B=10",
+      "goodText": "大型贴 R=30mm/B=40mm"
+    },
+    "status": "待复审",
+    "includeInClientReport": true,
+    "clientNote": "",
+    "source": "core64",
+    "ledgerGrade": "A",
+    "relatedPages": [
+      125
+    ],
+    "iconUrl": "assets/icons/p125.webp",
+    "albumImgUrl": "assets/album/p125.webp",
+    "stdImgUrl": "assets/std/p11.webp",
+    "fullBboxes": [
+      {
+        "x": 2.76,
+        "y": 80.1,
+        "w": 43.96,
+        "h": 3.6,
+        "label": "规格卡：圆角参数异常",
+        "zone": "spec"
+      },
+      {
+        "x": 11.5,
+        "y": 19.0,
+        "w": 11.0,
+        "h": 14.0,
+        "label": "标志圆角 R 核验处",
+        "zone": "icon"
+      }
+    ],
+    "iconBboxes": [
+      {
+        "x": 14.0,
+        "y": 8.0,
+        "w": 22.0,
+        "h": 24.0,
+        "label": "圆角 R 错处"
+      }
+    ],
+    "comments": [],
+    "partyADecision": "",
+    "partyBProgress": "待整改",
+    "resolvedInVersion": null
+  },
+  {
+    "id": "R-08",
+    "severity": "P0",
+    "tags": [
+      "radius"
+    ],
+    "albumPage": 130,
+    "albumPageLabel": "图册 P130 / P142",
+    "signName": "请保管好随身物品02 / 限重2.5KG",
+    "category": "4.4 综合信息标志",
+    "stdPage": 11,
+    "stdPageLabel": "规程 P11(印P8) 6.1.2 表1",
+    "stdClause": "6.1.2 表1",
+    "albumActual": "P130(100×160)与P142(120×60)短边均<150mm，R=10mm但档位误写“（中型贴档位）”",
+    "stdRule": "规程表1：短边 <150mm 为微型贴档位",
+    "whyModify": "档位文字照抄中型贴模板，造成数值(10mm)与档位名称(中型贴)自相矛盾。",
+    "fixAction": "将 P130 与 P142 档位文字统一更正为“（微型贴档位）”。",
+    "visual": {
+      "visualType": "radius",
+      "w": 100,
+      "h": 160,
+      "actualR": 10,
+      "stdR": 10,
+      "badText": "R=10却错标“中型贴”",
+      "goodText": "更正为“微型贴档位”"
+    },
+    "status": "待复审",
+    "includeInClientReport": true,
+    "clientNote": "",
+    "source": "core64",
+    "ledgerGrade": "A",
+    "relatedPages": [
+      130,
+      142
+    ],
+    "iconUrl": "assets/icons/p130.webp",
+    "albumImgUrl": "assets/album/p130.webp",
+    "stdImgUrl": "assets/std/p11.webp",
+    "fullBboxes": [
+      {
+        "x": 13.66,
+        "y": 82.35,
+        "w": 19.61,
+        "h": 3.67,
+        "label": "错处定位：中型贴",
+        "zone": "spec"
+      },
+      {
+        "x": 11.5,
+        "y": 19.0,
+        "w": 11.0,
+        "h": 14.0,
+        "label": "标志圆角 R 核验处",
+        "zone": "icon"
+      }
+    ],
+    "iconBboxes": [
+      {
+        "x": 14.0,
+        "y": 8.0,
+        "w": 22.0,
+        "h": 24.0,
+        "label": "圆角 R 错处"
+      }
+    ],
+    "comments": [],
+    "partyADecision": "",
+    "partyBProgress": "待整改",
+    "resolvedInVersion": null
+  },
+  {
+    "id": "R-09",
+    "severity": "P0",
+    "tags": [
+      "radius"
+    ],
+    "albumPage": 147,
+    "albumPageLabel": "图册 P147 / P163",
+    "signName": "爱心座椅02 / 轮椅固定区(横)",
+    "category": "4.5 无障碍标志",
+    "stdPage": 11,
+    "stdPageLabel": "规程 P11(印P8) 6.1.2 表1",
+    "stdClause": "6.1.2 表1",
+    "albumActual": "P147(400×230,短边230)与P163(560×200,短边200)均误标 R=10mm（微型贴档位）",
+    "stdRule": "规程表1：短边 150~600mm 属中型贴，应为 R=20mm",
+    "whyModify": "短边 230mm/200mm 远大于 150mm，错按微型贴设置圆角导致数值与档位双错。",
+    "fixAction": "均改为 R=20mm（中型贴档位）（P147若同步改回260×150mm则按150mm边界统一）。",
+    "visual": {
+      "visualType": "radius",
+      "w": 560,
+      "h": 200,
+      "actualR": 10,
+      "stdR": 20,
+      "badText": "短边200/230错标 R=10",
+      "goodText": "中型贴标准 R=20mm"
+    },
+    "status": "待复审",
+    "includeInClientReport": true,
+    "clientNote": "",
+    "source": "core64",
+    "ledgerGrade": "A",
+    "relatedPages": [
+      147,
+      163
+    ],
+    "iconUrl": "assets/icons/p147.webp",
+    "albumImgUrl": "assets/album/p147.webp",
+    "stdImgUrl": "assets/std/p11.webp",
+    "fullBboxes": [
+      {
+        "x": 2.76,
+        "y": 82.04,
+        "w": 43.96,
+        "h": 3.6,
+        "label": "规格卡：圆角参数异常",
+        "zone": "spec"
+      },
+      {
+        "x": 11.5,
+        "y": 19.0,
+        "w": 11.0,
+        "h": 14.0,
+        "label": "标志圆角 R 核验处",
+        "zone": "icon"
+      }
+    ],
+    "iconBboxes": [
+      {
+        "x": 14.0,
+        "y": 8.0,
+        "w": 22.0,
+        "h": 24.0,
+        "label": "圆角 R 错处"
+      }
+    ],
+    "comments": [],
+    "partyADecision": "",
+    "partyBProgress": "待整改",
+    "resolvedInVersion": null
+  },
+  {
+    "id": "R-10",
+    "severity": "P0",
+    "tags": [
+      "radius"
+    ],
+    "albumPage": 165,
+    "albumPageLabel": "图册 P165 (4.5.16)",
+    "signName": "爱心座椅地面的样式",
+    "category": "4.5 无障碍标志",
+    "stdPage": 11,
+    "stdPageLabel": "规程 P11(印P8) 6.1.2 表1",
+    "stdClause": "6.1.2 表1",
+    "albumActual": "尺寸 388×860mm（短边388mm），写 R=20mm（微型贴档位）",
+    "stdRule": "规程表1：短边 388mm 属中型贴档位",
+    "whyModify": "圆角数值 20mm 正确，但括号内档位文字误标“微型贴”。",
+    "fixAction": "将档位文字由“微型贴档位”更正为“中型贴档位”。",
+    "visual": {
+      "visualType": "radius",
+      "w": 388,
+      "h": 860,
+      "actualR": 20,
+      "stdR": 20,
+      "badText": "R=20却误写“微型贴”",
+      "goodText": "更正为“中型贴档位”"
+    },
+    "status": "待复审",
+    "includeInClientReport": true,
+    "clientNote": "",
+    "source": "core64",
+    "ledgerGrade": "A",
+    "relatedPages": [
+      165
+    ],
+    "iconUrl": "assets/icons/p165.webp",
+    "albumImgUrl": "assets/album/p165.webp",
+    "stdImgUrl": "assets/std/p11.webp",
+    "fullBboxes": [
+      {
+        "x": 12.18,
+        "y": 81.85,
+        "w": 19.61,
+        "h": 3.67,
+        "label": "错处定位：微型贴",
+        "zone": "spec"
+      },
+      {
+        "x": 11.5,
+        "y": 19.0,
+        "w": 11.0,
+        "h": 14.0,
+        "label": "标志圆角 R 核验处",
+        "zone": "icon"
+      }
+    ],
+    "iconBboxes": [
+      {
+        "x": 14.0,
+        "y": 8.0,
+        "w": 22.0,
+        "h": 24.0,
+        "label": "圆角 R 错处"
+      }
+    ],
+    "comments": [],
+    "partyADecision": "",
+    "partyBProgress": "待整改",
+    "resolvedInVersion": null
+  },
+  {
+    "id": "R-11",
+    "severity": "P0",
+    "tags": [
+      "radius"
+    ],
+    "albumPage": 44,
+    "albumPageLabel": "图册 P44/53/54/57/99/167/168",
+    "signName": "7页规格卡缺失圆角参数 R 行",
+    "category": "4.1/4.2/4.7 跨章",
+    "stdPage": 11,
+    "stdPageLabel": "规程 P11 表1 / P19 8.7",
+    "stdClause": "6.1.2 表1 / 8.7",
+    "albumActual": "P44(1200×130)、P53/57(503×182)、P54(50×2010)、P99(900×3000)、P167/168(265×160)完全漏填圆角行",
+    "stdRule": "规程表1要求全形态含长条异形贴均按短边标定 R；规程8.7明确房间门牌 R=20mm",
+    "whyModify": "规格卡缺失圆角参数导致模切厂无据可依，极易切出直角或随意圆角。",
+    "fixAction": "补齐：P44/54补 R=10mm；P53/57/167/168补 R=20mm；P99(短边900)补 R=30mm（或注明地贴特例）。",
+    "visual": {
+      "visualType": "radius",
+      "w": 265,
+      "h": 160,
+      "actualR": 0,
+      "stdR": 20,
+      "badText": "规格卡漏填圆角参数",
+      "goodText": "按短边补齐 R=10/20/30"
+    },
+    "status": "待复审",
+    "includeInClientReport": true,
+    "clientNote": "",
+    "source": "core64",
+    "ledgerGrade": "A",
+    "relatedPages": [
+      44,
+      53,
+      54,
+      57,
+      99,
+      167,
+      168
+    ],
+    "iconUrl": "assets/icons/p44.webp",
+    "albumImgUrl": "assets/album/p44.webp",
+    "stdImgUrl": "assets/std/p11.webp",
+    "fullBboxes": [
+      {
+        "x": 11.5,
+        "y": 19.0,
+        "w": 11.0,
+        "h": 14.0,
+        "label": "标志圆角 R 核验处",
+        "zone": "icon"
+      }
+    ],
+    "iconBboxes": [
+      {
+        "x": 14.0,
+        "y": 8.0,
+        "w": 22.0,
+        "h": 24.0,
+        "label": "圆角 R 错处"
+      }
+    ],
+    "comments": [],
+    "partyADecision": "",
+    "partyBProgress": "待整改",
+    "resolvedInVersion": null
+  },
+  {
+    "id": "R-12",
+    "severity": "P1",
+    "tags": [
+      "radius"
+    ],
+    "albumPage": 116,
+    "albumPageLabel": "图册 P116/145/151 vs P156",
+    "signName": "150mm 临界短边 4 页归档不一",
+    "category": "全册跨章",
+    "stdPage": 11,
+    "stdPageLabel": "规程 P11(印P8) 表1/表2",
+    "stdClause": "6.1.2 表1",
+    "albumActual": "P116(150×500)、P145(470×150)、P151(150×400)标微型贴 R=10；唯 P156(150×150)标中型贴 R=20",
+    "stdRule": "规程表1：<150mm 微型贴，150~600mm 中型贴",
+    "whyModify": "同为 150mm 短边在图册内存在两套圆角标准，影响视觉统一。",
+    "fixAction": "待 S-08 确认后，将这 4 页统一归入同一档位（建议统一中型贴 R=20mm）。",
+    "visual": {
+      "visualType": "radius",
+      "w": 150,
+      "h": 150,
+      "actualR": 10,
+      "stdR": 20,
+      "badText": "3页R=10 vs 1页R=20",
+      "goodText": "4页统一同档 R"
+    },
+    "status": "待复审",
+    "includeInClientReport": true,
+    "clientNote": "",
+    "source": "core64",
+    "ledgerGrade": "B",
+    "relatedPages": [
+      116,
+      145,
+      151,
+      156
+    ],
+    "iconUrl": "assets/icons/p116.webp",
+    "albumImgUrl": "assets/album/p116.webp",
+    "stdImgUrl": "assets/std/p11.webp",
+    "fullBboxes": [
+      {
+        "x": 2.76,
+        "y": 82.34,
+        "w": 43.96,
+        "h": 3.6,
+        "label": "规格卡：圆角参数异常",
+        "zone": "spec"
+      },
+      {
+        "x": 11.5,
+        "y": 19.0,
+        "w": 11.0,
+        "h": 14.0,
+        "label": "标志圆角 R 核验处",
+        "zone": "icon"
+      }
+    ],
+    "iconBboxes": [
+      {
+        "x": 14.0,
+        "y": 8.0,
+        "w": 22.0,
+        "h": 24.0,
+        "label": "圆角 R 错处"
+      }
+    ],
+    "comments": [],
+    "partyADecision": "",
+    "partyBProgress": "待整改",
+    "resolvedInVersion": null
+  },
+  {
+    "id": "B-01",
+    "severity": "P0",
+    "tags": [
+      "border"
+    ],
+    "albumPage": 36,
+    "albumPageLabel": "图册 P36/38/39/40/42/43/62/130",
+    "signName": "8页微型贴白边误写非标 B=6mm",
+    "category": "4.1/4.4 跨章",
+    "stdPage": 11,
+    "stdPageLabel": "规程 P11(印P8) 6.2.2 表2",
+    "stdClause": "6.2.2 表2",
+    "albumActual": "8页短边 <150mm 的微型贴白边均写 B=6mm",
+    "stdRule": "规程表2固定规定：微型贴(<150mm) 白边宽度 B=4mm",
+    "whyModify": "规程表2白边仅有 4/10/40mm 三档，6mm 属于未定义的非标数值。",
+    "fixAction": "将上述 8 页白边参数统一修正为 B=4mm（同步微调矢量白边宽度）。",
+    "visual": {
+      "visualType": "border",
+      "w": 290,
+      "h": 130,
+      "actualB": 6,
+      "stdB": 4,
+      "badText": "非标白边 B=6mm (8页)",
+      "goodText": "微型贴标准 B=4mm"
+    },
+    "status": "待复审",
+    "includeInClientReport": true,
+    "clientNote": "",
+    "source": "core64",
+    "ledgerGrade": "A",
+    "relatedPages": [
+      36,
+      38,
+      39,
+      40,
+      42,
+      43,
+      62,
+      130
+    ],
+    "iconUrl": "assets/icons/p36.webp",
+    "albumImgUrl": "assets/album/p36.webp",
+    "stdImgUrl": "assets/std/p11.webp",
+    "fullBboxes": [
+      {
+        "x": 2.76,
+        "y": 84.35,
+        "w": 43.96,
+        "h": 3.6,
+        "label": "规格卡：白边参数异常",
+        "zone": "spec"
+      },
+      {
+        "x": 11.0,
+        "y": 18.5,
+        "w": 31.0,
+        "h": 50.0,
+        "label": "外圈白边 B 核验处",
+        "zone": "icon"
+      }
+    ],
+    "iconBboxes": [
+      {
+        "x": 12.0,
+        "y": 7.0,
+        "w": 74.0,
+        "h": 82.0,
+        "label": "外框白边 B 错处"
+      }
+    ],
+    "comments": [],
+    "partyADecision": "",
+    "partyBProgress": "待整改",
+    "resolvedInVersion": null
+  },
+  {
+    "id": "B-02",
+    "severity": "P0",
+    "tags": [
+      "border"
+    ],
+    "albumPage": 55,
+    "albumPageLabel": "图册 P55 (4.1.2)",
+    "signName": "请抓好扶手 注意安全",
+    "category": "4.1 安全标志",
+    "stdPage": 11,
+    "stdPageLabel": "规程 P11(印P8) 6.2.2 表2",
+    "stdClause": "6.2.2 表2",
+    "albumActual": "尺寸 100×900mm（短边100mm），白边写 B=8mm（微型贴档位）",
+    "stdRule": "规程表2：微型贴(<150mm) 固定白边 B=4mm",
+    "whyModify": "8mm 为非标白边值，在 100mm 窄长条上过宽会挤压文字可视空间。",
+    "fixAction": "将白边参数由 B=8mm 修正为 B=4mm（同步修正本页字高 39.6xmm 笔误）。",
+    "visual": {
+      "visualType": "border",
+      "w": 100,
+      "h": 300,
+      "actualB": 8,
+      "stdB": 4,
+      "badText": "非标白边 B=8mm",
+      "goodText": "微型贴标准 B=4mm"
+    },
+    "status": "待复审",
+    "includeInClientReport": true,
+    "clientNote": "",
+    "source": "core64",
+    "ledgerGrade": "A",
+    "relatedPages": [
+      55
+    ],
+    "iconUrl": "assets/icons/p55.webp",
+    "albumImgUrl": "assets/album/p55.webp",
+    "stdImgUrl": "assets/std/p11.webp",
+    "fullBboxes": [
+      {
+        "x": 2.76,
+        "y": 84.35,
+        "w": 43.96,
+        "h": 3.6,
+        "label": "规格卡：白边参数异常",
+        "zone": "spec"
+      },
+      {
+        "x": 11.0,
+        "y": 18.5,
+        "w": 31.0,
+        "h": 50.0,
+        "label": "外圈白边 B 核验处",
+        "zone": "icon"
+      }
+    ],
+    "iconBboxes": [
+      {
+        "x": 12.0,
+        "y": 7.0,
+        "w": 74.0,
+        "h": 82.0,
+        "label": "外框白边 B 错处"
+      }
+    ],
+    "comments": [],
+    "partyADecision": "",
+    "partyBProgress": "待整改",
+    "resolvedInVersion": null
+  },
+  {
+    "id": "B-03",
+    "severity": "P0",
+    "tags": [
+      "border"
+    ],
+    "albumPage": 115,
+    "albumPageLabel": "图册 P115 (4.3.11)",
+    "signName": "单程票回收箱 (250×60mm)",
+    "category": "4.3 位置标志",
+    "stdPage": 11,
+    "stdPageLabel": "规程 P11(印P8) 6.2.2 表2",
+    "stdClause": "6.2.2 表2",
+    "albumActual": "短边仅 60mm，白边竟写 B=10mm（微型贴档位）",
+    "stdRule": "规程表2：微型贴(<150mm) 固定白边 B=4mm",
+    "whyModify": "60mm 高度上下各留 10mm 白边会占去 1/3 版面高度，明显照抄中型贴数值。",
+    "fixAction": "将白边参数由 B=10mm 更正为 B=4mm。",
+    "visual": {
+      "visualType": "border",
+      "w": 250,
+      "h": 60,
+      "actualB": 10,
+      "stdB": 4,
+      "badText": "短边60误写 B=10mm",
+      "goodText": "微型贴标准 B=4mm"
+    },
+    "status": "待复审",
+    "includeInClientReport": true,
+    "clientNote": "",
+    "source": "core64",
+    "ledgerGrade": "A",
+    "relatedPages": [
+      115
+    ],
+    "iconUrl": "assets/icons/p115.webp",
+    "albumImgUrl": "assets/album/p115.webp",
+    "stdImgUrl": "assets/std/p11.webp",
+    "fullBboxes": [
+      {
+        "x": 2.76,
+        "y": 84.52,
+        "w": 43.96,
+        "h": 3.6,
+        "label": "规格卡：白边参数异常",
+        "zone": "spec"
+      },
+      {
+        "x": 11.0,
+        "y": 18.5,
+        "w": 31.0,
+        "h": 50.0,
+        "label": "外圈白边 B 核验处",
+        "zone": "icon"
+      }
+    ],
+    "iconBboxes": [
+      {
+        "x": 12.0,
+        "y": 7.0,
+        "w": 74.0,
+        "h": 82.0,
+        "label": "外框白边 B 错处"
+      }
+    ],
+    "comments": [],
+    "partyADecision": "",
+    "partyBProgress": "待整改",
+    "resolvedInVersion": null
+  },
+  {
+    "id": "B-04",
+    "severity": "P0",
+    "tags": [
+      "border",
+      "radius"
+    ],
+    "albumPage": 64,
+    "albumPageLabel": "图册 P64 / P77",
+    "signName": "紧急报警器 / 紧急解锁装置",
+    "category": "4.1 安全标志",
+    "stdPage": 11,
+    "stdPageLabel": "规程 P11(印P8) 6.1 / 6.2",
+    "stdClause": "6.1 / 6.2",
+    "albumActual": "把白边参数错把字母 B 打成 R，写成“R=10mm；R=0mm（不含白边）”",
+    "stdRule": "圆角符号为 R，白边符号为 B",
+    "whyModify": "同页出现两个互相打架的 R=10mm 与 R=0mm，印刷审图时会产生严重歧义。",
+    "fixAction": "将 P64、P77 的第二行“R=0mm（不含白边）”更正为“白边参数 | B=0mm（满版无白边特例）”。",
+    "visual": {
+      "visualType": "border",
+      "w": 100,
+      "h": 180,
+      "actualB": 0,
+      "stdB": 4,
+      "badText": "字母错打：R=0mm(不含白边)",
+      "goodText": "改为白边 B=4mm 或 B=0特例"
+    },
+    "status": "待复审",
+    "includeInClientReport": true,
+    "clientNote": "",
+    "source": "core64",
+    "ledgerGrade": "A",
+    "relatedPages": [
+      64,
+      77
+    ],
+    "iconUrl": "assets/icons/p64.webp",
+    "albumImgUrl": "assets/album/p64.webp",
+    "stdImgUrl": "assets/std/p11.webp",
+    "fullBboxes": [
+      {
+        "x": 11.51,
+        "y": 81.83,
+        "w": 20.52,
+        "h": 3.6,
+        "label": "错处定位：不含白边",
+        "zone": "spec"
+      },
+      {
+        "x": 11.0,
+        "y": 18.5,
+        "w": 31.0,
+        "h": 50.0,
+        "label": "外圈白边 B 核验处",
+        "zone": "icon"
+      }
+    ],
+    "iconBboxes": [
+      {
+        "x": 12.0,
+        "y": 7.0,
+        "w": 74.0,
+        "h": 82.0,
+        "label": "外框白边 B 错处"
+      }
+    ],
+    "comments": [],
+    "partyADecision": "",
+    "partyBProgress": "待整改",
+    "resolvedInVersion": null
+  },
+  {
+    "id": "B-05",
+    "severity": "P0",
+    "tags": [
+      "border"
+    ],
+    "albumPage": 65,
+    "albumPageLabel": "图册 P65/66/78/88/90/93/142",
+    "signName": "7页无白边 B=0mm 突破下限",
+    "category": "4.1/4.4 跨章",
+    "stdPage": 11,
+    "stdPageLabel": "规程 P11(印P8) 6.2.1.3",
+    "stdClause": "6.2.1.3",
+    "albumActual": "7页明确标注 B=0mm（不含白边/微型贴档位）",
+    "stdRule": "规程6.2.1.3强制限值：4mm≤B≤40mm",
+    "whyModify": "B=0mm 突破规程 4mm 最小白边强制阈值，未注明豁免依据。",
+    "fixAction": "由运营与标准归口确认：满版无白边贴纸是否统一纳入 6.2 豁免特例，或改回 B=4mm。",
+    "visual": {
+      "visualType": "border",
+      "w": 150,
+      "h": 130,
+      "actualB": 0,
+      "stdB": 4,
+      "badText": "B=0mm (低于4mm限值)",
+      "goodText": "标准 B=4mm 或登记特例"
+    },
+    "status": "待复审",
+    "includeInClientReport": true,
+    "clientNote": "",
+    "source": "core64",
+    "ledgerGrade": "A",
+    "relatedPages": [
+      65,
+      66,
+      78,
+      88,
+      90,
+      93,
+      142
+    ],
+    "iconUrl": "assets/icons/p65.webp",
+    "albumImgUrl": "assets/album/p65.webp",
+    "stdImgUrl": "assets/std/p11.webp",
+    "fullBboxes": [
+      {
+        "x": 2.76,
+        "y": 82.15,
+        "w": 43.96,
+        "h": 3.6,
+        "label": "规格卡：白边参数异常",
+        "zone": "spec"
+      },
+      {
+        "x": 11.0,
+        "y": 18.5,
+        "w": 31.0,
+        "h": 50.0,
+        "label": "外圈白边 B 核验处",
+        "zone": "icon"
+      }
+    ],
+    "iconBboxes": [
+      {
+        "x": 12.0,
+        "y": 7.0,
+        "w": 74.0,
+        "h": 82.0,
+        "label": "外框白边 B 错处"
+      }
+    ],
+    "comments": [],
+    "partyADecision": "",
+    "partyBProgress": "待整改",
+    "resolvedInVersion": null
+  },
+  {
+    "id": "B-06",
+    "severity": "P1",
+    "tags": [
+      "border"
+    ],
+    "albumPage": 67,
+    "albumPageLabel": "图册 61页 (P64-P169分散)",
+    "signName": "61张规格卡完全缺失白边参数行",
+    "category": "全册批量统改",
+    "stdPage": 11,
+    "stdPageLabel": "规程 P11(印P8) 6.2 / 第8章",
+    "stdClause": "6.2.2 表2",
+    "albumActual": "P64, P67-77, P80-87, P89, P91-92, P94, P97, P99, P103-114, P117-120, P141, P144-169 共61页漏写白边行",
+    "stdRule": "规程6.2及第8章示例均要求逐项明确白边宽度 B",
+    "whyModify": "规格卡漏标白边会导致制作厂商自行发挥，破坏全线车站标识轮廓统一性。",
+    "fixAction": "批量补齐：有白边按短边补 B=4/10/40mm，满版贴纸统一标注“无白边（满版贴附特例）”。",
+    "visual": {
+      "visualType": "border",
+      "w": 300,
+      "h": 200,
+      "actualB": 0,
+      "stdB": 10,
+      "badText": "61页规格卡漏写白边行",
+      "goodText": "按档位补齐 B=4/10/40"
+    },
+    "status": "待复审",
+    "includeInClientReport": true,
+    "clientNote": "",
+    "source": "core64",
+    "ledgerGrade": "B",
+    "relatedPages": [
+      67,
+      64
+    ],
+    "iconUrl": "assets/icons/p67.webp",
+    "albumImgUrl": "assets/album/p67.webp",
+    "stdImgUrl": "assets/std/p11.webp",
+    "fullBboxes": [
+      {
+        "x": 11.0,
+        "y": 18.5,
+        "w": 31.0,
+        "h": 50.0,
+        "label": "外圈白边 B 核验处",
+        "zone": "icon"
+      }
+    ],
+    "iconBboxes": [
+      {
+        "x": 12.0,
+        "y": 7.0,
+        "w": 74.0,
+        "h": 82.0,
+        "label": "外框白边 B 错处"
+      }
+    ],
+    "comments": [],
+    "partyADecision": "",
+    "partyBProgress": "待整改",
+    "resolvedInVersion": null
+  },
+  {
+    "id": "T-01",
+    "severity": "P0",
+    "tags": [
+      "font"
+    ],
+    "albumPage": 62,
+    "albumPageLabel": "图册 P62 (及P64-66/77/120/139)",
+    "signName": "嵌入非标宋体致 P62 乱码“ັ型贴”",
+    "category": "4.1 安全标志",
+    "stdPage": 12,
+    "stdPageLabel": "规程 P7 4.3.1 / P12 6.3.2.2",
+    "stdClause": "4.3.1 / 6.3.2.2",
+    "albumActual": "7页底层混入 AdobeSongStd-Light（宋体），P62“微型贴”编码损坏渲染为老挝文乱码“ັ型贴”",
+    "stdRule": "规程4.3.1/6.3.2.2：中文专用方正兰亭准黑简体，禁止使用宋体、楷体、艺术体",
+    "whyModify": "底层混入违规宋体直接导致印刷输出乱码，属于严重出版事故。",
+    "fixAction": "清理这 7 页所有 AdobeSongStd-Light 宋体对象，替换为方正兰亭准黑简体，修正 P62 乱码为“微型贴档位”。",
+    "visual": {
+      "visualType": "font",
+      "actualFont": "AdobeSongStd-Light (宋体乱码)",
+      "stdFont": "方正兰亭准黑简体",
+      "actualCnH": 8.9,
+      "actualEnH": 4.5,
+      "minCnH": 5,
+      "minEnH": 4,
+      "badText": "R=10mm（ັ型贴档位）",
+      "goodText": "R=10mm（微型贴档位）"
+    },
+    "status": "待复审",
+    "includeInClientReport": true,
+    "clientNote": "",
+    "source": "core64",
+    "ledgerGrade": "A",
+    "relatedPages": [
+      62,
+      64,
+      65,
+      66,
+      77,
+      120,
+      139
+    ],
+    "iconUrl": "assets/icons/p62.webp",
+    "albumImgUrl": "assets/album/p62.webp",
+    "stdImgUrl": "assets/std/p12.webp",
+    "fullBboxes": [
+      {
+        "x": 13.13,
+        "y": 82.07,
+        "w": 20.52,
+        "h": 3.67,
+        "label": "错处定位：型贴档位",
+        "zone": "spec"
+      }
+    ],
+    "iconBboxes": [
+      {
+        "x": 18.0,
+        "y": 54.0,
+        "w": 64.0,
+        "h": 30.0,
+        "label": "文字字体/字高核验区"
+      }
+    ],
+    "comments": [],
+    "partyADecision": "",
+    "partyBProgress": "待整改",
+    "resolvedInVersion": null
+  },
+  {
+    "id": "T-02",
+    "severity": "P0",
+    "tags": [
+      "font"
+    ],
+    "albumPage": 87,
+    "albumPageLabel": "图册 P87 (4.1.5)",
+    "signName": "远程控制装置应急操作指引",
+    "category": "4.1 安全标志",
+    "stdPage": 12,
+    "stdPageLabel": "规程 P12(印P9) 6.3.6.1",
+    "stdClause": "6.3.6.1",
+    "albumActual": "120×120mm 牌面内文中文字高仅 4.1mm(中)、3.2-2.8mm(小)",
+    "stdRule": "规程6.3.6.1强制禁线：微型标志中文最低字高 5mm，低于此值禁止使用",
+    "whyModify": "消防应急操作指引最小中文字仅 2.8mm，火灾烟雾或紧急情况下根本无法辨认，存在严重安全隐患。",
+    "fixAction": "放大牌面尺寸至至少 180×180mm 并精简条文，确保全部中文字高 ≥5.0mm。",
+    "visual": {
+      "visualType": "font",
+      "actualFont": "方正兰亭准黑简体",
+      "stdFont": "方正兰亭准黑简体",
+      "actualCnH": 2.8,
+      "actualEnH": 0,
+      "minCnH": 5,
+      "minEnH": 4,
+      "badText": "实测最小中文 2.8mm",
+      "goodText": "规程禁止线 ≥5.0mm"
+    },
+    "status": "待复审",
+    "includeInClientReport": true,
+    "clientNote": "",
+    "source": "core64",
+    "ledgerGrade": "A",
+    "relatedPages": [
+      87
+    ],
+    "iconUrl": "assets/icons/p87.webp",
+    "albumImgUrl": "assets/album/p87.webp",
+    "stdImgUrl": "assets/std/p12.webp",
+    "fullBboxes": [
+      {
+        "x": 2.76,
+        "y": 86.1,
+        "w": 43.96,
+        "h": 3.6,
+        "label": "规格卡：文字规范异常",
+        "zone": "spec"
+      }
+    ],
+    "iconBboxes": [
+      {
+        "x": 18.0,
+        "y": 54.0,
+        "w": 64.0,
+        "h": 30.0,
+        "label": "文字字体/字高核验区"
+      }
+    ],
+    "comments": [],
+    "partyADecision": "",
+    "partyBProgress": "待整改",
+    "resolvedInVersion": null
+  },
+  {
+    "id": "T-03",
+    "severity": "P0",
+    "tags": [
+      "font",
+      "content"
+    ],
+    "albumPage": 69,
+    "albumPageLabel": "图册 P69 (4.1.4)",
+    "signName": "紧急出口 (115×60mm)",
+    "category": "4.1 安全标志",
+    "stdPage": 12,
+    "stdPageLabel": "规程 P12 6.3.6.1 / P43表A.4#02",
+    "stdClause": "6.3.6.1 / 6.3.5.2",
+    "albumActual": "英文字高仅 3.2mm，且英文错拼为 Emergent Exit",
+    "stdRule": "规程6.3.6.1：英文最低字高 4mm，低于此值禁止使用；标准译文 Emergency Exit",
+    "whyModify": "低于 4mm 强制可读底线，且“Emergent（新兴的）”属于严重安全标识拼写错误。",
+    "fixAction": "修正拼写为 Emergency Exit，微调图文占比将英文字高提升至 ≥4.0mm。",
+    "visual": {
+      "visualType": "font",
+      "actualFont": "Helvetica Bold",
+      "stdFont": "Helvetica Bold",
+      "actualCnH": 7.1,
+      "actualEnH": 3.2,
+      "minCnH": 5,
+      "minEnH": 4,
+      "badText": "Emergent Exit (3.2mm)",
+      "goodText": "Emergency Exit (≥4.0mm)"
+    },
+    "status": "待复审",
+    "includeInClientReport": true,
+    "clientNote": "",
+    "source": "core64",
+    "ledgerGrade": "A",
+    "relatedPages": [
+      69
+    ],
+    "iconUrl": "assets/icons/p69.webp",
+    "albumImgUrl": "assets/album/p69.webp",
+    "stdImgUrl": "assets/std/p12.webp",
+    "fullBboxes": [
+      {
+        "x": 18.44,
+        "y": 50.29,
+        "w": 19.32,
+        "h": 3.6,
+        "label": "错处定位：Emergent",
+        "zone": "spec"
+      }
+    ],
+    "iconBboxes": [
+      {
+        "x": 18.0,
+        "y": 54.0,
+        "w": 64.0,
+        "h": 30.0,
+        "label": "文字字体/字高核验区"
+      }
+    ],
+    "comments": [],
+    "partyADecision": "",
+    "partyBProgress": "待整改",
+    "resolvedInVersion": null
+  },
+  {
+    "id": "T-04",
+    "severity": "P0",
+    "tags": [
+      "font"
+    ],
+    "albumPage": 50,
+    "albumPageLabel": "图册 P50 / P93",
+    "signName": "当心缝隙&挤压 / 非紧急请勿操作",
+    "category": "4.1 安全标志",
+    "stdPage": 12,
+    "stdPageLabel": "规程 P12(印P9) 6.3.6.1",
+    "stdClause": "6.3.6.1",
+    "albumActual": "P50(85×220mm)与P93(80×70mm)英文字高均为 3.4mm",
+    "stdRule": "规程6.3.6.1：英文最低字高 4mm，低于此值禁止使用",
+    "whyModify": "3.4mm 低于 4mm 禁止线，在车门玻璃/反光表面上远距离难以认读（6.3.6.3 建议玻璃面更应上浮20%）。",
+    "fixAction": "优化英文换行或适当放大文本区，将两页英文字高提升至 ≥4.0mm。",
+    "visual": {
+      "visualType": "font",
+      "actualFont": "Helvetica Bold",
+      "stdFont": "Helvetica Bold",
+      "actualCnH": 7.7,
+      "actualEnH": 3.4,
+      "minCnH": 5,
+      "minEnH": 4,
+      "badText": "英文字高 3.4mm (<4mm)",
+      "goodText": "规程禁止线 ≥4.0mm"
+    },
+    "status": "待复审",
+    "includeInClientReport": true,
+    "clientNote": "",
+    "source": "core64",
+    "ledgerGrade": "A",
+    "relatedPages": [
+      50,
+      93
+    ],
+    "iconUrl": "assets/icons/p50.webp",
+    "albumImgUrl": "assets/album/p50.webp",
+    "stdImgUrl": "assets/std/p12.webp",
+    "fullBboxes": [
+      {
+        "x": 2.76,
+        "y": 88.83,
+        "w": 43.96,
+        "h": 3.6,
+        "label": "规格卡：文字规范异常",
+        "zone": "spec"
+      }
+    ],
+    "iconBboxes": [
+      {
+        "x": 18.0,
+        "y": 54.0,
+        "w": 64.0,
+        "h": 30.0,
+        "label": "文字字体/字高核验区"
+      }
+    ],
+    "comments": [],
+    "partyADecision": "",
+    "partyBProgress": "待整改",
+    "resolvedInVersion": null
+  },
+  {
+    "id": "T-05",
+    "severity": "P0",
+    "tags": [
+      "font"
+    ],
+    "albumPage": 70,
+    "albumPageLabel": "图册 P70 / P74 / P71",
+    "signName": "急停 / 紧急时请按按钮 / 紧急停止",
+    "category": "4.1 安全标志",
+    "stdPage": 12,
+    "stdPageLabel": "规程 P12(印P9) 6.3.6.1",
+    "stdClause": "6.3.6.1",
+    "albumActual": "P70英文字高 3.6mm、P74英文字高 3.7mm、P71二级英文字高 3.9mm",
+    "stdRule": "规程6.3.6.1：英文最低字高 4mm，低于此值禁止使用",
+    "whyModify": "3 款紧急操作提示牌英文字高均跌破 4mm 禁止线。",
+    "fixAction": "微调英文排版与字距，将 P70/P71/P74 英文字高均提升至 ≥4.0mm。",
+    "visual": {
+      "visualType": "font",
+      "actualFont": "Helvetica Bold",
+      "stdFont": "Helvetica Bold",
+      "actualCnH": 9.7,
+      "actualEnH": 3.6,
+      "minCnH": 5,
+      "minEnH": 4,
+      "badText": "3.6 / 3.7 / 3.9mm (<4mm)",
+      "goodText": "规程禁止线 ≥4.0mm"
+    },
+    "status": "待复审",
+    "includeInClientReport": true,
+    "clientNote": "",
+    "source": "core64",
+    "ledgerGrade": "A",
+    "relatedPages": [
+      70,
+      74,
+      71
+    ],
+    "iconUrl": "assets/icons/p70.webp",
+    "albumImgUrl": "assets/album/p70.webp",
+    "stdImgUrl": "assets/std/p12.webp",
+    "fullBboxes": [
+      {
+        "x": 2.76,
+        "y": 86.62,
+        "w": 43.96,
+        "h": 3.6,
+        "label": "规格卡：文字规范异常",
+        "zone": "spec"
+      }
+    ],
+    "iconBboxes": [
+      {
+        "x": 18.0,
+        "y": 54.0,
+        "w": 64.0,
+        "h": 30.0,
+        "label": "文字字体/字高核验区"
+      }
+    ],
+    "comments": [],
+    "partyADecision": "",
+    "partyBProgress": "待整改",
+    "resolvedInVersion": null
+  },
+  {
+    "id": "T-06",
+    "severity": "P0",
+    "tags": [
+      "font"
+    ],
+    "albumPage": 38,
+    "albumPageLabel": "图册 P38 / P39 / P40 / P145",
+    "signName": "组合安全贴 & 乘梯须知(470×150)",
+    "category": "4.1/4.4 跨章",
+    "stdPage": 12,
+    "stdPageLabel": "规程 P12(印P9) 6.3.6.1",
+    "stdClause": "6.3.6.1",
+    "albumActual": "4页组合标志英文字高均为 3.8mm",
+    "stdRule": "规程6.3.6.1：英文最低字高 4mm，低于此值禁止使用",
+    "whyModify": "3.8mm 虽接近底线但仍触及“低于此值禁止使用”的强制条款。",
+    "fixAction": "将 P38/P39/P40/P145 英文字高微调增加 0.2~0.5mm 至 ≥4.0mm。",
+    "visual": {
+      "visualType": "font",
+      "actualFont": "Helvetica Bold",
+      "stdFont": "Helvetica Bold",
+      "actualCnH": 7.4,
+      "actualEnH": 3.8,
+      "minCnH": 5,
+      "minEnH": 4,
+      "badText": "4页英文字高 3.8mm (<4mm)",
+      "goodText": "规程禁止线 ≥4.0mm"
+    },
+    "status": "待复审",
+    "includeInClientReport": true,
+    "clientNote": "",
+    "source": "core64",
+    "ledgerGrade": "A",
+    "relatedPages": [
+      38,
+      39,
+      40,
+      145
+    ],
+    "iconUrl": "assets/icons/p38.webp",
+    "albumImgUrl": "assets/album/p38.webp",
+    "stdImgUrl": "assets/std/p12.webp",
+    "fullBboxes": [
+      {
+        "x": 2.76,
+        "y": 88.83,
+        "w": 43.96,
+        "h": 3.6,
+        "label": "规格卡：文字规范异常",
+        "zone": "spec"
+      }
+    ],
+    "iconBboxes": [
+      {
+        "x": 18.0,
+        "y": 54.0,
+        "w": 64.0,
+        "h": 30.0,
+        "label": "文字字体/字高核验区"
+      }
+    ],
+    "comments": [],
+    "partyADecision": "",
+    "partyBProgress": "待整改",
+    "resolvedInVersion": null
+  },
+  {
+    "id": "T-07",
+    "severity": "P1",
+    "tags": [
+      "font"
+    ],
+    "albumPage": 27,
+    "albumPageLabel": "图册 P27-P169 (全部112张规格卡)",
+    "signName": "全册规格卡中文字体名误写 _GBK",
+    "category": "全册批量统改",
+    "stdPage": 12,
+    "stdPageLabel": "规程 P7 4.3.1 / P12 6.3.1.1",
+    "stdClause": "4.3.1 / 6.3.1.1",
+    "albumActual": "112张规格卡文字规范栏全部写成“方正兰亭准黑_GBK”（底层实际已是简体）",
+    "stdRule": "规程明确专用字体名称为“方正兰亭准黑简体（授权证书：2017-YQ-05075）”",
+    "whyModify": "规格卡字体命名与规程及授权证书不一致，易误导外协制作单位调用错误字库。",
+    "fixAction": "在排版源文件中一键全局查找替换：“方正兰亭准黑_GBK” → “方正兰亭准黑简体”。",
+    "visual": {
+      "visualType": "font",
+      "actualFont": "方正兰亭准黑_GBK (112页)",
+      "stdFont": "方正兰亭准黑简体",
+      "actualCnH": 20,
+      "actualEnH": 12,
+      "minCnH": 5,
+      "minEnH": 4,
+      "badText": "方正兰亭准黑_GBK",
+      "goodText": "方正兰亭准黑简体"
+    },
+    "status": "待复审",
+    "includeInClientReport": true,
+    "clientNote": "",
+    "source": "core64",
+    "ledgerGrade": "B",
+    "relatedPages": [
+      27,
+      169
+    ],
+    "iconUrl": "assets/icons/p27.webp",
+    "albumImgUrl": "assets/album/p27.webp",
+    "stdImgUrl": "assets/std/p12.webp",
+    "fullBboxes": [
+      {
+        "x": 12.96,
+        "y": 88.79,
+        "w": 22.34,
+        "h": 3.67,
+        "label": "错处定位：方正兰亭准黑",
+        "zone": "spec"
+      }
+    ],
+    "iconBboxes": [
+      {
+        "x": 18.0,
+        "y": 54.0,
+        "w": 64.0,
+        "h": 30.0,
+        "label": "文字字体/字高核验区"
+      }
+    ],
+    "comments": [],
+    "partyADecision": "",
+    "partyBProgress": "待整改",
+    "resolvedInVersion": null
+  },
+  {
+    "id": "D-01",
+    "severity": "P0",
+    "tags": [
+      "dim"
+    ],
+    "albumPage": 38,
+    "albumPageLabel": "图册 P38 / P39 (4.1.1)",
+    "signName": "禁止入内&倚靠 / 当心夹手&倚靠",
+    "category": "4.1 安全标志",
+    "stdPage": 23,
+    "stdPageLabel": "规程 P23表A.1#12 / P37表A.2#35",
+    "stdClause": "表A.1#12 / 表A.2#35",
+    "albumActual": "左侧效果图尺寸标尺误留模板 300mm×450mm，规格卡写 85×220mm",
+    "stdRule": "规程附录A明确两款均为 85×220mm 细长组合贴",
+    "whyModify": "图面标尺与规格卡尺寸相差 3.5 倍，发给制作厂极易按 300×450mm 误印。",
+    "fixAction": "将 P38、P39 左侧效果图外部尺寸标尺由 300mm×450mm 改为 85mm×220mm。",
+    "visual": {
+      "visualType": "dim",
+      "w": 300,
+      "h": 450,
+      "stdW": 85,
+      "stdH": 220,
+      "badText": "图面标尺 300×450mm",
+      "goodText": "规程/规格卡 85×220mm"
+    },
+    "status": "待复审",
+    "includeInClientReport": true,
+    "clientNote": "",
+    "source": "core64",
+    "ledgerGrade": "A",
+    "relatedPages": [
+      38,
+      39
+    ],
+    "iconUrl": "assets/icons/p38.webp",
+    "albumImgUrl": "assets/album/p38.webp",
+    "stdImgUrl": "assets/std/p23.webp",
+    "fullBboxes": [
+      {
+        "x": 2.76,
+        "y": 79.87,
+        "w": 43.96,
+        "h": 3.6,
+        "label": "规格卡：尺寸规范异常",
+        "zone": "spec"
+      },
+      {
+        "x": 54.0,
+        "y": 19.0,
+        "w": 39.0,
+        "h": 49.0,
+        "label": "制图网格与标尺核验区",
+        "zone": "grid"
+      }
+    ],
+    "iconBboxes": [
+      {
+        "x": 8.0,
+        "y": 6.0,
+        "w": 84.0,
+        "h": 86.0,
+        "label": "尺寸/标尺冲突"
+      }
+    ],
+    "comments": [],
+    "partyADecision": "",
+    "partyBProgress": "待整改",
+    "resolvedInVersion": null
+  },
+  {
+    "id": "D-02",
+    "severity": "P0",
+    "tags": [
+      "dim"
+    ],
+    "albumPage": 51,
+    "albumPageLabel": "图册 P51 (4.1.2)",
+    "signName": "请勿阻止车门关闭",
+    "category": "4.1 安全标志",
+    "stdPage": 23,
+    "stdPageLabel": "规程 P23(印P20) 表A.1 #14",
+    "stdClause": "表A.1 #14",
+    "albumActual": "图面标尺与网格按 320×105mm 绘制，规格卡写 322×105mm",
+    "stdRule": "规程表A.1 #14 写 322×105mm",
+    "whyModify": "图面与规格卡存在 2mm 长度差，车门玻璃弧形贴合需精确尺寸。",
+    "fixAction": "核实车辆客室门实测宽度，统一为 320×105mm 或同步将图面与网格调为 322×105mm。",
+    "visual": {
+      "visualType": "dim",
+      "w": 320,
+      "h": 105,
+      "stdW": 322,
+      "stdH": 105,
+      "badText": "图面/网格 320×105mm",
+      "goodText": "规格卡/规程 322×105mm"
+    },
+    "status": "待复审",
+    "includeInClientReport": true,
+    "clientNote": "",
+    "source": "core64",
+    "ledgerGrade": "A",
+    "relatedPages": [
+      51
+    ],
+    "iconUrl": "assets/icons/p51.webp",
+    "albumImgUrl": "assets/album/p51.webp",
+    "stdImgUrl": "assets/std/p23.webp",
+    "fullBboxes": [
+      {
+        "x": 2.76,
+        "y": 79.88,
+        "w": 43.96,
+        "h": 3.6,
+        "label": "规格卡：尺寸规范异常",
+        "zone": "spec"
+      },
+      {
+        "x": 54.0,
+        "y": 19.0,
+        "w": 39.0,
+        "h": 49.0,
+        "label": "制图网格与标尺核验区",
+        "zone": "grid"
+      }
+    ],
+    "iconBboxes": [
+      {
+        "x": 8.0,
+        "y": 6.0,
+        "w": 84.0,
+        "h": 86.0,
+        "label": "尺寸/标尺冲突"
+      }
+    ],
+    "comments": [],
+    "partyADecision": "",
+    "partyBProgress": "待整改",
+    "resolvedInVersion": null
+  },
+  {
+    "id": "D-03",
+    "severity": "P0",
+    "tags": [
+      "dim"
+    ],
+    "albumPage": 92,
+    "albumPageLabel": "图册 P92 (4.1.5)",
+    "signName": "安全锤",
+    "category": "4.1 安全标志",
+    "stdPage": 48,
+    "stdPageLabel": "规程 P48(印P45) 表A.5 #17",
+    "stdClause": "表A.5 #17",
+    "albumActual": "图面与规格卡均写 188×93mm（且多处字高漏单位 mm）",
+    "stdRule": "规程表A.5 #17 写 180×93mm",
+    "whyModify": "两书长度相差 8mm，直接张贴于安全锤罩板时可能超出罩板边缘。",
+    "fixAction": "实测安全锤罩板尺寸，统一两书为 180×93mm 或 188×93mm，并补全字高单位 mm。",
+    "visual": {
+      "visualType": "dim",
+      "w": 188,
+      "h": 93,
+      "stdW": 180,
+      "stdH": 93,
+      "badText": "图册 188×93mm",
+      "goodText": "规程表A.5 180×93mm"
+    },
+    "status": "待复审",
+    "includeInClientReport": true,
+    "clientNote": "",
+    "source": "core64",
+    "ledgerGrade": "A",
+    "relatedPages": [
+      92
+    ],
+    "iconUrl": "assets/icons/p92.webp",
+    "albumImgUrl": "assets/album/p92.webp",
+    "stdImgUrl": "assets/std/p48.webp",
+    "fullBboxes": [
+      {
+        "x": 2.76,
+        "y": 79.88,
+        "w": 43.96,
+        "h": 3.6,
+        "label": "规格卡：尺寸规范异常",
+        "zone": "spec"
+      },
+      {
+        "x": 54.0,
+        "y": 19.0,
+        "w": 39.0,
+        "h": 49.0,
+        "label": "制图网格与标尺核验区",
+        "zone": "grid"
+      }
+    ],
+    "iconBboxes": [
+      {
+        "x": 8.0,
+        "y": 6.0,
+        "w": 84.0,
+        "h": 86.0,
+        "label": "尺寸/标尺冲突"
+      }
+    ],
+    "comments": [],
+    "partyADecision": "",
+    "partyBProgress": "待整改",
+    "resolvedInVersion": null
+  },
+  {
+    "id": "D-04",
+    "severity": "P0",
+    "tags": [
+      "dim"
+    ],
+    "albumPage": 114,
+    "albumPageLabel": "图册 P114 (4.3.10)",
+    "signName": "1 CAR 车厢",
+    "category": "4.3 位置标志",
+    "stdPage": 50,
+    "stdPageLabel": "图册 P106 vs P114 内部核对",
+    "stdClause": "4.3.10",
+    "albumActual": "图面标尺写 140×90mm，规格卡尺寸却照抄 P106 写成 80×60mm（标题多出“1-1”）",
+    "stdRule": "图面标尺、网格与规格卡尺寸必须完全一致",
+    "whyModify": "规格卡完全照抄了前页 1-1 塞门标牌模板，造成 140×90 与 80×60 严重冲突。",
+    "fixAction": "核实实际尺寸后统一图面、网格与规格卡，删除标题多余的“1-1”。",
+    "visual": {
+      "visualType": "dim",
+      "w": 140,
+      "h": 90,
+      "stdW": 80,
+      "stdH": 60,
+      "badText": "图面 140×90 vs 卡 80×60",
+      "goodText": "统一核实后尺寸"
+    },
+    "status": "待复审",
+    "includeInClientReport": true,
+    "clientNote": "",
+    "source": "core64",
+    "ledgerGrade": "A",
+    "relatedPages": [
+      114
+    ],
+    "iconUrl": "assets/icons/p114.webp",
+    "albumImgUrl": "assets/album/p114.webp",
+    "stdImgUrl": "assets/std/p50.webp",
+    "fullBboxes": [
+      {
+        "x": 2.76,
+        "y": 82.49,
+        "w": 43.96,
+        "h": 3.6,
+        "label": "规格卡：尺寸规范异常",
+        "zone": "spec"
+      },
+      {
+        "x": 54.0,
+        "y": 19.0,
+        "w": 39.0,
+        "h": 49.0,
+        "label": "制图网格与标尺核验区",
+        "zone": "grid"
+      }
+    ],
+    "iconBboxes": [
+      {
+        "x": 8.0,
+        "y": 6.0,
+        "w": 84.0,
+        "h": 86.0,
+        "label": "尺寸/标尺冲突"
+      }
+    ],
+    "comments": [],
+    "partyADecision": "",
+    "partyBProgress": "待整改",
+    "resolvedInVersion": null
+  },
+  {
+    "id": "D-05",
+    "severity": "P0",
+    "tags": [
+      "dim"
+    ],
+    "albumPage": 120,
+    "albumPageLabel": "图册 P120 (4.3.16)",
+    "signName": "地贴 (位置标志)",
+    "category": "4.3 位置标志",
+    "stdPage": 54,
+    "stdPageLabel": "图册 P119 vs P120 内部核对",
+    "stdClause": "4.3.16",
+    "albumActual": "图面标尺沿用 P119 写 236×80mm，规格卡写 179.4×147.4mm 且字高照抄 30.8mm",
+    "stdRule": "标尺、网格与规格卡必须一致，无文字标识不应虚标字高",
+    "whyModify": "同一页三处尺寸完全不同，且照抄上一页车厢号字高，完全无法施工。",
+    "fixAction": "按地贴真实外轮廓重标图面尺寸与网格，文字规范按实填写（无字则写“无文字”）。",
+    "visual": {
+      "visualType": "dim",
+      "w": 236,
+      "h": 80,
+      "stdW": 179,
+      "stdH": 147,
+      "badText": "标尺236×80 vs 卡179.4×147.4",
+      "goodText": "按真实轮廓重标"
+    },
+    "status": "待复审",
+    "includeInClientReport": true,
+    "clientNote": "",
+    "source": "core64",
+    "ledgerGrade": "A",
+    "relatedPages": [
+      120
+    ],
+    "iconUrl": "assets/icons/p120.webp",
+    "albumImgUrl": "assets/album/p120.webp",
+    "stdImgUrl": "assets/std/p54.webp",
+    "fullBboxes": [
+      {
+        "x": 2.76,
+        "y": 82.21,
+        "w": 43.96,
+        "h": 3.6,
+        "label": "规格卡：尺寸规范异常",
+        "zone": "spec"
+      },
+      {
+        "x": 54.0,
+        "y": 19.0,
+        "w": 39.0,
+        "h": 49.0,
+        "label": "制图网格与标尺核验区",
+        "zone": "grid"
+      }
+    ],
+    "iconBboxes": [
+      {
+        "x": 8.0,
+        "y": 6.0,
+        "w": 84.0,
+        "h": 86.0,
+        "label": "尺寸/标尺冲突"
+      }
+    ],
+    "comments": [],
+    "partyADecision": "",
+    "partyBProgress": "待整改",
+    "resolvedInVersion": null
+  },
+  {
+    "id": "D-06",
+    "severity": "P0",
+    "tags": [
+      "dim"
+    ],
+    "albumPage": 128,
+    "albumPageLabel": "图册 P128 (4.4.7)",
+    "signName": "青岛地铁票务规则",
+    "category": "4.4 综合信息标志",
+    "stdPage": 59,
+    "stdPageLabel": "规程 P59-61(印P56-58) 表A.8 #12-14",
+    "stdClause": "表A.8 #12-14",
+    "albumActual": "图面与规格卡为竖长条 530×1530mm",
+    "stdRule": "规程表A.8 #12/#13/#14（票务规则/条例/守则）均写 620×670mm",
+    "whyModify": "两书尺寸与高宽比完全不同（1:2.9 竖长条 vs 近似方形），直接影响出入口通道宣传框安装。",
+    "fixAction": "核实现场出入口通道海报栏实际尺寸，统一规程表A.8与图册尺寸。",
+    "visual": {
+      "visualType": "dim",
+      "w": 530,
+      "h": 1530,
+      "stdW": 620,
+      "stdH": 670,
+      "badText": "图册 530×1530mm",
+      "goodText": "规程表A.8 620×670mm"
+    },
+    "status": "待复审",
+    "includeInClientReport": true,
+    "clientNote": "",
+    "source": "core64",
+    "ledgerGrade": "A",
+    "relatedPages": [
+      128
+    ],
+    "iconUrl": "assets/icons/p128.webp",
+    "albumImgUrl": "assets/album/p128.webp",
+    "stdImgUrl": "assets/std/p59.webp",
+    "fullBboxes": [
+      {
+        "x": 2.76,
+        "y": 77.93,
+        "w": 43.96,
+        "h": 3.6,
+        "label": "规格卡：尺寸规范异常",
+        "zone": "spec"
+      },
+      {
+        "x": 54.0,
+        "y": 19.0,
+        "w": 39.0,
+        "h": 49.0,
+        "label": "制图网格与标尺核验区",
+        "zone": "grid"
+      }
+    ],
+    "iconBboxes": [
+      {
+        "x": 8.0,
+        "y": 6.0,
+        "w": 84.0,
+        "h": 86.0,
+        "label": "尺寸/标尺冲突"
+      }
+    ],
+    "comments": [],
+    "partyADecision": "",
+    "partyBProgress": "待整改",
+    "resolvedInVersion": null
+  },
+  {
+    "id": "D-07",
+    "severity": "P0",
+    "tags": [
+      "dim"
+    ],
+    "albumPage": 142,
+    "albumPageLabel": "图册 P142 (4.4.19)",
+    "signName": "限重 2.5KG",
+    "category": "4.4 综合信息标志",
+    "stdPage": 66,
+    "stdPageLabel": "规程 P66(印P63) 表A.8 #25",
+    "stdClause": "表A.8 #25",
+    "albumActual": "图册尺寸 120×60mm，但网格宽度错标 20a×6a（应为 12a×6a）",
+    "stdRule": "规程表A.8 #25/#26 又误把 60mm 写成 120×160mm",
+    "whyModify": "图册网格比例错标，且规程附录A把横版错打成竖版尺寸。",
+    "fixAction": "图册 P142 网格改 12a×6a；同步反馈规程表A.8 #25/#26 修正为 120×60mm。",
+    "visual": {
+      "visualType": "dim",
+      "w": 200,
+      "h": 60,
+      "stdW": 120,
+      "stdH": 60,
+      "badText": "网格 20a×6a / 规程120×160",
+      "goodText": "统一 120×60mm (12a×6a)"
+    },
+    "status": "待复审",
+    "includeInClientReport": true,
+    "clientNote": "",
+    "source": "core64",
+    "ledgerGrade": "A",
+    "relatedPages": [
+      142
+    ],
+    "iconUrl": "assets/icons/p142.webp",
+    "albumImgUrl": "assets/album/p142.webp",
+    "stdImgUrl": "assets/std/p66.webp",
+    "fullBboxes": [
+      {
+        "x": 4.24,
+        "y": 79.67,
+        "w": 43.96,
+        "h": 3.6,
+        "label": "规格卡：尺寸规范异常",
+        "zone": "spec"
+      },
+      {
+        "x": 54.0,
+        "y": 19.0,
+        "w": 39.0,
+        "h": 49.0,
+        "label": "制图网格与标尺核验区",
+        "zone": "grid"
+      }
+    ],
+    "iconBboxes": [
+      {
+        "x": 8.0,
+        "y": 6.0,
+        "w": 84.0,
+        "h": 86.0,
+        "label": "尺寸/标尺冲突"
+      }
+    ],
+    "comments": [],
+    "partyADecision": "",
+    "partyBProgress": "待整改",
+    "resolvedInVersion": null
+  },
+  {
+    "id": "D-08",
+    "severity": "P0",
+    "tags": [
+      "dim",
+      "font"
+    ],
+    "albumPage": 147,
+    "albumPageLabel": "图册 P147 (4.5.2)",
+    "signName": "爱心座椅 02",
+    "category": "4.5 无障碍标志",
+    "stdPage": 69,
+    "stdPageLabel": "规程 P17 8.5 / P69表A.9 #02",
+    "stdClause": "8.5 / 表A.9 #02",
+    "albumActual": "图面与规格卡写 400×230mm，网格标 26a×15a，字高照抄 P146 67mm",
+    "stdRule": "规程P17图样与表A.9 #02为 260×150mm（规程P18文字栏又错写 450×260mm）",
+    "whyModify": "同一款爱心座椅出现 3 套完全不同的尺寸且字高照抄大图，极易出错。",
+    "fixAction": "核实现场车厢侧墙实测尺寸（大概率为 260×150mm），同步统一图面、网格、规格卡与真实字高。",
+    "visual": {
+      "visualType": "dim",
+      "w": 400,
+      "h": 230,
+      "stdW": 260,
+      "stdH": 150,
+      "badText": "图册400×230 / 网格26a×15a",
+      "goodText": "规程表A.9 260×150mm"
+    },
+    "status": "待复审",
+    "includeInClientReport": true,
+    "clientNote": "",
+    "source": "core64",
+    "ledgerGrade": "A",
+    "relatedPages": [
+      147
+    ],
+    "iconUrl": "assets/icons/p147.webp",
+    "albumImgUrl": "assets/album/p147.webp",
+    "stdImgUrl": "assets/std/p69.webp",
+    "fullBboxes": [
+      {
+        "x": 2.76,
+        "y": 79.23,
+        "w": 43.96,
+        "h": 3.6,
+        "label": "规格卡：尺寸规范异常",
+        "zone": "spec"
+      },
+      {
+        "x": 54.0,
+        "y": 19.0,
+        "w": 39.0,
+        "h": 49.0,
+        "label": "制图网格与标尺核验区",
+        "zone": "grid"
+      }
+    ],
+    "iconBboxes": [
+      {
+        "x": 8.0,
+        "y": 6.0,
+        "w": 84.0,
+        "h": 86.0,
+        "label": "尺寸/标尺冲突"
+      }
+    ],
+    "comments": [],
+    "partyADecision": "",
+    "partyBProgress": "待整改",
+    "resolvedInVersion": null
+  },
+  {
+    "id": "D-09",
+    "severity": "P0",
+    "tags": [
+      "dim",
+      "font"
+    ],
+    "albumPage": 153,
+    "albumPageLabel": "图册 P153/154/156/101/136",
+    "signName": "暂停使用提示 / 轮椅标志等字高错抄",
+    "category": "4.5/4.3/4.4 跨章",
+    "stdPage": 12,
+    "stdPageLabel": "规程 P12 6.3 / P70表A.9 #07",
+    "stdClause": "6.3.3",
+    "albumActual": "P153/154(300×200mm含5行纯中文)照抄 P146 写中文67mm/英文27.5mm；P156纯图形无字标13.7mm；P101/136照抄前页字高",
+    "stdRule": "规格卡文字规范必须与实际版面一一对应",
+    "whyModify": "5行 67mm 字高需 335mm 已超过整牌高度 200mm（物理不可能），且无英文却标英文字高。",
+    "fixAction": "逐页按源文件重新测量真实字高，P153/154删除英文描述，P156改为“无文字”。",
+    "visual": {
+      "visualType": "dim",
+      "w": 300,
+      "h": 200,
+      "stdW": 300,
+      "stdH": 200,
+      "badText": "200mm高标5行67mm字(超框)",
+      "goodText": "重测真实字高约12-16mm"
+    },
+    "status": "待复审",
+    "includeInClientReport": true,
+    "clientNote": "",
+    "source": "core64",
+    "ledgerGrade": "A",
+    "relatedPages": [
+      153,
+      154,
+      156,
+      101,
+      136
+    ],
+    "iconUrl": "assets/icons/p153.webp",
+    "albumImgUrl": "assets/album/p153.webp",
+    "stdImgUrl": "assets/std/p12.webp",
+    "fullBboxes": [
+      {
+        "x": 2.76,
+        "y": 79.23,
+        "w": 43.96,
+        "h": 3.6,
+        "label": "规格卡：尺寸规范异常",
+        "zone": "spec"
+      },
+      {
+        "x": 54.0,
+        "y": 19.0,
+        "w": 39.0,
+        "h": 49.0,
+        "label": "制图网格与标尺核验区",
+        "zone": "grid"
+      }
+    ],
+    "iconBboxes": [
+      {
+        "x": 8.0,
+        "y": 6.0,
+        "w": 84.0,
+        "h": 86.0,
+        "label": "尺寸/标尺冲突"
+      }
+    ],
+    "comments": [],
+    "partyADecision": "",
+    "partyBProgress": "待整改",
+    "resolvedInVersion": null
+  },
+  {
+    "id": "D-10",
+    "severity": "P0",
+    "tags": [
+      "dim"
+    ],
+    "albumPage": 162,
+    "albumPageLabel": "图册 P162 / P163",
+    "signName": "搭载板请勿踩踏 / 轮椅固定区(横)",
+    "category": "4.5 无障碍标志",
+    "stdPage": 71,
+    "stdPageLabel": "规程 P71表A.9#08 / P73表A.9#14",
+    "stdClause": "表A.9 #08/#14",
+    "albumActual": "P162写 400×70mm(规程写400×170)；P163写 560×200mm但网格标 62a×22a(规程写555×200)",
+    "stdRule": "两书尺寸与制图网格须严格一致",
+    "whyModify": "P162规程疑似多打“1”；P163尺寸560与555及网格62a三方不符。",
+    "fixAction": "P162确认400×70并反馈规程修正；P163核实560或555mm后重绘网格并重测字高。",
+    "visual": {
+      "visualType": "dim",
+      "w": 560,
+      "h": 200,
+      "stdW": 555,
+      "stdH": 200,
+      "badText": "P163 560×200 / 网格62a×22a",
+      "goodText": "统一尺寸与网格比例"
+    },
+    "status": "待复审",
+    "includeInClientReport": true,
+    "clientNote": "",
+    "source": "core64",
+    "ledgerGrade": "A",
+    "relatedPages": [
+      162,
+      163
+    ],
+    "iconUrl": "assets/icons/p162.webp",
+    "albumImgUrl": "assets/album/p162.webp",
+    "stdImgUrl": "assets/std/p71.webp",
+    "fullBboxes": [
+      {
+        "x": 2.76,
+        "y": 79.08,
+        "w": 43.96,
+        "h": 3.6,
+        "label": "规格卡：尺寸规范异常",
+        "zone": "spec"
+      },
+      {
+        "x": 54.0,
+        "y": 19.0,
+        "w": 39.0,
+        "h": 49.0,
+        "label": "制图网格与标尺核验区",
+        "zone": "grid"
+      }
+    ],
+    "iconBboxes": [
+      {
+        "x": 8.0,
+        "y": 6.0,
+        "w": 84.0,
+        "h": 86.0,
+        "label": "尺寸/标尺冲突"
+      }
+    ],
+    "comments": [],
+    "partyADecision": "",
+    "partyBProgress": "待整改",
+    "resolvedInVersion": null
+  },
+  {
+    "id": "M-01",
+    "severity": "P0",
+    "tags": [
+      "content"
+    ],
+    "albumPage": 2,
+    "albumPageLabel": "图册 P2 (目录) / P6 (1.3)",
+    "signName": "目录旧称与章节结构脱节",
+    "category": "通则与目录",
+    "stdPage": 1,
+    "stdPageLabel": "规程 P1封面 / P4 第1章",
+    "stdClause": "封面 / 第1章",
+    "albumActual": "目录4章与P6仍用旧称“客运服务标志”；目录2.3-2.4与正文2.3-2.9脱节；正文缺失目录中的4.7章",
+    "stdRule": "图册封面、目录与正文章节结构必须与规程名称一致且一一对应",
+    "whyModify": "目录与正文脱节属于严重编校缺陷，客户与施工方无法按目录检索设备区标志。",
+    "fixAction": "目录及P6统一改为“车站和车辆贴附式标识”，同步更新第2章为2.3~2.9，正文补建4.7章。",
+    "visual": {
+      "visualType": "content",
+      "actualHex": "#1677FF",
+      "stdHex": "#1677FF",
+      "badText": "目录:客运服务标志 / 缺4.7章",
+      "goodText": "车站和车辆贴附式标识 / 补4.7"
+    },
+    "status": "待复审",
+    "includeInClientReport": true,
+    "clientNote": "",
+    "source": "core64",
+    "ledgerGrade": "A",
+    "relatedPages": [
+      2,
+      6
+    ],
+    "iconUrl": "assets/icons/p2.webp",
+    "albumImgUrl": "assets/album/p2.webp",
+    "stdImgUrl": "assets/std/p1.webp",
+    "fullBboxes": [
+      {
+        "x": 19.68,
+        "y": 19.04,
+        "w": 25.19,
+        "h": 4.23,
+        "label": "错处定位：客运服务标志",
+        "zone": "spec"
+      }
+    ],
+    "iconBboxes": [
+      {
+        "x": 6.0,
+        "y": 12.0,
+        "w": 88.0,
+        "h": 74.0,
+        "label": "规范章问题位置"
+      }
+    ],
+    "comments": [],
+    "partyADecision": "",
+    "partyBProgress": "待整改",
+    "resolvedInVersion": null
+  },
+  {
+    "id": "M-02",
+    "severity": "P0",
+    "tags": [
+      "content"
+    ],
+    "albumPage": 13,
+    "albumPageLabel": "图册 P13 (2.2.4)",
+    "signName": "提示标志专用色正文漏字",
+    "category": "通则与目录",
+    "stdPage": 9,
+    "stdPageLabel": "规程 P9(印P6) 5.2.2.4.4",
+    "stdClause": "5.2.2.4.4",
+    "albumActual": "使用要求漏字写为：“色为唯一主色，白色图形文字”",
+    "stdRule": "规程5.2.2.4.4原文：“绿色为唯一主色，白色图形文字”",
+    "whyModify": "漏掉核心颜色字“绿”，语句不通。",
+    "fixAction": "补全为：“绿色为唯一主色，白色图形文字，醒目柔和”。",
+    "visual": {
+      "visualType": "content",
+      "actualHex": "#44964E",
+      "stdHex": "#44964E",
+      "badText": "色为唯一主色 (漏“绿”字)",
+      "goodText": "绿色为唯一主色"
+    },
+    "status": "待复审",
+    "includeInClientReport": true,
+    "clientNote": "",
+    "source": "core64",
+    "ledgerGrade": "A",
+    "relatedPages": [
+      13
+    ],
+    "iconUrl": "assets/icons/p13.webp",
+    "albumImgUrl": "assets/album/p13.webp",
+    "stdImgUrl": "assets/std/p9.webp",
+    "fullBboxes": [
+      {
+        "x": 10.2,
+        "y": 69.28,
+        "w": 23.29,
+        "h": 6.19,
+        "label": "错处定位：色为唯一主色",
+        "zone": "spec"
+      }
+    ],
+    "iconBboxes": [
+      {
+        "x": 6.0,
+        "y": 12.0,
+        "w": 88.0,
+        "h": 74.0,
+        "label": "规范章问题位置"
+      }
+    ],
+    "comments": [],
+    "partyADecision": "",
+    "partyBProgress": "待整改",
+    "resolvedInVersion": null
+  },
+  {
+    "id": "M-03",
+    "severity": "P0",
+    "tags": [
+      "content",
+      "dim"
+    ],
+    "albumPage": 40,
+    "albumPageLabel": "图册 P40 (4.1.1)",
+    "signName": "文明乘车4合1图文张冠李戴",
+    "category": "4.1 安全标志",
+    "stdPage": 37,
+    "stdPageLabel": "规程 P37(印P34) 表A.2 #36/#37",
+    "stdClause": "表A.2 #36/#37",
+    "albumActual": "标题与名称写“禁止吸烟&请勿进食&禁止外放电子设备声音&请勿悬吊”，配图却是“禁止随地吐痰/扔杂物/躺卧/追逐打闹”",
+    "stdRule": "规程表A.2 #36与#37为两组不同内容的410×140mm文明乘车组合贴",
+    "whyModify": "严重图文张冠李戴，直接导致按名称采购时印错画面，且尺寸区印刷疑似漏“4”。",
+    "fixAction": "替换为“禁止吸烟/进食/外放/悬吊”对应图样（或改标题匹配图样），确认尺寸清晰显示 410x140mm。",
+    "visual": {
+      "visualType": "content",
+      "actualHex": "#C83B2B",
+      "stdHex": "#C83B2B",
+      "badText": "标题:禁止吸烟 / 图:随地吐痰",
+      "goodText": "图文一致 (410×140mm)"
+    },
+    "status": "待复审",
+    "includeInClientReport": true,
+    "clientNote": "",
+    "source": "core64",
+    "ledgerGrade": "A",
+    "relatedPages": [
+      40
+    ],
+    "iconUrl": "assets/icons/p40.webp",
+    "albumImgUrl": "assets/album/p40.webp",
+    "stdImgUrl": "assets/std/p37.webp",
+    "fullBboxes": [
+      {
+        "x": 16.15,
+        "y": 10.31,
+        "w": 22.46,
+        "h": 4.63,
+        "label": "错处定位：禁止吸烟",
+        "zone": "spec"
+      },
+      {
+        "x": 4.2,
+        "y": 9.8,
+        "w": 52.0,
+        "h": 6.0,
+        "label": "页眉标题/编号核验处",
+        "zone": "header"
+      }
+    ],
+    "iconBboxes": [
+      {
+        "x": 12.0,
+        "y": 10.0,
+        "w": 76.0,
+        "h": 78.0,
+        "label": "图文/版式核验处"
+      }
+    ],
+    "comments": [],
+    "partyADecision": "",
+    "partyBProgress": "待整改",
+    "resolvedInVersion": null
+  },
+  {
+    "id": "M-04",
+    "severity": "P0",
+    "tags": [
+      "content"
+    ],
+    "albumPage": 81,
+    "albumPageLabel": "图册 P81 (4.1.5)",
+    "signName": "拉开保护筒取出灭火器图文不符",
+    "category": "4.1 安全标志",
+    "stdPage": 45,
+    "stdPageLabel": "规程 P45(印P42) 表A.5 #05",
+    "stdClause": "表A.5 #05",
+    "albumActual": "标题与名称写“松开卡扣取出灭火器”，图样文字实为“拉开保护筒取出灭火器”",
+    "stdRule": "标志名称必须与图样文字完全一致（规程表A.5 #05同错）",
+    "whyModify": "保护筒式与卡扣式灭火器取用方式不同，名称与画面矛盾会误导安装配型。",
+    "fixAction": "将 P81 标题与标志名称改为“拉开保护筒取出灭火器”（并反馈规程表A.5 #05联改）。",
+    "visual": {
+      "visualType": "content",
+      "actualHex": "#C83B2B",
+      "stdHex": "#C83B2B",
+      "badText": "标题:松开卡扣 / 图:拉开保护筒",
+      "goodText": "统一为:拉开保护筒取出灭火器"
+    },
+    "status": "待复审",
+    "includeInClientReport": true,
+    "clientNote": "",
+    "source": "core64",
+    "ledgerGrade": "A",
+    "relatedPages": [
+      81
+    ],
+    "iconUrl": "assets/icons/p81.webp",
+    "albumImgUrl": "assets/album/p81.webp",
+    "stdImgUrl": "assets/std/p45.webp",
+    "fullBboxes": [
+      {
+        "x": 16.51,
+        "y": 10.31,
+        "w": 22.46,
+        "h": 4.63,
+        "label": "错处定位：松开卡扣",
+        "zone": "spec"
+      },
+      {
+        "x": 4.2,
+        "y": 9.8,
+        "w": 52.0,
+        "h": 6.0,
+        "label": "页眉标题/编号核验处",
+        "zone": "header"
+      }
+    ],
+    "iconBboxes": [
+      {
+        "x": 12.0,
+        "y": 10.0,
+        "w": 76.0,
+        "h": 78.0,
+        "label": "图文/版式核验处"
+      }
+    ],
+    "comments": [],
+    "partyADecision": "",
+    "partyBProgress": "待整改",
+    "resolvedInVersion": null
+  },
+  {
+    "id": "M-05",
+    "severity": "P0",
+    "tags": [
+      "content"
+    ],
+    "albumPage": 88,
+    "albumPageLabel": "图册 P88 (4.1.5)",
+    "signName": "防火卷帘门下严禁堆放物品整页错贴",
+    "category": "4.1 安全标志",
+    "stdPage": 47,
+    "stdPageLabel": "规程 P47(印P44) 表A.5 #13",
+    "stdClause": "表A.5 #13",
+    "albumActual": "标题、标志名称、分类全部照抄上一页写“远程控制装置应急操作指引”，实际图样为防火卷帘门警示(70×300)",
+    "stdRule": "规程表A.5 #13 名称为“防火卷帘门下严禁堆放物品”",
+    "whyModify": "整页复制粘贴错位，属于最高级别的出版交付硬伤。",
+    "fixAction": "将 P88 页眉标题、标志名称、所属分类全部改为“防火卷帘门下严禁堆放物品”。",
+    "visual": {
+      "visualType": "content",
+      "actualHex": "#C83B2B",
+      "stdHex": "#C83B2B",
+      "badText": "标题:远程控制装置 (抄错P87)",
+      "goodText": "防火卷帘门下严禁堆放物品"
+    },
+    "status": "待复审",
+    "includeInClientReport": true,
+    "clientNote": "",
+    "source": "core64",
+    "ledgerGrade": "A",
+    "relatedPages": [
+      88
+    ],
+    "iconUrl": "assets/icons/p88.webp",
+    "albumImgUrl": "assets/album/p88.webp",
+    "stdImgUrl": "assets/std/p47.webp",
+    "fullBboxes": [
+      {
+        "x": 16.51,
+        "y": 10.31,
+        "w": 25.24,
+        "h": 4.63,
+        "label": "错处定位：远程控制装置",
+        "zone": "spec"
+      },
+      {
+        "x": 4.2,
+        "y": 9.8,
+        "w": 52.0,
+        "h": 6.0,
+        "label": "页眉标题/编号核验处",
+        "zone": "header"
+      }
+    ],
+    "iconBboxes": [
+      {
+        "x": 12.0,
+        "y": 10.0,
+        "w": 76.0,
+        "h": 78.0,
+        "label": "图文/版式核验处"
+      }
+    ],
+    "comments": [],
+    "partyADecision": "",
+    "partyBProgress": "待整改",
+    "resolvedInVersion": null
+  },
+  {
+    "id": "M-06",
+    "severity": "P0",
+    "tags": [
+      "content"
+    ],
+    "albumPage": 94,
+    "albumPageLabel": "图册 P94 & P95 (4.1.5)",
+    "signName": "标题漏“非”字致安全语义完全反转",
+    "category": "4.1 安全标志",
+    "stdPage": 12,
+    "stdPageLabel": "图册 P94/95 图样正文对比",
+    "stdClause": "6.3.5.3",
+    "albumActual": "页眉标题漏掉“非”字写成：“紧急情况请勿操作，否则将负法律责任！”",
+    "stdRule": "图样正文为：“非紧急情况请勿操作，否则将负法律责任”",
+    "whyModify": "漏掉否定词“非”字变成“紧急情况请勿操作”，属于高危安全文案事故。",
+    "fixAction": "在 P94、P95 页眉标题补全“非”字，并按 6.3.5.3 去除句末感叹号。",
+    "visual": {
+      "visualType": "content",
+      "actualHex": "#C83B2B",
+      "stdHex": "#C83B2B",
+      "badText": "紧急情况请勿操作 (漏“非”字!)",
+      "goodText": "非紧急情况请勿操作"
+    },
+    "status": "待复审",
+    "includeInClientReport": true,
+    "clientNote": "",
+    "source": "core64",
+    "ledgerGrade": "A",
+    "relatedPages": [
+      94,
+      95
+    ],
+    "iconUrl": "assets/icons/p94.webp",
+    "albumImgUrl": "assets/album/p94.webp",
+    "stdImgUrl": "assets/std/p12.webp",
+    "fullBboxes": [
+      {
+        "x": 16.51,
+        "y": 10.31,
+        "w": 25.24,
+        "h": 4.63,
+        "label": "错处定位：紧急情况请勿",
+        "zone": "spec"
+      },
+      {
+        "x": 4.2,
+        "y": 9.8,
+        "w": 52.0,
+        "h": 6.0,
+        "label": "页眉标题/编号核验处",
+        "zone": "header"
+      }
+    ],
+    "iconBboxes": [
+      {
+        "x": 12.0,
+        "y": 10.0,
+        "w": 76.0,
+        "h": 78.0,
+        "label": "图文/版式核验处"
+      }
+    ],
+    "comments": [],
+    "partyADecision": "",
+    "partyBProgress": "待整改",
+    "resolvedInVersion": null
+  },
+  {
+    "id": "M-07",
+    "severity": "P0",
+    "tags": [
+      "content",
+      "color"
+    ],
+    "albumPage": 167,
+    "albumPageLabel": "图册 P167-P170 (4页)",
+    "signName": "设备与管理区标志整章错放入 4.6 安检章",
+    "category": "4.6/4.7 安检与设备",
+    "stdPage": 19,
+    "stdPageLabel": "规程 P7 4.2.7 / P19 8.7 / P74表A.11",
+    "stdClause": "4.2.7 / 8.7 / 表A.11",
+    "albumActual": "车站控制室、一位/二位制动缓解 4 页全部归在“4.6 安检标志”，场景写公共区、扩展写安检类",
+    "stdRule": "规程明确其属于第7大类“设备与管理区标志”，适用车站设备区/车辆设备区",
+    "whyModify": "导致第 4.7 章整章消失，深灰色设备房门牌混入深蓝色安检章，违背国标7大分类体系。",
+    "fixAction": "新建“4.7 设备与管理区标志”，将 P167-P170 整体迁入，修改所属分类、适用场景与扩展规则。",
+    "visual": {
+      "visualType": "content",
+      "actualHex": "#3A3528",
+      "stdHex": "#3A3528",
+      "badText": "错放 4.6 安检标志 (公共区)",
+      "goodText": "新建 4.7 设备与管理区标志"
+    },
+    "status": "待复审",
+    "includeInClientReport": true,
+    "clientNote": "",
+    "source": "core64",
+    "ledgerGrade": "A",
+    "relatedPages": [
+      167,
+      168,
+      169,
+      170
+    ],
+    "iconUrl": "assets/icons/p167.webp",
+    "albumImgUrl": "assets/album/p167.webp",
+    "stdImgUrl": "assets/std/p19.webp",
+    "fullBboxes": [
+      {
+        "x": 8.8,
+        "y": 5.81,
+        "w": 23.99,
+        "h": 5.59,
+        "label": "错处定位：安检标志",
+        "zone": "spec"
+      },
+      {
+        "x": 4.2,
+        "y": 9.8,
+        "w": 52.0,
+        "h": 6.0,
+        "label": "页眉标题/编号核验处",
+        "zone": "header"
+      }
+    ],
+    "iconBboxes": [
+      {
+        "x": 12.0,
+        "y": 10.0,
+        "w": 76.0,
+        "h": 78.0,
+        "label": "图文/版式核验处"
+      }
+    ],
+    "comments": [],
+    "partyADecision": "",
+    "partyBProgress": "待整改",
+    "resolvedInVersion": null
+  },
+  {
+    "id": "M-08",
+    "severity": "P0",
+    "tags": [
+      "content"
+    ],
+    "albumPage": 146,
+    "albumPageLabel": "图册 P146-P165 (全部15张无障碍卡)",
+    "signName": "4.5 无障碍章扩展规则整章错抄综合信息类",
+    "category": "4.5 无障碍标志",
+    "stdPage": 18,
+    "stdPageLabel": "规程 P18(印P15) 8.5 扩展规则",
+    "stdClause": "8.5",
+    "albumActual": "P146-P165 共 15 张无障碍规格卡的扩展规则全部写成了“综合信息类标志统一规范”",
+    "stdRule": "规程8.5扩展规则：“无障碍类标志统一规范，更换文字与图标内容，如需改变尺寸需等比例缩放”",
+    "whyModify": "整章套用模板未修改，导致后续衍生无障碍标志引用错误的设计规则。",
+    "fixAction": "将 P146-P165 全部 15 张无障碍规格卡的扩展规则统一改为“无障碍类标志统一规范…”。",
+    "visual": {
+      "visualType": "content",
+      "actualHex": "#CF578A",
+      "stdHex": "#CF578A",
+      "badText": "扩展规则:综合信息类 (15页)",
+      "goodText": "无障碍类标志统一规范"
+    },
+    "status": "待复审",
+    "includeInClientReport": true,
+    "clientNote": "",
+    "source": "core64",
+    "ledgerGrade": "A",
+    "relatedPages": [
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157
+    ],
+    "iconUrl": "assets/icons/p146.webp",
+    "albumImgUrl": "assets/album/p146.webp",
+    "stdImgUrl": "assets/std/p18.webp",
+    "fullBboxes": [
+      {
+        "x": 2.76,
+        "y": 93.33,
+        "w": 43.96,
+        "h": 3.6,
+        "label": "规格卡：扩展规则异常",
+        "zone": "spec"
+      },
+      {
+        "x": 4.2,
+        "y": 9.8,
+        "w": 52.0,
+        "h": 6.0,
+        "label": "页眉标题/编号核验处",
+        "zone": "header"
+      }
+    ],
+    "iconBboxes": [
+      {
+        "x": 12.0,
+        "y": 10.0,
+        "w": 76.0,
+        "h": 78.0,
+        "label": "图文/版式核验处"
+      }
+    ],
+    "comments": [],
+    "partyADecision": "",
+    "partyBProgress": "待整改",
+    "resolvedInVersion": null
+  },
+  {
+    "id": "M-09",
+    "severity": "P0",
+    "tags": [
+      "content"
+    ],
+    "albumPage": 127,
+    "albumPageLabel": "图册 P38/55/77/86/123/127/138/154/163",
+    "signName": "全册错别字与严重英文错译汇总 (9处)",
+    "category": "全册必改文案",
+    "stdPage": 12,
+    "stdPageLabel": "规程 P12 6.3.5.2 / P30表A.2#12",
+    "stdClause": "6.3.5.2 / 4.3.2",
+    "albumActual": "P38停止倚靠；P55 39.6xmm；P77紧急解说装置；P86重要部位；P123形变上理；P127 No professional doors；P138-140 please contact call+全角逗号；P154改设备；P163/164 sheelchair",
+    "stdRule": "规程6.3.5.2严格遵循GB/T 18574标准译文，禁止错误翻译与错别字",
+    "whyModify": "诸如“No professional doors（没有专业门）”、“sheelchair”、“紧急解说装置”直接损害青岛地铁公共服务国际形象。",
+    "fixAction": "逐一更正：禁止倚靠 / 39.6mm / 紧急解锁装置 / 重点部位 / 形变处理 / Opening door by hand is not permitted / please call / 该设备 / wheelchair。",
+    "visual": {
+      "visualType": "content",
+      "actualHex": "#DC2626",
+      "stdHex": "#16A34A",
+      "badText": "No professional doors / sheelchair",
+      "goodText": "Opening door by hand... / wheelchair"
+    },
+    "status": "待复审",
+    "includeInClientReport": true,
+    "clientNote": "",
+    "source": "core64",
+    "ledgerGrade": "A",
+    "relatedPages": [
+      127,
+      38,
+      55,
+      77,
+      86,
+      123,
+      138,
+      154,
+      163
+    ],
+    "iconUrl": "assets/icons/p127.webp",
+    "albumImgUrl": "assets/album/p127.webp",
+    "stdImgUrl": "assets/std/p12.webp",
+    "fullBboxes": [
+      {
+        "x": 13.38,
+        "y": 58.33,
+        "w": 18.78,
+        "h": 3.6,
+        "label": "错处定位：professional",
+        "zone": "spec"
+      },
+      {
+        "x": 4.2,
+        "y": 9.8,
+        "w": 52.0,
+        "h": 6.0,
+        "label": "页眉标题/编号核验处",
+        "zone": "header"
+      }
+    ],
+    "iconBboxes": [
+      {
+        "x": 12.0,
+        "y": 10.0,
+        "w": 76.0,
+        "h": 78.0,
+        "label": "图文/版式核验处"
+      }
+    ],
+    "comments": [],
+    "partyADecision": "",
+    "partyBProgress": "待整改",
+    "resolvedInVersion": null
+  },
+  {
+    "id": "M-10",
+    "severity": "P0",
+    "tags": [
+      "content"
+    ],
+    "albumPage": 30,
+    "albumPageLabel": "图册 P30 / P46 / P119 / P130-131",
+    "signName": "小节号断层倒序 & P30 重复图例",
+    "category": "4.1/4.3/4.4 编排",
+    "stdPage": 27,
+    "stdPageLabel": "规程表A.2及出版编排规范",
+    "stdClause": "编排连续性",
+    "albumActual": "P46警告页头误写4.1.1(应4.1.2)；4.3.13跳4.3.15；4.4.7跳4.4.11再回4.4.10；P30重复贴两张相同“禁止随地吐痰”",
+    "stdRule": "小节编号须连续唯一，汇总页不得重复贴图",
+    "whyModify": "编号错乱影响施工采购按号索引，重复贴图易致漏放其他禁止标志。",
+    "fixAction": "第4章全量重新顺排三级小节号，修正 P46 标号，删除 P30 重复的禁止随地吐痰。",
+    "visual": {
+      "visualType": "content",
+      "actualHex": "#D97706",
+      "stdHex": "#16A34A",
+      "badText": "4.4.7→4.4.11→4.4.10 / 重复贴图",
+      "goodText": "顺排连续编号 / 去重补漏"
+    },
+    "status": "待复审",
+    "includeInClientReport": true,
+    "clientNote": "",
+    "source": "core64",
+    "ledgerGrade": "A",
+    "relatedPages": [
+      30,
+      130,
+      131,
+      46,
+      119
+    ],
+    "iconUrl": "assets/icons/p30.webp",
+    "albumImgUrl": "assets/album/p30.webp",
+    "stdImgUrl": "assets/std/p27.webp",
+    "fullBboxes": [
+      {
+        "x": 6.0,
+        "y": 16.0,
+        "w": 88.0,
+        "h": 68.0,
+        "label": "规范条文/色卡核验处",
+        "zone": "page"
+      }
+    ],
+    "iconBboxes": [
+      {
+        "x": 6.0,
+        "y": 12.0,
+        "w": 88.0,
+        "h": 74.0,
+        "label": "规范章问题位置"
+      }
+    ],
+    "comments": [],
+    "partyADecision": "",
+    "partyBProgress": "待整改",
+    "resolvedInVersion": null
+  },
+  {
+    "id": "M-11",
+    "severity": "P1",
+    "tags": [
+      "content"
+    ],
+    "albumPage": 27,
+    "albumPageLabel": "图册 P4 / P27-170 批量统改",
+    "signName": "母版页脚旧称、引用口语、标点与缺英文",
+    "category": "全册批量统改",
+    "stdPage": 12,
+    "stdPageLabel": "规程 P4 第2章 / P12 6.3.5.1/6.3.5.3",
+    "stdClause": "6.3.5.1 / 6.3.5.3",
+    "albumActual": "①P27-170页脚旧称“贴附式服务标识图册”；②P4引用写“GB15630是…(强条)”；③多页句末标点与Title Case；④P36/43/55/73/97/133/153等14页缺英文",
+    "stdRule": "统一使用新书名；短语中英文句末无标点、英文句首大写；服务标志中英双语呈现",
+    "whyModify": "母版页脚与标点规范度直接影响客户对图册专业性的第一印象。",
+    "fixAction": "改母版页脚一键全册修复；删P4“是”字与“(强条)”；规范短语标点；乘客高频提示补齐英文或登记特例。",
+    "visual": {
+      "visualType": "content",
+      "actualHex": "#2563EB",
+      "stdHex": "#16A34A",
+      "badText": "旧页脚 / 口语引用 / 14页缺英文",
+      "goodText": "统一新书名与双语标点规范"
+    },
+    "status": "待复审",
+    "includeInClientReport": true,
+    "clientNote": "",
+    "source": "core64",
+    "ledgerGrade": "B",
+    "relatedPages": [
+      27,
+      4
+    ],
+    "iconUrl": "assets/icons/p27.webp",
+    "albumImgUrl": "assets/album/p27.webp",
+    "stdImgUrl": "assets/std/p12.webp",
+    "fullBboxes": [
+      {
+        "x": 4.2,
+        "y": 9.8,
+        "w": 52.0,
+        "h": 6.0,
+        "label": "页眉标题/编号核验处",
+        "zone": "header"
+      }
+    ],
+    "iconBboxes": [
+      {
+        "x": 12.0,
+        "y": 10.0,
+        "w": 76.0,
+        "h": 78.0,
+        "label": "图文/版式核验处"
+      }
+    ],
+    "comments": [],
+    "partyADecision": "",
+    "partyBProgress": "待整改",
+    "resolvedInVersion": null
+  },
+  {
+    "id": "N-01",
+    "severity": "P1",
+    "ledgerGrade": "B",
+    "source": "core_added_from_ledger",
+    "tags": [
+      "content"
+    ],
+    "checkDim": "设计原则编号排版",
+    "albumPage": 5,
+    "albumPageLabel": "图册 P5 (规范章)",
+    "relatedPages": [
+      5
+    ],
+    "signName": "规范章 · 设计原则编号排版",
+    "category": "前24页规范章校对",
+    "stdPage": 5,
+    "stdPageLabel": "规程 P5 (1.2)",
+    "stdClause": "1.2",
+    "albumActual": "“4.文本可读原则”编号后缺空格",
+    "stdRule": "编号后统一空格（1. 2. 3. …）",
+    "whyModify": "排版统一性问题",
+    "fixAction": "按规程 1.2 修正为：编号后统一空格（1. 2. 3. …）",
+    "visual": {
+      "visualType": "content",
+      "actualHex": "#DC2626",
+      "stdHex": "#1677FF",
+      "badText": "“4.文本可读原则”编号后缺空格",
+      "goodText": "编号后统一空格（1. 2. 3. …）"
+    },
+    "iconUrl": "assets/icons/p5.webp",
+    "albumImgUrl": "assets/album/p5.webp",
+    "stdImgUrl": "assets/std/p5.webp",
+    "fullBboxes": [
+      {
+        "x": 8.95,
+        "y": 4.19,
+        "w": 23.99,
+        "h": 9.04,
+        "label": "错处定位：设计原则",
+        "zone": "spec"
+      }
+    ],
+    "iconBboxes": [
+      {
+        "x": 6.0,
+        "y": 12.0,
+        "w": 88.0,
+        "h": 74.0,
+        "label": "规范章问题位置"
+      }
+    ],
+    "status": "待复审",
+    "includeInClientReport": true,
+    "clientNote": "排版统一性问题",
+    "comments": [],
+    "partyADecision": "",
+    "partyBProgress": "待整改",
+    "resolvedInVersion": null
+  },
+  {
+    "id": "N-02",
+    "severity": "P1",
+    "ledgerGrade": "B",
+    "source": "core_added_from_ledger",
+    "tags": [
+      "color"
+    ],
+    "checkDim": "警告色号后缀口径",
+    "albumPage": 11,
+    "albumPageLabel": "图册 P11 (规范章)",
+    "relatedPages": [
+      11
+    ],
+    "signName": "规范章 · 警告色号后缀口径",
+    "category": "前24页规范章校对",
+    "stdPage": 5,
+    "stdPageLabel": "规程 P5 (5.2.2.1.2)",
+    "stdClause": "5.2.2.1.2",
+    "albumActual": "PANTONE 108 CP，后缀与规程不一致",
+    "stdRule": "PANTONE 108 C",
+    "whyModify": "统一色号后缀写法",
+    "fixAction": "按规程 5.2.2.1.2 修正为：PANTONE 108 C",
+    "visual": {
+      "visualType": "content",
+      "actualHex": "#DC2626",
+      "stdHex": "#1677FF",
+      "badText": "PANTONE 108 CP，后缀与规程不一",
+      "goodText": "PANTONE 108 C"
+    },
+    "iconUrl": "assets/icons/p11.webp",
+    "albumImgUrl": "assets/album/p11.webp",
+    "stdImgUrl": "assets/std/p5.webp",
+    "fullBboxes": [
+      {
+        "x": 10.2,
+        "y": 47.62,
+        "w": 19.02,
+        "h": 6.19,
+        "label": "错处定位：主色",
+        "zone": "spec"
+      }
+    ],
+    "iconBboxes": [
+      {
+        "x": 6.0,
+        "y": 12.0,
+        "w": 88.0,
+        "h": 74.0,
+        "label": "规范章问题位置"
+      }
+    ],
+    "status": "待复审",
+    "includeInClientReport": true,
+    "clientNote": "统一色号后缀写法",
+    "comments": [],
+    "partyADecision": "",
+    "partyBProgress": "待整改",
+    "resolvedInVersion": null
+  },
+  {
+    "id": "N-03",
+    "severity": "P2",
+    "ledgerGrade": "C",
+    "source": "core_added_from_ledger",
+    "tags": [
+      "content"
+    ],
+    "checkDim": "版面布置规则未收录",
+    "albumPage": 6,
+    "albumPageLabel": "图册 缺项 (规范章)",
+    "relatedPages": [
+      6
+    ],
+    "signName": "规范章 · 版面布置规则未收录",
+    "category": "前24页规范章校对",
+    "stdPage": 7,
+    "stdPageLabel": "规程 P7 (4.4)",
+    "stdClause": "4.4",
+    "albumActual": "图册规范章未收录该部分规则",
+    "stdRule": "箭头方位与图文左右/上下位置、纵向英文旋转 90°、镜像使用规则",
+    "whyModify": "需裁定：有意不收还是遗漏待补",
+    "fixAction": "按规程 4.4 修正为：箭头方位与图文左右/上下位置、纵向英文旋转 90°、镜像使用规则",
+    "visual": {
+      "visualType": "content",
+      "actualHex": "#DC2626",
+      "stdHex": "#1677FF",
+      "badText": "图册规范章未收录该部分规则",
+      "goodText": "箭头方位与图文左右/上下位置、纵向英文旋转 "
+    },
+    "iconUrl": "assets/icons/p6.webp",
+    "albumImgUrl": "assets/album/p6.webp",
+    "stdImgUrl": "assets/std/p7.webp",
+    "fullBboxes": [
+      {
+        "x": 6.0,
+        "y": 16.0,
+        "w": 88.0,
+        "h": 68.0,
+        "label": "规范条文/色卡核验处",
+        "zone": "page"
+      }
+    ],
+    "iconBboxes": [
+      {
+        "x": 6.0,
+        "y": 12.0,
+        "w": 88.0,
+        "h": 74.0,
+        "label": "规范章问题位置"
+      }
+    ],
+    "status": "待复审",
+    "includeInClientReport": true,
+    "clientNote": "需裁定：有意不收还是遗漏待补",
+    "comments": [],
+    "partyADecision": "",
+    "partyBProgress": "待整改",
+    "resolvedInVersion": null
+  },
+  {
+    "id": "N-04",
+    "severity": "P2",
+    "ledgerGrade": "C",
+    "source": "core_added_from_ledger",
+    "tags": [
+      "content"
+    ],
+    "checkDim": "设置高度规则未收录",
+    "albumPage": 6,
+    "albumPageLabel": "图册 缺项 (规范章)",
+    "relatedPages": [
+      6
+    ],
+    "signName": "规范章 · 设置高度规则未收录",
+    "category": "前24页规范章校对",
+    "stdPage": 7,
+    "stdPageLabel": "规程 P7 (4.5)",
+    "stdClause": "4.5",
+    "albumActual": "未收录",
+    "stdRule": "张贴标志下边缘距地宜 1.2m，远距离识别最小 ≥2m，兼顾轮椅视线",
+    "whyModify": "需裁定：有意不收还是遗漏待补",
+    "fixAction": "按规程 4.5 修正为：张贴标志下边缘距地宜 1.2m，远距离识别最小 ≥2m，兼顾轮椅视线",
+    "visual": {
+      "visualType": "content",
+      "actualHex": "#DC2626",
+      "stdHex": "#1677FF",
+      "badText": "未收录",
+      "goodText": "张贴标志下边缘距地宜 1.2m，远距离识别最"
+    },
+    "iconUrl": "assets/icons/p6.webp",
+    "albumImgUrl": "assets/album/p6.webp",
+    "stdImgUrl": "assets/std/p7.webp",
+    "fullBboxes": [
+      {
+        "x": 6.0,
+        "y": 16.0,
+        "w": 88.0,
+        "h": 68.0,
+        "label": "规范条文/色卡核验处",
+        "zone": "page"
+      }
+    ],
+    "iconBboxes": [
+      {
+        "x": 6.0,
+        "y": 12.0,
+        "w": 88.0,
+        "h": 74.0,
+        "label": "规范章问题位置"
+      }
+    ],
+    "status": "待复审",
+    "includeInClientReport": true,
+    "clientNote": "需裁定：有意不收还是遗漏待补",
+    "comments": [],
+    "partyADecision": "",
+    "partyBProgress": "待整改",
+    "resolvedInVersion": null
+  },
+  {
+    "id": "N-05",
+    "severity": "P2",
+    "ledgerGrade": "C",
+    "source": "core_added_from_ledger",
+    "tags": [
+      "content"
+    ],
+    "checkDim": "规划布置规则未收录",
+    "albumPage": 6,
+    "albumPageLabel": "图册 缺项 (规范章)",
+    "relatedPages": [
+      6
+    ],
+    "signName": "规范章 · 规划布置规则未收录",
+    "category": "前24页规范章校对",
+    "stdPage": 13,
+    "stdPageLabel": "规程 P13 (第7章)",
+    "stdClause": "第7章",
+    "albumActual": "未收录",
+    "stdRule": "贴附式不替代永久导向、布设优先级、布设高度、同区域样式统一与张贴质量",
+    "whyModify": "需裁定：有意不收还是遗漏待补",
+    "fixAction": "按规程 第7章 修正为：贴附式不替代永久导向、布设优先级、布设高度、同区域样式统一与张贴质量",
+    "visual": {
+      "visualType": "content",
+      "actualHex": "#DC2626",
+      "stdHex": "#1677FF",
+      "badText": "未收录",
+      "goodText": "贴附式不替代永久导向、布设优先级、布设高度、"
+    },
+    "iconUrl": "assets/icons/p6.webp",
+    "albumImgUrl": "assets/album/p6.webp",
+    "stdImgUrl": "assets/std/p13.webp",
+    "fullBboxes": [
+      {
+        "x": 6.0,
+        "y": 16.0,
+        "w": 88.0,
+        "h": 68.0,
+        "label": "规范条文/色卡核验处",
+        "zone": "page"
+      }
+    ],
+    "iconBboxes": [
+      {
+        "x": 6.0,
+        "y": 12.0,
+        "w": 88.0,
+        "h": 74.0,
+        "label": "规范章问题位置"
+      }
+    ],
+    "status": "待复审",
+    "includeInClientReport": true,
+    "clientNote": "需裁定：有意不收还是遗漏待补",
+    "comments": [],
+    "partyADecision": "",
+    "partyBProgress": "待整改",
+    "resolvedInVersion": null
+  },
+  {
+    "id": "N-06",
+    "severity": "P2",
+    "ledgerGrade": "C",
+    "source": "core_added_from_ledger",
+    "tags": [
+      "content"
+    ],
+    "checkDim": "分类具体设置条文未收录",
+    "albumPage": 6,
+    "albumPageLabel": "图册 缺项 (规范章)",
+    "relatedPages": [
+      6
+    ],
+    "signName": "规范章 · 分类具体设置条文未收录",
+    "category": "前24页规范章校对",
+    "stdPage": 6,
+    "stdPageLabel": "规程 P6 (4.2)",
+    "stdClause": "4.2",
+    "albumActual": "仅保留分类概述，未收录具体设置要求",
+    "stdRule": "乘车位置中间下车两侧上车、无障碍标志不被遮挡、枢纽安检标明交通方式、安全标志不与导向/广告混同等",
+    "whyModify": "需裁定：有意不收还是遗漏待补",
+    "fixAction": "按规程 4.2 修正为：乘车位置中间下车两侧上车、无障碍标志不被遮挡、枢纽安检标明交通方式、安全标志不与导向/广告混同等",
+    "visual": {
+      "visualType": "content",
+      "actualHex": "#DC2626",
+      "stdHex": "#1677FF",
+      "badText": "仅保留分类概述，未收录具体设置要求",
+      "goodText": "乘车位置中间下车两侧上车、无障碍标志不被遮挡"
+    },
+    "iconUrl": "assets/icons/p6.webp",
+    "albumImgUrl": "assets/album/p6.webp",
+    "stdImgUrl": "assets/std/p6.webp",
+    "fullBboxes": [
+      {
+        "x": 6.0,
+        "y": 16.0,
+        "w": 88.0,
+        "h": 68.0,
+        "label": "规范条文/色卡核验处",
+        "zone": "page"
+      }
+    ],
+    "iconBboxes": [
+      {
+        "x": 6.0,
+        "y": 12.0,
+        "w": 88.0,
+        "h": 74.0,
+        "label": "规范章问题位置"
+      }
+    ],
+    "status": "待复审",
+    "includeInClientReport": true,
+    "clientNote": "需裁定：有意不收还是遗漏待补",
+    "comments": [],
+    "partyADecision": "",
+    "partyBProgress": "待整改",
+    "resolvedInVersion": null
+  }
+]

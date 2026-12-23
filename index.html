@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>青岛地铁贴附式标识图册 · 智能审核、规程准则库与甲乙协同工作台</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <style>
+    :root {
+      --primary: #1677FF;
+      --primary-hover: #4096FF;
+      --primary-light: #E6F4FF;
+      --bg-page: #F4F7FB;
+      --text-main: #1E293B;
+    }
+    body {
+      font-family: "Inter", "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      margin: 0;
+      overflow-x: hidden;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+    .tech-header {
+      background: linear-gradient(120deg, #E8F2FF 0%, #F4F8FF 55%, #EBF4FF 100%);
+      border-bottom: 1px solid #DBEAFE;
+    }
+    .nav-item { position: relative; transition: all 0.18s ease; }
+    .nav-item.active {
+      background-color: var(--primary-light);
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .nav-item.active::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 8px; bottom: 8px;
+      width: 3.5px;
+      background-color: var(--primary);
+      border-radius: 0 4px 4px 0;
+    }
+    .drawer-panel {
+      transform: translateX(100%);
+      transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .drawer-panel.open { transform: translateX(0); }
+
+    .diff-old { background: #FEE2E2; color: #991B1B; text-decoration: line-through; padding: 1px 5px; border-radius: 4px; }
+    .diff-new { background: #DCFCE7; color: #166534; font-weight: 600; padding: 1px 5px; border-radius: 4px; }
+
+    .pill-btn.active {
+      background-color: #1677FF;
+      color: #FFFFFF;
+      border-color: #1677FF;
+      box-shadow: 0 2px 6px rgba(22,119,255,0.22);
+    }
+    @keyframes pulseRedBox {
+      0%, 100% { box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.85), 0 0 12px rgba(220, 38, 38, 0.35); }
+      50% { box-shadow: 0 0 0 3.5px rgba(239, 68, 68, 1), 0 0 18px rgba(239, 68, 68, 0.55); }
+    }
+    .err-bbox {
+      position: absolute;
+      border: 2px solid #DC2626;
+      background: rgba(239, 68, 68, 0.11);
+      border-radius: 5px;
+      animation: pulseRedBox 2.2s infinite;
+      pointer-events: none;
+    }
+    .err-bbox-tag {
+      position: absolute;
+      top: -20px;
+      left: -2px;
+      background: #DC2626;
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.18);
+    }
+  </style>
+</head>
+<body class="flex min-h-screen text-sm">
+
+  <!-- ==================== 左侧功能导航栏 (78px, 8大模块) ==================== -->
+  <aside class="w-[78px] shrink-0 bg-white border-r border-slate-200/80 flex flex-col items-center py-3.5 fixed top-0 bottom-0 left-0 z-30 select-none shadow-[2px_0_8px_rgba(15,23,42,0.03)]">
+    <div onclick="switchView('overview')" class="w-11 h-11 rounded-xl bg-gradient-to-br from-[#1677FF] to-[#0958D9] text-white flex flex-col items-center justify-center font-bold text-xs shadow-md mb-4 cursor-pointer" title="青岛地铁贴附式标识智能审核与协同平台">
+      <span>青铁</span>
+      <span class="text-[9px] font-normal opacity-85">v3.0</span>
+    </div>
+    <nav class="flex flex-col gap-1.5 w-full px-1.5 flex-1 overflow-y-auto">
+      <button id="nav-overview" onclick="switchView('overview')" class="nav-item active w-full py-2 rounded-xl flex flex-col items-center justify-center gap-1 text-slate-500 hover:text-[#1677FF] hover:bg-slate-50">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+        <span class="text-[11px] leading-none">总览</span>
+      </button>
+      <button id="nav-inspect" onclick="switchView('inspect')" class="nav-item w-full py-2 rounded-xl flex flex-col items-center justify-center gap-1 text-slate-500 hover:text-[#1677FF] hover:bg-slate-50">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+        <span class="text-[11px] leading-none">巡检台</span>
+      </button>
+      <button id="nav-rules" onclick="switchView('rules')" class="nav-item w-full py-2 rounded-xl flex flex-col items-center justify-center gap-1 text-slate-500 hover:text-[#1677FF] hover:bg-slate-50">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+        <span class="text-[11px] leading-none">准则库</span>
+      </button>
+      <button id="nav-recheck" onclick="switchView('recheck')" class="nav-item w-full py-2 rounded-xl flex flex-col items-center justify-center gap-1 text-slate-500 hover:text-[#1677FF] hover:bg-slate-50">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+        <span class="text-[11px] leading-none">图册复检</span>
+      </button>
+      <button id="nav-collab" onclick="switchView('collab')" class="nav-item w-full py-2 rounded-xl flex flex-col items-center justify-center gap-1 text-slate-500 hover:text-[#1677FF] hover:bg-slate-50 relative">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+        <span class="text-[11px] leading-none">甲乙协同</span>
+        <span id="nav-collab-badge" class="hidden absolute top-1 right-2 px-1 min-w-[15px] h-[15px] rounded-full bg-rose-500 text-white text-[9px] font-bold flex items-center justify-center">0</span>
+      </button>
+      <button id="nav-compare" onclick="switchView('compare')" class="nav-item w-full py-2 rounded-xl flex flex-col items-center justify-center gap-1 text-slate-500 hover:text-[#1677FF] hover:bg-slate-50">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+        <span class="text-[11px] leading-none">表对比</span>
+      </button>
+      <button id="nav-validator" onclick="switchView('validator')" class="nav-item w-full py-2 rounded-xl flex flex-col items-center justify-center gap-1 text-slate-500 hover:text-[#1677FF] hover:bg-slate-50">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        <span class="text-[11px] leading-none">校验器</span>
+      </button>
+      <button id="nav-export" onclick="switchView('export')" class="nav-item w-full py-2 rounded-xl flex flex-col items-center justify-center gap-1 text-slate-500 hover:text-[#1677FF] hover:bg-slate-50">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+        <span class="text-[11px] leading-none">导出备份</span>
+      </button>
+    </nav>
+    <div onclick="switchView('export')" class="mt-2 cursor-pointer flex flex-col items-center gap-0.5 text-[10px] text-emerald-600 px-1 text-center" title="点击管理本机电脑自动备份">
+      <span id="left-sync-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+      <span id="left-sync-txt">实时已存</span>
+    </div>
+  </aside>
+
+  <!-- ==================== 主内容区 ==================== -->
+  <main class="flex-1 ml-[78px] min-h-screen flex flex-col">
+
+    <!-- 顶栏：角色免口令切换 + 甲方提意见专属入口 + 导入最新图册复检 + 跨端协同 + 本机备份 -->
+    <header class="tech-header px-5 py-2.5 flex flex-wrap items-center justify-between gap-2.5 sticky top-0 z-20">
+      <div class="flex items-center gap-2.5 flex-wrap">
+        <h1 class="font-bold text-slate-800 text-[15px]">青岛地铁贴附式标识图册 · 智能审核与甲乙协同平台</h1>
+        <!-- 免口令甲乙视角切换器 -->
+        <div class="inline-flex items-center rounded-xl bg-white/90 p-0.5 border border-blue-200 shadow-sm text-xs">
+          <button id="role-btn-a" onclick="setRole('甲方')" class="px-2.5 py-1 rounded-lg font-semibold transition">👤 我是甲方 (客户/标准化室)</button>
+          <button id="role-btn-b" onclick="setRole('乙方')" class="px-2.5 py-1 rounded-lg font-semibold transition">🛠️ 我是乙方 (设计/编校)</button>
+        </div>
+        <input id="actor-name-input" type="text" onchange="saveActorName()" placeholder="填写署名(如:王工)" class="w-32 px-2.5 py-1 rounded-lg border border-blue-200 bg-white/90 text-xs text-slate-700 focus:outline-none focus:border-[#1677FF]" title="沟通留言与修改准则时自动带上您的署名" />
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- 甲方提供意见专属窗口按钮 -->
+        <button onclick="openFeedbackModal()" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5">
+          <span>💬 甲方提意见 / 冲突拍板</span>
+          <span id="top-fb-count" class="px-1.5 py-0.2 bg-white/25 rounded-full text-[10px]">0</span>
+        </button>
+
+        <!-- 导入最新图册自动复检按钮 -->
+        <button onclick="switchView('recheck')" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm transition flex items-center gap-1">
+          <span>📤 导入最新图册复检</span>
+        </button>
+
+        <!-- 微信/链接跨端同步按钮 -->
+        <button onclick="openShareSyncModal()" class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-blue-50 border border-blue-200 text-xs font-semibold text-[#1677FF] transition flex items-center gap-1" title="生成含最新意见与修改状态的协同链接发给客户或乙方">
+          <span id="sync-status-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span id="sync-status-label">发给客户/协同链接</span>
+        </button>
+
+        <!-- 一键本机备份 -->
+        <button onclick="quickDownloadFullBackup()" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-medium shadow-sm transition" title="一键将全部后端数据（含沟通记录、准则修订、复检状态）备份到这台电脑">
+          💾 备份到本机
+        </button>
+      </div>
+    </header>
+
+    <!-- 全部问题已解决全局横幅 (需求 8) -->
+    <div id="all-resolved-banner" class="hidden mx-5 mt-4 p-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white shadow-lg flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="text-2xl">🎉</span>
+        <div>
+          <div class="font-bold text-sm">恭喜！最新导入的《图册》已通过《技术规程》全量核验，所有问题均已解决！</div>
+          <div class="text-xs text-emerald-50 mt-0.5">后台持续检查确认：原核心问题与逐页台账错误均已清零，可直接导出最终定稿签字报告。</div>
+        </div>
+      </div>
+      <button onclick="exportClientWord()" class="px-3.5 py-1.5 rounded-xl bg-white text-emerald-700 font-bold text-xs shadow">导出结项签字报告 Word</button>
+    </div>
+
+    <!-- =========================================================================
+         视图 1：审核总览 (Overview)
+    ========================================================================== -->
+    <section id="view-overview" class="view-section p-5 space-y-5 max-w-[1640px] w-full mx-auto">
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="font-bold text-slate-800 text-[15px]">全册双源审核与整改核销总览</h2>
+            <p class="text-xs text-slate-400 mt-0.5">已完整融合「70 项专家精审核心问题」+「295 条全量逐页校对台账（覆盖全部 112 款样板与前 24 页规范章）」</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="local-folder-badge" onclick="bindLocalBackupFolder()" class="cursor-pointer text-[11px] text-slate-600 bg-slate-100 hover:bg-blue-50 hover:text-[#1677FF] px-3 py-1 rounded-full border border-slate-200 transition">📁 点击绑定本机电脑自动备份文件夹</span>
+            <span id="autosave-badge" class="text-[11px] text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-100">实时保存就绪</span>
+          </div>
+        </div>
+        <div id="ov-kpi-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 divide-y md:divide-y-0 md:divide-x divide-slate-100"></div>
+      </div>
+
+      <!-- 6 维缺陷视觉快筛卡片 -->
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3.5" id="ov-dim-cards"></div>
+
+      <!-- 171页热力页码矩阵 + 缺陷分布 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 bg-white rounded-2xl p-5 shadow-sm border border-slate-100 flex flex-col">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h3 class="font-bold text-slate-800 text-[14px]">《图册》171 页问题与解决状态热力矩阵</h3>
+              <p class="text-[11px] text-slate-400 mt-0.5">悬停即时预览该页完整高清图标与检出问题，点击直达巡检台</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5 text-[11px] text-slate-500">
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-rose-500"></span>P0/A级必改</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-purple-500"></span>标准冲突</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-amber-400"></span>B/C级待核</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-emerald-500"></span>已全部解决</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-slate-100 border border-slate-200"></span>无异常</span>
+            </div>
+          </div>
+          <div id="ov-page-matrix" class="grid grid-cols-12 sm:grid-cols-[repeat(19,minmax(0,1fr))] gap-1"></div>
+          <div id="ov-matrix-preview" class="mt-3 p-3 rounded-xl bg-slate-50 border border-slate-200/70 text-xs text-slate-600 min-h-[68px] flex items-center gap-3">
+            将鼠标悬停在上方彩色页码格上，可实时预览该页完整标志实图与所有问题明细；点击直接跳转精审。
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-white rounded-2xl p-5 shadow-sm border border-slate-100 flex flex-col gap-5">
+          <div>
+            <div class="flex items-center justify-between mb-2.5">
+              <h3 class="font-bold text-slate-800 text-[14px]">缺陷类型分布（点击筛选）</h3>
+              <span class="text-[11px] text-slate-400">核心库 + 台账联动</span>
+            </div>
+            <div id="ov-dim-bars" class="space-y-2"></div>
+          </div>
+          <div class="pt-3 border-t border-slate-100">
+            <div class="flex items-center justify-between mb-2.5">
+              <h3 class="font-bold text-slate-800 text-[14px]">最新甲乙协同动态 & 复检记录</h3>
+              <button onclick="switchView('collab')" class="text-[11px] text-[#1677FF] hover:underline">进入协同中心 →</button>
+            </div>
+            <div id="ov-recent-feed" class="space-y-2 max-h-[190px] overflow-y-auto text-xs"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         视图 2：视觉巡检台 (Inspect: Real Cropped Sign Icons + Red Error Boxes)
+    ========================================================================== -->
+    <section id="view-inspect" class="view-section hidden p-5 space-y-4 max-w-[1640px] w-full mx-auto">
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-3">
+        <!-- 数据源与展示模式顶栏 -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
+          <div class="inline-flex flex-wrap rounded-xl bg-slate-100 p-1 text-xs gap-1">
+            <button id="ds-btn-core" onclick="setInspectDataset('core')" class="px-3 py-1.5 rounded-lg font-bold bg-white text-[#1677FF] shadow-sm transition">🔥 核心精审清单 (<span id="cnt-ds-core">70</span>)</button>
+            <button id="ds-btn-ledger" onclick="setInspectDataset('ledger')" class="px-3 py-1.5 rounded-lg font-medium text-slate-600 hover:text-slate-900 transition">📋 全量逐页校对台账 (<span id="cnt-ds-ledger">295</span>)</button>
+            <button id="ds-btn-byPage" onclick="setInspectDataset('byPage')" class="px-3 py-1.5 rounded-lg font-medium text-slate-600 hover:text-slate-900 transition">🖼️ 按图册页码聚合 (112款标志总览)</button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- 卡片视觉模式：完整高清标志实图+红框 vs 6维SVG剖面 -->
+            <div class="inline-flex rounded-lg border border-blue-200 p-0.5 bg-blue-50/50 text-xs">
+              <button id="vis-real-btn" onclick="setCardVisualStyle('real')" class="px-2.5 py-1 rounded-md font-semibold bg-[#1677FF] text-white shadow-sm transition">🖼️ 完整标志实图+红框标错</button>
+              <button id="vis-svg-btn" onclick="setCardVisualStyle('svg')" class="px-2.5 py-1 rounded-md font-medium text-slate-600 hover:text-slate-900 transition">📐 6维SVG规则剖面</button>
+            </div>
+            <div class="inline-flex rounded-lg border border-slate-200 p-0.5 bg-slate-100 text-xs">
+              <button id="mode-cards-btn" onclick="setInspectMode('cards')" class="px-2.5 py-1 rounded-md font-medium bg-white text-[#1677FF] shadow-sm transition">卡片墙</button>
+              <button id="mode-table-btn" onclick="setInspectMode('table')" class="px-2.5 py-1 rounded-md font-medium text-slate-500 hover:text-slate-800 transition">双书追索表</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 快筛胶囊 -->
+        <div id="inspect-pills" class="flex flex-wrap items-center gap-2"></div>
+
+        <!-- 搜索与分级状态筛选 -->
+        <div class="flex flex-wrap items-center gap-2.5 pt-2 border-t border-slate-100">
+          <div class="relative flex-1 min-w-[220px]">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <input id="ins-search" type="text" oninput="renderInspect()" placeholder="输入页码(P88/88)、标志名、条款号(6.1.2)、色值(#D6618B)或错字检索..." class="w-full pl-9 pr-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-[#1677FF] bg-slate-50/50" />
+          </div>
+          <select id="ins-sev" onchange="renderInspect()" class="text-xs border border-slate-200 rounded-lg px-2.5 py-2 bg-white text-slate-700">
+            <option value="ALL">全部分级 (P0/A/B/C/冲突)</option>
+            <option value="P0">P0 / A级（必改硬伤）</option>
+            <option value="P1">P1 / B级（建议核对统改）</option>
+            <option value="P2">P2 / C级（待人工确认）</option>
+            <option value="冲突">标准内部冲突（待甲方拍板）</option>
+          </select>
+          <select id="ins-status" onchange="renderInspect()" class="text-xs border border-slate-200 rounded-lg px-2.5 py-2 bg-white text-slate-700">
+            <option value="ALL">全部处理/解决状态</option>
+            <option value="UNRESOLVED">⏳ 仅看未解决项</option>
+            <option value="已解决">✅ 已解决（新图册复检通过）</option>
+            <option value="待复审">待复审</option>
+            <option value="确认要改">确认要改</option>
+            <option value="已改待复检">乙方已改待复检</option>
+            <option value="特例放行">特例放行</option>
+            <option value="误报跳过">误报跳过</option>
+            <option value="待标准归口确认">待标准归口确认</option>
+          </select>
+          <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-blue-200 bg-blue-50/60 text-xs font-medium text-[#1677FF] cursor-pointer select-none">
+            <input id="ins-has-chat" type="checkbox" onchange="renderInspect()" class="rounded text-[#1677FF]" />
+            仅看有甲乙留言
+          </label>
+        </div>
+
+        <!-- 批量操作栏 -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs">
+          <div class="flex flex-wrap items-center gap-2 text-slate-500">
+            <label class="inline-flex items-center gap-1.5 cursor-pointer">
+              <input id="ins-select-all" type="checkbox" onchange="toggleSelectAllInspect(this.checked)" class="rounded border-slate-300" />
+              全选当前筛选 (<strong id="ins-count" class="text-slate-800">0</strong> 条)
+            </label>
+            <span id="ins-batch-bar" class="hidden items-center gap-1.5 ml-2 pl-2 border-l border-slate-200 flex-wrap">
+              <span>已选 <strong id="ins-sel-count" class="text-[#1677FF]">0</strong> 项：</span>
+              <button onclick="batchSetStatus('确认要改')" class="px-2 py-1 rounded bg-rose-50 text-rose-600 hover:bg-rose-100 font-medium">设为确认要改</button>
+              <button onclick="batchSetStatus('已改待复检')" class="px-2 py-1 rounded bg-indigo-50 text-indigo-600 hover:bg-indigo-100 font-medium">乙方已改待复检</button>
+              <button onclick="batchSetStatus('已解决')" class="px-2 py-1 rounded bg-emerald-600 text-white hover:bg-emerald-700 font-medium">✓ 标记已解决</button>
+              <button onclick="batchSetStatus('特例放行')" class="px-2 py-1 rounded bg-teal-50 text-teal-700 hover:bg-teal-100 font-medium">设为特例放行</button>
+            </span>
+          </div>
+          <button onclick="resetInspectFilters()" class="text-slate-400 hover:text-[#1677FF]">重置全部筛选</button>
+        </div>
+      </div>
+
+      <!-- 卡片墙容器 -->
+      <div id="ins-cards-container" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+
+      <!-- 表格容器 -->
+      <div id="ins-table-container" class="hidden bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-xs text-slate-500">
+                <th class="py-3 px-3 w-9 text-center">选</th>
+                <th class="py-3 px-3 w-24">编号/级别</th>
+                <th class="py-3 px-3 w-28">完整标志缩略</th>
+                <th class="py-3 px-3 w-44">图册页码与标志</th>
+                <th class="py-3 px-3 w-44">规程依据与要求</th>
+                <th class="py-3 px-3 min-w-[200px]">图册现状与错因</th>
+                <th class="py-3 px-3 w-40">甲乙沟通 / 状态</th>
+                <th class="py-3 px-3 w-20 text-center">操作</th>
+              </tr>
+            </thead>
+            <tbody id="ins-tbody" class="divide-y divide-slate-100 text-xs"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         视图 3：规程准则库 (Rules Knowledge Base - 需求 3)
+    ========================================================================== -->
+    <section id="view-rules" class="view-section hidden p-5 space-y-5 max-w-[1640px] w-full mx-auto">
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="font-bold text-slate-800 text-[16px]">《城市轨道交通车站和车辆贴附式标识技术规程》全量准则查阅与在线修订中心</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Q/QD Ⅰ-ZG-102013J—2026 全文 156 条核心准则 + 色彩/圆角/白边/字体参数矩阵 + 附录 A（表A.1~A.11）标准图例。<strong>在此修改任何参数后，将实时驱动「图册自动复检」与「单标校验器」！</strong></p>
+          </div>
+          <div class="inline-flex rounded-xl bg-slate-100 p-1 text-xs gap-1">
+            <button id="rtab-engine" onclick="setRulesSubTab('engine')" class="px-3 py-1.5 rounded-lg font-bold bg-white text-[#1677FF] shadow-sm">⚙️ 核心执行参数表（可直接改色值/R/B/字体）</button>
+            <button id="rtab-clauses" onclick="setRulesSubTab('clauses')" class="px-3 py-1.5 rounded-lg font-medium text-slate-600 hover:text-slate-900">📖 第1~8章条文全文检索与编辑 (156条)</button>
+            <button id="rtab-appendix" onclick="setRulesSubTab('appendix')" class="px-3 py-1.5 rounded-lg font-medium text-slate-600 hover:text-slate-900">🗂️ 附录A标准图例 & 112款标志基准表</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3A: 可执行核心参数矩阵 -->
+      <div id="rules-box-engine" class="space-y-5"></div>
+
+      <!-- 3B: 156条规程全文检索与编辑 -->
+      <div id="rules-box-clauses" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 flex flex-wrap items-center gap-3">
+          <input id="rule-search-input" type="text" oninput="renderRulesClauses()" placeholder="检索条款号(如 5.2.4 / 6.1.2 / 6.3.6)、关键词(圆角/白边/潘通/字高/设置高度/无障碍)..." class="flex-1 min-w-[240px] px-3.5 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-[#1677FF]" />
+          <select id="rule-chap-select" onchange="renderRulesClauses()" class="px-3 py-2 rounded-xl border border-slate-200 text-xs bg-white">
+            <option value="ALL">全部章节 (第1~8章)</option>
+            <option value="1 范围">第1章 范围</option>
+            <option value="2 规范性引用文件">第2章 规范性引用文件</option>
+            <option value="4 技术要素">第4章 技术要素（原则/7大分类/字体/布置/高度）</option>
+            <option value="5 色彩设计">第5章 色彩设计（7大类专属潘通/CMYK/HEX）</option>
+            <option value="6 版面设计">第6章 版面设计（圆角表1 / 白边表2 / 字高禁线）</option>
+            <option value="7 规划布置">第7章 规划布置（优先级/高度/张贴质量）</option>
+            <option value="8 分类设计规范（示例）">第8章 分类设计规范与扩展规则</option>
+          </select>
+          <button onclick="openAddClauseModal()" class="px-3.5 py-2 rounded-xl bg-[#1677FF] hover:bg-[#4096FF] text-white text-xs font-semibold">+ 新增补充准则条款</button>
+        </div>
+        <div id="rules-clauses-list" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- 3C: 附录A标准图例与112款基准表 -->
+      <div id="rules-box-appendix" class="hidden space-y-5"></div>
+    </section>
+
+    <!-- =========================================================================
+         视图 4：导入最新图册自动复检中心 (Recheck Engine - 需求 4 & 8)
+    ========================================================================== -->
+    <section id="view-recheck" class="view-section hidden p-5 space-y-5 max-w-[1640px] w-full mx-auto">
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-indigo-100">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div class="max-w-3xl">
+            <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 font-bold text-[11px] border border-indigo-200">自动化持续检查与问题核销引擎</span>
+            <h2 class="font-bold text-slate-800 text-lg mt-2">导入最新修订版《图册》PDF · 自动按最新规程准则复检并核销已解决问题</h2>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+              上传乙方修改后的新版《图册》PDF 后，系统将自动扫描每一页的<strong>完整标志图标、主副色 HEX、尺寸 W×H、圆角 R、白边 B、字体名称、最小字高、页眉标题及错别字</strong>，依据「准则库」当前生效参数逐项复核：<br/>
+              • 若原错误在新图册中已修复 → 自动变绿标记为 <strong>“✅ 已解决”</strong> 并提取新版高清标志实图；<br/>
+              • 若全册所有问题均已修复且无新增违规 → 立即弹出 <strong>“🎉 所有问题均已解决”</strong> 全册通关确认！
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="runSimulatedRecheck('partial')" class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-semibold transition">⚡ 演示：模拟导入修复部分问题的图册</button>
+            <button onclick="runSimulatedRecheck('all_clear')" class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-semibold transition">🎉 演示：模拟导入全部问题已清零定稿图册</button>
+          </div>
+        </div>
+
+        <!-- 上传拖拽框 -->
+        <div class="mt-5 border-2 border-dashed border-indigo-300 hover:border-[#1677FF] rounded-2xl p-8 bg-indigo-50/30 text-center transition">
+          <label class="cursor-pointer flex flex-col items-center gap-2">
+            <div class="w-12 h-12 rounded-2xl bg-indigo-600 text-white flex items-center justify-center text-xl shadow-md">📄</div>
+            <div class="font-bold text-slate-800 text-sm">点击选择或拖拽最新修订版《青岛地铁贴附式标识图册》PDF 文件 (.pdf)</div>
+            <div class="text-xs text-slate-500">支持全册 171 页或单章抽样 PDF 导入检查 · 自动使用准则库最新修订标准 · 检查结果自动写入后端备份</div>
+            <input id="recheck-pdf-input" type="file" accept=".pdf" onchange="handleNewAlbumPdfRecheck(event)" class="hidden" />
+          </label>
+        </div>
+
+        <!-- 实时解析进度条 -->
+        <div id="recheck-progress-box" class="hidden mt-4 p-4 rounded-xl bg-slate-900 text-white space-y-2">
+          <div class="flex justify-between text-xs">
+            <span id="recheck-progress-text">正在初始化 PDF 解析引擎...</span>
+            <span id="recheck-progress-pct" class="font-mono font-bold text-emerald-400">0%</span>
+          </div>
+          <div class="h-2.5 bg-slate-700 rounded-full overflow-hidden">
+            <div id="recheck-progress-bar" class="h-full bg-gradient-to-r from-blue-400 to-emerald-400 transition-all" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 最新一次复检结果报告 -->
+      <div id="recheck-latest-report" class="hidden"></div>
+
+      <!-- 后台持续检查历史时间轴 -->
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-bold text-slate-800 text-[15px]">📊 后台图册版本持续检查记录（自动同步至本地备份）</h3>
+          <button onclick="reEvaluateCurrentBaselineWithRules()" class="px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-[#1677FF] text-xs font-semibold transition">🔄 按最新修改后的准则库立即重算当前状态</button>
+        </div>
+        <div id="recheck-history-list" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         视图 5：甲乙交互沟通与甲方意见中心 (Collab - 需求 1 & 5)
+    ========================================================================== -->
+    <section id="view-collab" class="view-section hidden p-5 space-y-5 max-w-[1640px] w-full mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- 左栏：甲方意见提交窗口 & 9项标准冲突一键拍板 -->
+        <div class="lg:col-span-5 space-y-5">
+          <div class="bg-white rounded-2xl p-5 shadow-sm border border-amber-200">
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="font-bold text-slate-800 text-[15px]">✍️ 甲方提供意见专属录入窗口</h2>
+              <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-700 text-[11px] font-semibold">乙方实时可见并登记整改</span>
+            </div>
+            <div class="space-y-3 text-xs">
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-slate-600 font-medium mb-1">意见提出人 / 部门</label>
+                  <input id="fb-author" type="text" placeholder="如：张工（标准化室）" class="w-full border border-slate-200 rounded-lg px-2.5 py-2" />
+                </div>
+                <div>
+                  <label class="block text-slate-600 font-medium mb-1">意见类别</label>
+                  <select id="fb-type" class="w-full border border-slate-200 rounded-lg px-2.5 py-2 bg-white">
+                    <option value="标准冲突拍板">⚖️ 标准色值/尺寸拍板</option>
+                    <option value="图面修改要求">🎨 标志图面/文案修改要求</option>
+                    <option value="特例保留确认">✅ 现场特例保留确认</option>
+                    <option value="新增标识需求">➕ 新增贴附式标识需求</option>
+                    <option value="整体编排意见">📑 整体目录与排版意见</option>
+                  </select>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-slate-600 font-medium mb-1">关联页码（选填）</label>
+                  <input id="fb-page" type="text" placeholder="如：P88 或 P146-165" class="w-full border border-slate-200 rounded-lg px-2.5 py-2" />
+                </div>
+                <div>
+                  <label class="block text-slate-600 font-medium mb-1">关联问题编号（选填）</label>
+                  <input id="fb-target" type="text" placeholder="如：S-01 / M-05" class="w-full border border-slate-200 rounded-lg px-2.5 py-2" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-slate-600 font-medium mb-1">甲方具体指导意见</label>
+                <textarea id="fb-content" rows="3" placeholder="请输入甲方审核意见、定稿色值或现场特殊要求..." class="w-full border border-slate-200 rounded-lg p-2.5 focus:outline-none focus:border-[#1677FF]"></textarea>
+              </div>
+              <button onclick="submitPartyAFeedback('page')" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold shadow-sm transition">
+                立即提交甲方意见（自动归档至乙方整改台账）
+              </button>
+            </div>
+          </div>
+
+          <!-- 9项标准内部冲突甲方一键拍板卡 -->
+          <div class="bg-white rounded-2xl p-5 shadow-sm border border-purple-200">
+            <h3 class="font-bold text-slate-800 text-[15px] mb-1">⚖️ 待甲方一键拍板的标准冲突项（拍板即自动更新准则库）</h3>
+            <p class="text-xs text-slate-400 mb-3">点击任一拍板方案，系统自动记录甲方决策、联动更新《规程准则库》并将对应冲突标为已裁定</p>
+            <div id="collab-conflict-cards" class="space-y-3 max-h-[520px] overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+
+        <!-- 右栏：乙方记录更改台账 & 全站单卡沟通实时流 -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <h3 class="font-bold text-slate-800 text-[15px]">📋 甲方意见清单与乙方修改记录闭环台账</h3>
+                <p class="text-xs text-slate-400 mt-0.5">乙方可逐条切换「待处理 → 改图中 → 已改待复检 → 已闭环」并填写修改落实记录</p>
+              </div>
+              <button onclick="exportCollabExcel()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">导出甲乙沟通台账 Excel</button>
+            </div>
+            <div id="collab-feedback-list" class="space-y-3"></div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100">
+            <h3 class="font-bold text-slate-800 text-[15px] mb-3">💬 各标志卡片内的甲乙实时对话汇总</h3>
+            <div id="collab-card-chats" class="space-y-2.5 max-h-[420px] overflow-y-auto"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         视图 6：Excel 导入对比 (Compare & Anti-mistake)
+    ========================================================================== -->
+    <section id="view-compare" class="view-section hidden p-5 space-y-5 max-w-[1640px] w-full mx-auto">
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="font-bold text-slate-800 text-[15px]">Excel 修改版导入对比与 4 项防呆拦截</h2>
+            <p class="text-xs text-slate-400 mt-0.5">支持导入改好的 .xlsx / .xls / .csv 与工作台基准逐行比对，自动拦截 P0 漏处理、特例无理由、错字残留与新增行</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="exportFullExcel()" class="px-3 py-1.5 rounded-lg border border-slate-200 hover:border-[#1677FF] text-slate-700 text-xs font-medium bg-white">下载当前全量 Excel</button>
+            <button onclick="loadSimulatedCompare()" class="px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-medium">一键加载模拟修订版体验</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="border-2 border-dashed border-slate-200 hover:border-[#1677FF] rounded-xl p-4 bg-slate-50/50">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-semibold text-slate-700 text-xs">1. 基准版 Excel（默认绑定当前工作台数据）</span>
+              <span id="cmp-base-badge" class="text-[11px] px-2 py-0.5 rounded bg-blue-50 text-[#1677FF]">工作台当前基准</span>
+            </div>
+            <label class="flex flex-col items-center justify-center py-4 cursor-pointer text-center">
+              <span class="text-xs text-slate-600">可选：点击上传自定义基准版 <span class="text-[#1677FF]">.xlsx / .xls / .csv</span></span>
+              <input type="file" accept=".xlsx,.xls,.csv" onchange="handleExcelUpload(event, 'base')" class="hidden" />
+            </label>
+          </div>
+          <div class="border-2 border-dashed border-blue-300 hover:border-[#1677FF] rounded-xl p-4 bg-blue-50/30">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-semibold text-slate-700 text-xs">2. 改好的修订版 Excel</span>
+              <span id="cmp-rev-badge" class="text-[11px] px-2 py-0.5 rounded bg-slate-100 text-slate-500">待上传</span>
+            </div>
+            <label class="flex flex-col items-center justify-center py-4 cursor-pointer text-center">
+              <span class="text-xs text-slate-700 font-medium">点击上传修改好的 <span class="text-[#1677FF]">.xlsx / .xls / .csv</span> 立即比对</span>
+              <input type="file" accept=".xlsx,.xls,.csv" onchange="handleExcelUpload(event, 'revised')" class="hidden" />
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div id="cmp-result-box" class="hidden space-y-4">
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
+          <div onclick="setCmpFilter('ALL')" class="bg-white rounded-xl p-3.5 border border-slate-100 shadow-sm cursor-pointer"><div class="text-xs text-slate-400">全部条目</div><div id="cmp-st-all" class="text-xl font-bold text-slate-800 mt-1">0</div></div>
+          <div onclick="setCmpFilter('CHANGED')" class="bg-white rounded-xl p-3.5 border border-emerald-100 shadow-sm cursor-pointer"><div class="text-xs text-emerald-600">已变更</div><div id="cmp-st-chg" class="text-xl font-bold text-emerald-600 mt-1">0</div></div>
+          <div onclick="setCmpFilter('RISK')" class="bg-rose-50/40 rounded-xl p-3.5 border border-rose-200 shadow-sm cursor-pointer"><div class="text-xs text-rose-600 font-medium">防呆拦截</div><div id="cmp-st-rsk" class="text-xl font-bold text-rose-600 mt-1">0</div></div>
+          <div onclick="setCmpFilter('ADDED')" class="bg-white rounded-xl p-3.5 border border-blue-100 shadow-sm cursor-pointer"><div class="text-xs text-[#1677FF]">新增/移除</div><div id="cmp-st-add" class="text-xl font-bold text-[#1677FF] mt-1">0</div></div>
+          <div onclick="setCmpFilter('UNCHANGED')" class="bg-white rounded-xl p-3.5 border border-slate-100 shadow-sm cursor-pointer"><div class="text-xs text-slate-400">未变更</div><div id="cmp-st-unc" class="text-xl font-bold text-slate-500 mt-1">0</div></div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 flex flex-wrap items-center justify-between gap-2">
+          <div class="text-xs text-slate-600">当前筛选：<strong id="cmp-filter-label" class="text-[#1677FF]">全部比对条目</strong></div>
+          <div class="flex items-center gap-2">
+            <button onclick="syncCompareToWorkbench()" class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium">一键写回工作台</button>
+            <button onclick="exportDiffReportExcel()" class="px-3.5 py-2 rounded-lg bg-[#1677FF] hover:bg-[#4096FF] text-white text-xs font-medium">导出差异报告 Excel</button>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-xs text-slate-500">
+                  <th class="py-3 px-3 w-20">编号</th>
+                  <th class="py-3 px-3 w-24">状态</th>
+                  <th class="py-3 px-3 min-w-[180px]">复审结论变更</th>
+                  <th class="py-3 px-3 min-w-[220px]">说明/备注差异</th>
+                  <th class="py-3 px-3 min-w-[220px]">4项防呆拦截提示</th>
+                </tr>
+              </thead>
+              <tbody id="cmp-tbody" class="divide-y divide-slate-100 text-xs"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         视图 7：单标规则实时校验器 (Validator - 实时读取最新准则库)
+    ========================================================================== -->
+    <section id="view-validator" class="view-section hidden p-5 max-w-[1640px] w-full mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-5 bg-white rounded-2xl p-5 shadow-sm border border-slate-100 space-y-3.5 text-xs">
+          <div>
+            <h2 class="font-bold text-slate-800 text-[15px]">单标规则实时校验器（实时联动《准则库》最新参数）</h2>
+            <p class="text-slate-400 mt-0.5">输入任意标志参数，自动按您在「准则库」设定的最新色值、圆角、白边与字体标准核验</p>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="block text-slate-600 font-medium mb-1">标志名称</label><input id="val-name" type="text" value="禁止倚靠" oninput="runValidator()" class="w-full border border-slate-200 rounded-lg px-2.5 py-2" /></div>
+            <div><label class="block text-slate-600 font-medium mb-1">图册页码(选填)</label><input id="val-page" type="number" value="27" oninput="runValidator()" class="w-full border border-slate-200 rounded-lg px-2.5 py-2" /></div>
+          </div>
+          <div>
+            <label class="block text-slate-600 font-medium mb-1">所属大类（动态读取准则库主色）</label>
+            <select id="val-cat" onchange="onValidatorCatChange()" class="w-full border border-slate-200 rounded-lg px-2.5 py-2 bg-white"></select>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="block text-slate-600 font-medium mb-1">当前主色 HEX</label><input id="val-hex" type="text" value="#C83B2B" oninput="runValidator()" class="w-full border border-slate-200 rounded-lg px-2.5 py-2 font-mono" /></div>
+            <div><label class="block text-slate-600 font-medium mb-1">当前副色/底色 HEX</label><input id="val-hex2" type="text" value="#FFFFFF" oninput="runValidator()" class="w-full border border-slate-200 rounded-lg px-2.5 py-2 font-mono" /></div>
+          </div>
+          <div class="grid grid-cols-4 gap-2">
+            <div><label class="block text-slate-600 mb-1">宽 W(mm)</label><input id="val-w" type="number" value="300" oninput="runValidator()" class="w-full border border-slate-200 rounded-lg px-2 py-1.5" /></div>
+            <div><label class="block text-slate-600 mb-1">高 H(mm)</label><input id="val-h" type="number" value="450" oninput="runValidator()" class="w-full border border-slate-200 rounded-lg px-2 py-1.5" /></div>
+            <div><label class="block text-slate-600 mb-1">圆角 R</label><input id="val-r" type="number" value="20" oninput="runValidator()" class="w-full border border-slate-200 rounded-lg px-2 py-1.5" /></div>
+            <div><label class="block text-slate-600 mb-1">白边 B</label><input id="val-b" type="number" value="10" oninput="runValidator()" class="w-full border border-slate-200 rounded-lg px-2 py-1.5" /></div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="block text-slate-600 mb-1">中文字体</label><input id="val-cnf" type="text" value="方正兰亭准黑简体" oninput="runValidator()" class="w-full border border-slate-200 rounded-lg px-2.5 py-1.5" /></div>
+            <div><label class="block text-slate-600 mb-1">中文字高(mm)</label><input id="val-cnh" type="number" step="0.1" value="31.2" oninput="runValidator()" class="w-full border border-slate-200 rounded-lg px-2.5 py-1.5" /></div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="block text-slate-600 mb-1">英文字体</label><input id="val-enf" type="text" value="Helvetica Bold" oninput="runValidator()" class="w-full border border-slate-200 rounded-lg px-2.5 py-1.5" /></div>
+            <div><label class="block text-slate-600 mb-1">英文字高(mm)</label><input id="val-enh" type="number" step="0.1" value="19.9" oninput="runValidator()" class="w-full border border-slate-200 rounded-lg px-2.5 py-1.5" /></div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="block text-slate-600 mb-1">中文文案</label><input id="val-cnt" type="text" value="禁止倚靠" oninput="runValidator()" class="w-full border border-slate-200 rounded-lg px-2.5 py-1.5" /></div>
+            <div><label class="block text-slate-600 mb-1">英文文案</label><input id="val-ent" type="text" value="No leaning against" oninput="runValidator()" class="w-full border border-slate-200 rounded-lg px-2.5 py-1.5" /></div>
+          </div>
+          <button onclick="addValidatorToAudit()" class="w-full py-2.5 rounded-xl bg-[#1677FF] hover:bg-[#4096FF] text-white font-semibold shadow-sm transition">
+            + 一键加入核心审核清单
+          </button>
+        </div>
+
+        <div class="lg:col-span-7 space-y-5">
+          <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-bold text-slate-800 text-[14px]">当前输入 vs 最新准则标准（实时 SVG 视觉对照）</h3>
+              <span id="val-badge" class="text-xs px-2.5 py-1 rounded-full font-semibold"></span>
+            </div>
+            <div id="val-svg-compare" class="bg-slate-50 rounded-xl p-4 border border-slate-200/70"></div>
+          </div>
+          <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100">
+            <h3 class="font-bold text-slate-800 text-[14px] mb-3">《技术规程》动态准则逐项判定</h3>
+            <div id="val-rules" class="space-y-2 text-xs"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         视图 8：交付导出与本机电脑后端数据自动备份中心 (Export & Local Backup - 需求 9)
+    ========================================================================== -->
+    <section id="view-export" class="view-section hidden p-5 space-y-5 max-w-[1640px] w-full mx-auto">
+      <!-- 本机电脑实时自动落盘备份卡片 -->
+      <div class="bg-gradient-to-r from-slate-900 to-slate-800 rounded-2xl p-6 text-white shadow-md">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="max-w-2xl">
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[11px] font-bold">本机电脑后端数据双重备份保障（需求 9）</span>
+            <h2 class="font-bold text-lg mt-2">电脑本地硬盘自动实时备份 & 跨端接力数据包</h2>
+            <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+              1. <strong>绑定本机电脑文件夹自动写入</strong>：点击右侧「绑定电脑本地备份文件夹」，授权您电脑上的任意文件夹后，每次甲方提意见、乙方改状态、修改规程准则或导入新图册复检，网页都会<strong>自动往您电脑硬盘写入最新全量 JSON 数据库备份</strong>！<br/>
+              2. <strong>后端服务器快照</strong>：本地 Node 后端运行时，同时自动在项目 <code>./backups/</code> 目录滚动保留最近 30 份时间戳快照。
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button onclick="bindLocalBackupFolder()" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold shadow transition">
+              📁 绑定电脑本地备份文件夹（自动实时写入）
+            </button>
+            <button onclick="quickDownloadFullBackup()" class="px-4 py-2.5 rounded-xl bg-white text-slate-900 hover:bg-slate-100 text-xs font-bold shadow transition">
+              ⬇️ 立即下载全量后端数据备份 (.json)
+            </button>
+            <label class="px-4 py-2.5 rounded-xl border border-slate-500 hover:bg-slate-700 text-white text-xs font-semibold cursor-pointer transition">
+              📂 从本地备份文件恢复
+              <input type="file" accept=".json" onchange="importFullBackupJSON(event)" class="hidden" />
+            </label>
+          </div>
+        </div>
+        <div id="local-backup-status-bar" class="mt-4 pt-3 border-t border-slate-700/80 text-xs text-slate-300 flex flex-wrap items-center justify-between gap-2">
+          <span>当前本机文件夹绑定状态：<strong id="local-dir-name" class="text-amber-300">未绑定（当前已启用浏览器持久化 + 服务端自动快照）</strong></span>
+          <span id="last-backup-time">最近备份：刚刚</span>
+        </div>
+      </div>
+
+      <!-- 导出范围精准过滤 -->
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="font-bold text-slate-800 text-[15px]">客户汇报 Word 与全量 6-Sheet 工程审核 Excel 导出</h2>
+            <p class="text-xs text-slate-400 mt-0.5">导出的 Word 报告与 Excel 总表自动包含：问题解析、甲乙双方沟通记录、甲方拍板结论与最新复检“已解决”状态</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <select id="exp-scope" onchange="renderExportSummary()" class="border border-blue-200 bg-blue-50/50 text-slate-800 font-medium rounded-lg px-3 py-2">
+              <option value="CLIENT_REC">仅导出「未解决 / 确认要改 / 待归口确认」（发甲方聚焦待办）</option>
+              <option value="ALL_CORE">导出全部 70 条核心精审项（含已解决核销状态）</option>
+              <option value="FULL_365">导出核心 70 条 + 全量 295 条逐页校对台账（完整全集）</option>
+            </select>
+            <span id="exp-scope-count" class="px-3 py-2 rounded-lg bg-slate-100 text-slate-700 font-semibold">预计导出 0 条</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-blue-100 flex flex-col justify-between">
+          <div>
+            <div class="w-10 h-10 rounded-xl bg-blue-50 text-[#1677FF] flex items-center justify-center font-bold text-sm mb-3">DOC</div>
+            <h3 class="font-bold text-slate-800 text-[15px]">导出客户汇报版 Word (.doc)</h3>
+            <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">Word/WPS 直接打开，含封面、解决统计、色块、双书页码追索、甲乙沟通意见汇总表及三方签字栏。</p>
+          </div>
+          <button onclick="exportClientWord()" class="mt-4 w-full py-2.5 rounded-xl bg-[#1677FF] hover:bg-[#4096FF] text-white text-xs font-semibold shadow-sm">立即导出客户汇报 Word (.doc)</button>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-emerald-100 flex flex-col justify-between">
+          <div>
+            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-sm mb-3">XLS</div>
+            <h3 class="font-bold text-slate-800 text-[15px]">导出 6 工作表全量 Excel (.xlsx)</h3>
+            <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">含 6 个 Sheet：<strong>审核总览 / 标准冲突拍板 / 核心修改明细(70条) / 全量逐页台账(295条) / 甲方意见与乙方记录 / 特例白名单</strong>。</p>
+          </div>
+          <button onclick="exportFullExcel()" class="mt-4 w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm">立即导出 6-Sheet 全量 Excel (.xlsx)</button>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 flex flex-col justify-between">
+          <div>
+            <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center font-bold text-sm mb-3">SYNC</div>
+            <h3 class="font-bold text-slate-800 text-[15px]">服务端历史快照 & 初始化重置</h3>
+            <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">可查看后端服务器自动保存的历史备份列表，或一键重置回初始基准状态。</p>
+          </div>
+          <div class="mt-4 grid grid-cols-2 gap-2 text-xs">
+            <button onclick="loadServerBackupList()" class="py-2 rounded-lg bg-slate-800 hover:bg-slate-900 text-white font-medium">查看后端备份列表</button>
+            <button onclick="document.getElementById('reset-modal').classList.remove('hidden')" class="py-2 rounded-lg border border-rose-200 text-rose-600 hover:bg-rose-50 font-medium">重置初始基准</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="server-backups-box" class="hidden bg-white rounded-2xl p-5 shadow-sm border border-slate-100"></div>
+    </section>
+  </main>
+
+  <!-- ==================== 右侧双书精审 + 完整图标红框 + 甲乙实时对话抽屉 ==================== -->
+  <div id="drawer-backdrop" onclick="closeDrawer()" class="hidden fixed inset-0 bg-slate-900/40 backdrop-blur-[1px] z-40"></div>
+  <aside id="audit-drawer" class="drawer-panel fixed top-0 right-0 bottom-0 w-full max-w-[920px] bg-white shadow-2xl z-50 flex flex-col">
+    <div class="px-5 py-3 border-b border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 flex-wrap">
+        <span id="dr-id" class="font-bold text-slate-900 text-base"></span>
+        <span id="dr-sev"></span>
+        <span id="dr-name" class="font-bold text-slate-800 text-xs"></span>
+        <span id="dr-cur-status-pill"></span>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <div class="inline-flex rounded-lg border border-slate-200 p-0.5 bg-slate-100 text-[11px] mr-1">
+          <button id="dr-tab-real" onclick="setDrawerVisualTab('real')" class="px-2.5 py-1 rounded bg-white text-[#1677FF] font-semibold shadow-sm">🖼️ 双书高清实图+红框标错</button>
+          <button id="dr-tab-svg" onclick="setDrawerVisualTab('svg')" class="px-2.5 py-1 rounded text-slate-500 hover:text-slate-800 font-medium">📐 6维SVG剖面</button>
+        </div>
+        <button onclick="stepDrawer(-1)" class="px-2 py-1 rounded border border-slate-200 bg-white hover:bg-slate-50 text-xs text-slate-600" title="上一条 (K)">←</button>
+        <button onclick="stepDrawer(1)" class="px-2 py-1 rounded border border-slate-200 bg-white hover:bg-slate-50 text-xs text-slate-600" title="下一条 (J)">→</button>
+        <button onclick="closeDrawer()" class="p-1.5 rounded-lg hover:bg-slate-200/70 text-slate-500 ml-1">✕</button>
+      </div>
+    </div>
+
+    <div class="p-5 flex-1 overflow-y-auto space-y-4 text-xs">
+      <!-- 多页关联切换条 -->
+      <div id="dr-multipage-bar" class="hidden flex-wrap items-center gap-1.5 p-2.5 rounded-xl bg-blue-50/60 border border-blue-200/70"></div>
+
+      <!-- 视觉模式 1：真实图册完整版面(带脉冲红框) vs 规程标准图例原页 -->
+      <div id="dr-visual-real-box" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+        <div class="rounded-2xl border border-rose-200 bg-slate-50 p-3 flex flex-col">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-bold text-rose-600">✕ 《图册》原版面错处精准标注（<span id="dr-real-alb-p">P-</span>）</span>
+            <button onclick="zoomCurrentAlbumImg()" class="text-[11px] text-[#1677FF] hover:underline font-medium">🔍 全屏放大看细节</button>
+          </div>
+          <div id="dr-alb-img-wrap" onclick="zoomCurrentAlbumImg()" class="relative w-full overflow-hidden rounded-xl border border-slate-200 bg-white cursor-zoom-in"></div>
+          <!-- 完整标志图标特写与改后对比 -->
+          <div id="dr-icon-closeup-strip" class="mt-2.5 p-2 rounded-xl bg-white border border-slate-200/80 flex items-center gap-3"></div>
+        </div>
+
+        <div class="rounded-2xl border border-blue-200 bg-slate-50 p-3 flex flex-col">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-bold text-[#1677FF]">✓ 《技术规程》对应条款与标准图例（<span id="dr-real-std-p">P-</span>）</span>
+            <div class="flex items-center gap-2">
+              <button onclick="jumpFromDrawerToRule()" class="text-[11px] text-emerald-700 hover:underline font-semibold">⚙️ 去准则库查阅/修改此条</button>
+              <button onclick="zoomCurrentStdImg()" class="text-[11px] text-[#1677FF] hover:underline font-medium">🔍 放大</button>
+            </div>
+          </div>
+          <div id="dr-std-img-wrap" onclick="zoomCurrentStdImg()" class="relative w-full max-h-[340px] overflow-y-auto rounded-xl border border-slate-200 bg-white cursor-zoom-in"></div>
+        </div>
+      </div>
+
+      <!-- 视觉模式 2：6维 SVG 规则剖面 -->
+      <div id="dr-visual-svg-box" class="hidden rounded-2xl border border-slate-200 bg-slate-50/70 p-4"></div>
+
+      <!-- 双书文字解析对照 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="rounded-xl p-3.5 bg-rose-50/60 border border-rose-200/80">
+          <div class="font-bold text-rose-700 mb-1 flex items-center justify-between">
+            <span>《图册》现行问题点</span>
+            <span id="dr-album-page" class="text-[11px] bg-white px-2 py-0.5 rounded border border-rose-200"></span>
+          </div>
+          <div id="dr-album-actual" class="text-slate-700 leading-relaxed"></div>
+        </div>
+        <div class="rounded-xl p-3.5 bg-blue-50/60 border border-blue-200/80">
+          <div class="font-bold text-[#1677FF] mb-1 flex items-center justify-between">
+            <span>《技术规程》标准要求</span>
+            <span id="dr-std-page" class="text-[11px] bg-white px-2 py-0.5 rounded border border-blue-200"></span>
+          </div>
+          <div id="dr-std-rule" class="text-slate-700 leading-relaxed"></div>
+        </div>
+      </div>
+
+      <div class="rounded-xl p-3.5 bg-amber-50/50 border border-amber-200/80 space-y-1.5">
+        <div><span class="font-bold text-amber-900">为什么必须修改（规程解析）：</span><span id="dr-why" class="text-slate-700 leading-relaxed"></span></div>
+        <div class="pt-1.5 border-t border-amber-200/60"><span class="font-bold text-emerald-800">具体修改方案（改前 → 改后）：</span><span id="dr-fix" class="text-slate-800 font-medium leading-relaxed"></span></div>
+      </div>
+
+      <!-- 状态快速流转与乙方记录 -->
+      <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="font-bold text-slate-800">审核结论与乙方整改状态流转：</span>
+          <label class="inline-flex items-center gap-1.5 text-slate-600 cursor-pointer">
+            <input id="dr-include-client" type="checkbox" onchange="updateDrawerMeta()" class="rounded text-[#1677FF]" />
+            纳入客户汇报 Word/Excel
+          </label>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-6 gap-1.5">
+          <button onclick="decideStatus('确认要改')" class="py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold transition">1. 确认要改</button>
+          <button onclick="decideStatus('已改待复检')" class="py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold transition">2. 乙方已改</button>
+          <button onclick="decideStatus('已解决')" class="py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold transition">3. ✅已解决</button>
+          <button onclick="decideStatus('特例放行')" class="py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-semibold transition">4. 特例放行</button>
+          <button onclick="decideStatus('待标准归口确认')" class="py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-semibold transition">5. 待甲方拍板</button>
+          <button onclick="decideStatus('误报跳过')" class="py-2 rounded-xl bg-slate-500 hover:bg-slate-600 text-white font-semibold transition">6. 跳过</button>
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">乙方修改记录 / 特例放行说明（自动写入汇报文档与备份）：</label>
+          <textarea id="dr-client-note" rows="2" oninput="updateDrawerMeta()" placeholder="记录具体改图情况、新版页码或现场特例保留原因..." class="w-full border border-slate-200 rounded-lg p-2 bg-white focus:outline-none focus:border-[#1677FF]"></textarea>
+        </div>
+      </div>
+
+      <!-- 甲乙双方单条实时交互沟通气泡区 (需求 1) -->
+      <div class="p-4 rounded-2xl border border-blue-200 bg-blue-50/30 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="font-bold text-slate-800 text-[13px]">💬 甲乙双方针对本条标志的交互沟通记录</span>
+          <span id="dr-chat-role-hint" class="text-[11px] font-semibold text-[#1677FF]"></span>
+        </div>
+        <div id="dr-chat-list" class="space-y-2 max-h-[210px] overflow-y-auto pr-1"></div>
+        <div class="flex gap-2">
+          <input id="dr-chat-input" type="text" onkeydown="if(event.key==='Enter')sendDrawerChat()" placeholder="输入甲方审核意见或乙方修改回复，按回车发送..." class="flex-1 border border-slate-300 rounded-xl px-3 py-2 bg-white focus:outline-none focus:border-[#1677FF]" />
+          <button onclick="sendDrawerChat()" class="px-4 py-2 rounded-xl bg-[#1677FF] hover:bg-[#4096FF] text-white font-bold shadow-sm">发送留言</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==================== 顶栏常驻【甲方提意见 / 冲突拍板】快捷弹窗 (需求 5) ==================== -->
+  <div id="feedback-modal" class="hidden fixed inset-0 bg-slate-900/45 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div>
+          <h3 class="font-bold text-slate-800 text-base">💬 甲方提供意见 & 乙方整改登记快捷窗口</h3>
+          <p class="text-xs text-slate-400 mt-0.5">甲方可直接在此填写修改意见，乙方在台账中实时跟踪并记录更改结果</p>
+        </div>
+        <button onclick="closeFeedbackModal()" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500">✕</button>
+      </div>
+      <div class="space-y-3 text-xs">
+        <div class="grid grid-cols-2 gap-3">
+          <div><label class="block text-slate-600 font-medium mb-1">您的署名 / 部门</label><input id="m-fb-author" type="text" placeholder="如：王工（青岛地铁）" class="w-full border border-slate-200 rounded-lg px-3 py-2" /></div>
+          <div>
+            <label class="block text-slate-600 font-medium mb-1">意见类型</label>
+            <select id="m-fb-type" class="w-full border border-slate-200 rounded-lg px-3 py-2 bg-white">
+              <option value="图面修改要求">🎨 标志图面/颜色/文字修改意见</option>
+              <option value="标准冲突拍板">⚖️ 标准色值/白边冲突拍板</option>
+              <option value="特例保留确认">✅ 现场特例放行确认</option>
+              <option value="新增标识需求">➕ 新增标识需求</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div><label class="block text-slate-600 font-medium mb-1">涉及图册页码 / 标志名（选填）</label><input id="m-fb-page" type="text" placeholder="如：P40 文明乘车 / 全册" class="w-full border border-slate-200 rounded-lg px-3 py-2" /></div>
+          <div><label class="block text-slate-600 font-medium mb-1">关联编号（选填）</label><input id="m-fb-target" type="text" placeholder="如：M-03 / S-01" class="w-full border border-slate-200 rounded-lg px-3 py-2" /></div>
+        </div>
+        <div>
+          <label class="block text-slate-600 font-medium mb-1">具体意见内容</label>
+          <textarea id="m-fb-content" rows="3" placeholder="请详细描述需要乙方修改或确认的内容..." class="w-full border border-slate-200 rounded-lg p-3 focus:outline-none focus:border-[#1677FF]"></textarea>
+        </div>
+        <div class="flex items-center justify-between pt-2">
+          <button onclick="closeFeedbackModal();switchView('collab')" class="text-[#1677FF] hover:underline font-semibold">查看全部历史意见与9项冲突拍板台 →</button>
+          <div class="flex gap-2">
+            <button onclick="closeFeedbackModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-slate-600">取消</button>
+            <button onclick="submitPartyAFeedback('modal')" class="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold shadow-sm">提交甲方意见</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 微信/跨端免登录协同链接弹窗 (需求 1 & 2) ==================== -->
+  <div id="share-sync-modal" class="hidden fixed inset-0 bg-slate-900/45 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-xl w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="font-bold text-slate-800 text-base">🔗 线上发给客户 & 跨电脑甲乙意见一键同步</h3>
+        <button onclick="document.getElementById('share-sync-modal').classList.add('hidden')" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500">✕</button>
+      </div>
+      <div class="space-y-3 text-xs text-slate-600 leading-relaxed">
+        <div id="share-mode-banner" class="p-3 rounded-xl bg-blue-50 border border-blue-200 text-slate-800"></div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">包含当前所有甲乙留言、甲方意见、准则修订与解决状态的专属协同链接：</label>
+          <div class="flex gap-2">
+            <input id="share-sync-url" type="text" readonly class="flex-1 border border-slate-200 rounded-xl px-3 py-2 bg-slate-50 font-mono text-[11px]" />
+            <button onclick="copyShareSyncUrl()" class="px-4 py-2 rounded-xl bg-[#1677FF] hover:bg-[#4096FF] text-white font-bold shrink-0">复制链接发微信</button>
+          </div>
+          <p class="text-[11px] text-slate-400 mt-1">提示：甲方在手机/电脑打开该链接填写意见后，再点此按钮复制回传链接（或下载下方迷你协同意见包）发回乙方，打开即自动合并双方全部沟通记录！</p>
+        </div>
+        <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+          <button onclick="exportCollabPacket()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold">⬇️ 导出轻量意见协同包 (.json)</button>
+          <label class="px-3.5 py-2 rounded-xl border border-blue-300 bg-blue-50/50 hover:bg-blue-100 text-[#1677FF] font-semibold cursor-pointer">
+            📂 导入对方发来的意见协同包
+            <input type="file" accept=".json" onchange="importCollabPacket(event)" class="hidden" />
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 高清大图全屏查看器 (Lightbox) ==================== -->
+  <div id="img-lightbox" onclick="closeLightbox()" class="hidden fixed inset-0 bg-slate-950/85 z-[70] flex flex-col items-center justify-center p-4">
+    <div class="text-white text-xs mb-2 flex items-center gap-4">
+      <span id="lightbox-title" class="font-bold text-sm"></span>
+      <span class="opacity-75">（点击任意处关闭）</span>
+    </div>
+    <div id="lightbox-body" onclick="event.stopPropagation()" class="relative max-w-[95vw] max-h-[88vh] overflow-auto bg-white rounded-2xl p-2 shadow-2xl"></div>
+  </div>
+
+  <!-- ==================== 所有问题全部解决庆祝弹窗 (需求 8) ==================== -->
+  <div id="celebration-modal" class="hidden fixed inset-0 bg-slate-900/55 z-[65] flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-7 shadow-2xl text-center space-y-4 border-2 border-emerald-400">
+      <div class="text-5xl">🎉</div>
+      <h3 class="font-extrabold text-slate-900 text-lg">所有问题均已解决！</h3>
+      <p id="celebration-desc" class="text-xs text-slate-600 leading-relaxed">
+        经后台准则引擎对最新《图册》全量核验，原有错误已全部修复清零，且未检出新增违规项！最新状态已自动写入后端备份。
+      </p>
+      <div class="flex justify-center gap-2.5 pt-2">
+        <button onclick="document.getElementById('celebration-modal').classList.add('hidden')" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600">留在本页查看明细</button>
+        <button onclick="document.getElementById('celebration-modal').classList.add('hidden');exportClientWord()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow">导出定稿签字报告</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 重置确认弹窗 -->
+  <div id="reset-modal" class="hidden fixed inset-0 bg-slate-900/40 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl space-y-4">
+      <h3 class="font-bold text-slate-800 text-sm">确认恢复初始基准数据？</h3>
+      <p class="text-xs text-slate-500">建议重置前先点击顶部「💾 备份到本机」保存当前沟通与审核进度。</p>
+      <div class="flex justify-end gap-2">
+        <button onclick="document.getElementById('reset-modal').classList.add('hidden')" class="px-3.5 py-1.5 rounded-lg border border-slate-200 text-xs text-slate-600">取消</button>
+        <button onclick="confirmReset()" class="px-3.5 py-1.5 rounded-lg bg-rose-600 text-white text-xs font-semibold">确认重置</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[80] space-y-2 pointer-events-none"></div>
+
+  <script src="rules_engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
